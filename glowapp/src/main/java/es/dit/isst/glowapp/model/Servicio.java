@@ -1,4 +1,4 @@
-package es.upm.dit.isst.reservasbelleza.model;
+package es.dit.isst.glowapp.model;
 
 import jakarta.persistence.*;
 
