@@ -1,3 +1,4 @@
+/* Estilos generales */
 body {
     display: flex;
     height: 100vh;
@@ -42,9 +43,10 @@ body {
     display: flex;
     flex-direction: column;
     align-items: center;
+    text-align: center;
 }
 
-.form-section h2 {
+.form-section h2,.formCliente,.formNegocio{
     margin-bottom: 10px;
 }
 
@@ -74,9 +76,10 @@ body {
 }
 
 /* Estilos del formulario */
-.form-group {
+.form-group{
     width: 100%;
     margin-bottom: 15px;
+    text-align: left;
 }
 
 .form-group label {
@@ -122,6 +125,7 @@ body {
     cursor: pointer;
     transition: 0.3s;
     margin-top: 10px;
+    
 }
 
 .back-btn:hover {
@@ -159,4 +163,3 @@ body {
 .reload-btn:active {
     transform: scale(0.95);
 }
-

@@ -3,8 +3,8 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Registro - GlowApp</title>
-    <link rel="stylesheet" href="/css/styles2.css">
+    <title>Login - GlowApp</title>
+    <link rel="stylesheet" href="/css/stylelogin.css">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
 </head>
 <body>
@@ -15,13 +15,14 @@
         </div>
 
         <div class="form-section">
-            <!-- Botones para seleccionar tipo -->
+            <h2>¡Bienvenid@!</h2>
+            <img src="/img/logo.png" alt="GlowApp Logo" class="logo-below-title">
             <div>
                 <button onclick="mostrarFormulario('cliente')">Cliente</button>
                 <button onclick="mostrarFormulario('negocio')">Negocio</button>
             </div>
 
-            <!-- Formulario Cliente -->
+            
             <div id="formCliente" style="display:none;">
                 <form th:action="@{/clientes/login}" method="post">
                     <label for="nombreCliente">Nombre Cliente:</label>
@@ -35,7 +36,7 @@
             </div>
 
             <!-- Formulario Negocio -->
-            <div id="formNegocio" style="display:none;">
+            <div id="formNegocio" style="display:none;" >
                 <form th:action="@{/negocios/login}" method="post">
                     <label for="nombreNegocio">Nombre Negocio:</label>
                     <input type="text" id="nombreNegocio" name="nombre" placeholder="Tu nombre de negocio" required>
@@ -48,6 +49,8 @@
             </div>
 
             <button class="back-btn" onclick="window.location.href='/'">Volver a la Página Principal</button>
+            
+
 
         </div>
 

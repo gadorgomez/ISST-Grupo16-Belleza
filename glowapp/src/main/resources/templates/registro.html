@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Registro - GlowApp</title>
-    <link rel="stylesheet" href="/css/styles2.css">
+    <link rel="stylesheet" href="/css/styleregistro.css">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
  
 </head>
@@ -18,16 +18,18 @@
             <img src="/img/logo.png" alt="GlowApp Logo" class="logo-below-title">
             
 
-            <button class="reload-btn " onclick="window.location.href='/registro'">
-                <i class="fas fa-sync-alt"></i> <!-- SOLO el icono, sin texto -->
-            </button>  
+           
            
             
-            <div>
+            <div class="button-group">
                 <button onclick="mostrarFormulario('cliente')">Cliente</button>
                 <button onclick="mostrarFormulario('negocio')">Negocio</button>
-            </div>
+            
                 
+
+
+
+
 
                 <!-- <form th:action="@{/clientes/register}" method="post">
                     <div class="form-group">
@@ -96,7 +98,14 @@
                     </div>
                     <button class="submit-btn">Registrarse</button>
                 </form>         -->
-                <!-- Formulario Cliente -->
+
+
+
+
+
+
+                
+
                 <form id="formCliente" th:action="@{/clientes/register}" method="post" style="display:none;">
                     <h2>Registro Cliente</h2>
                     <input type="text" name="nombre" placeholder="Nombre de Usuario" required><br>
@@ -106,7 +115,6 @@
                     <button type="submit">Registrarse</button>
                 </form>
 
-                <!-- Formulario Negocio -->
                 <form id="formNegocio" th:action="@{/negocios/register}" method="post" style="display:none;">
                     <h2>Registro Negocio</h2>
                     <input type="text" name="nombre" placeholder="Nombre del Negocio" required><br>
@@ -118,9 +126,11 @@
                 </form>
     
 
-            </div>
+            
             
             <button class="back-btn" onclick="window.location.href='/'">Volver a la Página Principal</button>
+            <button class="back-btn" onclick="window.location.href='/login'">¿Ya te has registrado?</button>
+            
           
            
         </div>
@@ -133,5 +143,11 @@
         }
     </script>
 </body>
-</html>
+</html> 
+
+
+
+
+
+
 
