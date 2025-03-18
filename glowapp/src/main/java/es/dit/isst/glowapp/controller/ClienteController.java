@@ -1,4 +1,4 @@
-package controller;
+package es.dit.isst.glowapp.controller;
 
 import java.net.URI;
 import java.net.URISyntaxException;
@@ -13,10 +13,11 @@ import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.PutMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
 
-import model.Cliente;
-import repository.ClienteRepository;
+import es.dit.isst.glowapp.model.Cliente;
+import es.dit.isst.glowapp.repository.ClienteRepository;
 
 @RestController
 @RequestMapping("/clientes")
@@ -41,6 +42,17 @@ public class ClienteController {
     public ResponseEntity<Cliente> createCliente(@RequestBody Cliente cliente) throws URISyntaxException {
         Cliente savedCliente = clienteRepository.save(cliente);
         return ResponseEntity.created(new URI("/clientes/" + savedCliente.getId())).body(savedCliente);
+    }
+
+    @PostMapping("/clientes/register")
+    public String registerCliente(@RequestParam String nombre, @RequestParam String email, @RequestParam String telefono, @RequestParam String password) {
+        Cliente cliente = new Cliente();
+        cliente.setNombre(nombre);
+        cliente.setEmail(email);
+        cliente.setTelefono(telefono);
+        cliente.setPassword(password);
+        clienteRepository.save(cliente);
+        return "redirect:/"; // Redirige a inicio
     }
 
     @PutMapping("/{id}")

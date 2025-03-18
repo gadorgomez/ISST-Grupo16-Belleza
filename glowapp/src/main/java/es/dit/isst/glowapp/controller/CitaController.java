@@ -1,4 +1,4 @@
-package controller;
+package es.dit.isst.glowapp.controller;
 
 import java.net.URI;
 import java.net.URISyntaxException;
@@ -15,8 +15,8 @@ import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
-import model.Cita;
-import repository.CitaRepository;
+import es.dit.isst.glowapp.model.Cita;
+import es.dit.isst.glowapp.repository.CitaRepository;
 
 @RestController
 @RequestMapping("/citas")

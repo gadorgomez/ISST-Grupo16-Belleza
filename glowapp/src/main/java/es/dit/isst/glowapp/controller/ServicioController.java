@@ -1,4 +1,4 @@
-package controller;
+package es.dit.isst.glowapp.controller;
 
 import java.net.URI;
 import java.net.URISyntaxException;
@@ -15,8 +15,8 @@ import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
-import model.Servicio;
-import repository.ServicioRepository;
+import es.dit.isst.glowapp.model.Servicio;
+import es.dit.isst.glowapp.repository.ServicioRepository;
 
 @RestController
 @RequestMapping("/servicios")

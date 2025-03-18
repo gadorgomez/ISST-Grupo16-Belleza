@@ -1,9 +1,16 @@
-package model;
+package es.dit.isst.glowapp.model;
 
 import java.util.Objects;
-import jakarta.persistence.*;
+
+import jakarta.persistence.Entity;
+import jakarta.persistence.FetchType;
+import jakarta.persistence.GeneratedValue;
+import jakarta.persistence.GenerationType;
+import jakarta.persistence.Id;
+import jakarta.persistence.JoinColumn;
+import jakarta.persistence.ManyToOne;
 import jakarta.validation.constraints.Future;
-import java.sql.Date;
+
 
 @Entity
 public class Cita {
@@ -12,7 +19,7 @@ public class Cita {
     private Integer id;
     
     @Future 
-    private Date fecha;
+    private String fecha;
     
     private String estado; // Confirmada, Cancelada, Pendiente
     
@@ -31,8 +38,8 @@ public class Cita {
     // Getters y Setters
     public Integer getId() { return id; }
     public void setId(Integer id) { this.id = id; }
-    public Date getFecha() { return fecha; }
-    public void setFecha(Date fecha) { this.fecha = fecha; }
+    public String getFecha() { return fecha; }
+    public void setFecha(String fecha) { this.fecha = fecha; }
     public String getEstado() { return estado; }
     public void setEstado(String estado) { this.estado = estado; }
     public Cliente getCliente() { return cliente; }

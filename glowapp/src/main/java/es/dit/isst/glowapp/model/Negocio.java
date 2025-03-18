@@ -1,4 +1,4 @@
-package model;
+package es.dit.isst.glowapp.model;
 
 import java.util.List;
 
@@ -9,6 +9,7 @@ import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
 import jakarta.persistence.OneToMany;
 
+
 @Entity
 public class Negocio {
     @Id
@@ -17,6 +18,9 @@ public class Negocio {
     private String nombre;
     private String direccion;
     private String telefono;
+    private String password;
+    private String email;
+
 
     @OneToMany(mappedBy="negocio", cascade=CascadeType.ALL)
     private List<Servicio> servicios;
@@ -32,8 +36,19 @@ public class Negocio {
     public void setDireccion(String direccion) { this.direccion = direccion; }
     public String getTelefono() { return telefono; }
     public void setTelefono(String telefono) { this.telefono = telefono; }
+    public String getEmail() { return email; }
+    public void setEmail(String email) { this.email = email; }
+    public String getPassword() { return password; }
+    public void setPassword(String password) { this.password = password; }
     public List<Servicio> getServicios() { return servicios; }
-    public void setServicios(List<Servicio> servicios) { this.servicios = servicios; }
+    public void setServicios(List<Servicio> servicios) { 
+        this.servicios = servicios;
+        if (servicios != null) {
+            for (Servicio s : servicios) {
+                s.setNegocio(this); // Muy importante para mantener la relación bidireccional
+            }
+        }
+    }
     public List<Cita> getCitas() { return citas; }
     public void setCitas(List<Cita> citas) { this.citas = citas; }
 }

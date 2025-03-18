@@ -1,4 +1,4 @@
-package model;
+package es.dit.isst.glowapp.model;
 
 import jakarta.persistence.Entity;
 import jakarta.persistence.GeneratedValue;

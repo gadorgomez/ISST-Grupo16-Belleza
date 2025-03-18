@@ -1,8 +1,8 @@
-package repository;
+package es.dit.isst.glowapp.repository;
 
 import org.springframework.data.repository.CrudRepository;
 
-import model.Servicio;
+import es.dit.isst.glowapp.model.Servicio;
 
 public interface ServicioRepository extends CrudRepository<Servicio, Integer> {
 }

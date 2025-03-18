@@ -1,4 +1,4 @@
-package model;
+package es.dit.isst.glowapp.model;
 
 import java.util.List;
 import java.util.Objects;
@@ -23,12 +23,26 @@ public class Cliente {
     @OneToMany(mappedBy="cliente", cascade=CascadeType.ALL)
     private List<Cita> citas;
 
-    public Integer getId() { return id; }
-    public void setId(Integer id) { this.id = id; }
-    public String getNombre() { return nombre; }
-    public void setNombre(String nombre) { this.nombre = nombre; }
-    public String getEmail() { return email; }
-    public void setEmail(String email) { this.email = email; }
+    public Cliente() {} // Constructor vacío
+
+    public Integer getId() { 
+        return id; 
+    }
+    public void setId(Integer id) { 
+        this.id = id; 
+    }
+    public String getNombre() {
+        return nombre; 
+    }
+    public void setNombre(String nombre) { 
+        this.nombre = nombre; 
+    }
+    public String getEmail() { 
+        return email; 
+    }
+    public void setEmail(String email) {
+        this.email = email; 
+    }
     public String getTelefono() { return telefono; }
     public void setTelefono(String telefono) { this.telefono = telefono; }
     public String getPassword() { return password; }
