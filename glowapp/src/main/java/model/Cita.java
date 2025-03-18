@@ -1,4 +1,4 @@
-package es.dit.isst.glowapp.model;
+package model;
 
 import java.util.Objects;
 import jakarta.persistence.*;

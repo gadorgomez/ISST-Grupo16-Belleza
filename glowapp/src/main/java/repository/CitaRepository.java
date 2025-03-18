@@ -1,11 +1,12 @@
-package es.dit.isst.glowapp.repository;
+package repository;
 
 import java.util.List;
+
 import org.springframework.data.repository.CrudRepository;
 
-import es.dit.isst.glowapp.model.Cita;
-import es.dit.isst.glowapp.model.Cliente;
-import es.dit.isst.glowapp.model.Negocio;
+import model.Cita;
+import model.Cliente;
+import model.Negocio;
 
 public interface CitaRepository extends CrudRepository<Cita, Integer> {
     List<Cita> findByCliente(Cliente cliente);
