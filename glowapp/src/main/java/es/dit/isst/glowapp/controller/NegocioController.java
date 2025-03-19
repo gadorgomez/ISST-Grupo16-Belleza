@@ -8,40 +8,44 @@ import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestParam;
 
 import es.dit.isst.glowapp.model.Negocio;
 import es.dit.isst.glowapp.repository.NegocioRepository;
 
-// @RestController
-// @RequestMapping("/negocio")
+
 @Controller
+@RequestMapping("/negocios")
 public class NegocioController {
 
     @Autowired
     private NegocioRepository negocioRepository;
 
-    @GetMapping("/negocios/register")
-    public String showRegisterForm() {
-        return "registro"; // Muestra el formulario de registro (registro.html)
-    }
-
-    @PostMapping("/negocios/register")
-    public String registerNegocio(@RequestParam String nombre,
-                                  @RequestParam String email,
-                                  @RequestParam String telefono,
-                                  @RequestParam String password,
-                                  Model model) {
+    @PostMapping("/registro")
+    public String registerNegocio(@RequestParam String nombre, @RequestParam String email, @RequestParam String telefono, @RequestParam String direccion, @RequestParam String password) {
         Negocio negocio = new Negocio();
         negocio.setNombre(nombre);
         negocio.setEmail(email);
         negocio.setTelefono(telefono);
+        negocio.setDireccion(direccion);
         negocio.setPassword(password);
-        
         negocioRepository.save(negocio);
+        return "redirect:/login"; // Después del registro, manda al login
+    }
 
-        model.addAttribute("negocio", negocio);
-        return "redirect:/login"; // Redirige a la página de inicio (inicio.html)
+    @PostMapping("/perfil")
+    public String loginNegocio(@RequestParam String nombre, @RequestParam String password, Model model) {
+
+        Negocio negocio = negocioRepository.findByNombre(nombre).stream().findFirst().orElse(null);
+
+        if (negocio != null && negocio.getPassword().equals(password)) {
+            model.addAttribute("negocio", negocio); // Guardamos negocio en sesión
+            return "negocio/negocio"; // Renderiza negocio.html
+        } else {
+            // Login fallido: redirigir o mostrar mensaje
+            return "redirect:/registro"; // Redirige a registro
+        }
     }
 
     @GetMapping("/negocios/{id}")

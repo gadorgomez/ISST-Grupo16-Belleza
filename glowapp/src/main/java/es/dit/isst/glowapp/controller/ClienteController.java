@@ -59,7 +59,6 @@ public class ClienteController {
     @PostMapping("/perfil")
     public String loginCliente(@RequestParam String nombre, @RequestParam String password, Model model) {
         Cliente cliente = clienteRepository.findByNombre(nombre).stream().findFirst().orElse(null);
-
         if (cliente != null && cliente.getPassword().equals(password)) {
             // Login correcto: pasar datos al modelo si quieres
             model.addAttribute("cliente", cliente);
