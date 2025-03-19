@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contáctanos</title>
+    <link rel="stylesheet" href="/css/styles3.css">
+</head>
+<body>
+    <header>
+        <div class="logo">
+            <a href="inicio.html">
+                <img src="img/logo.png" alt="GlowApp Logo">
+            </a>
+        </div>
+        <nav>
+            <ul>
+                <li><a href="/inicio">Home</a></li>
+                <li><a href="#">Publicar Negocio</a></li>
+                <li><a href="/sobreNosotros">Sobre Nosotros</a></li>
+                <li><a href="/contactanos">Contáctanos</a></li>
+            </ul>
+        </nav>
+        <div class="auth-buttons">
+            <button onclick="window.location.href='login.html'">Iniciar Sesión</button>
+            <button onclick="window.location.href='registro.html'">Registrarse</button>
+        </div>
+    </header>
+    
+    <main>
+        <div class="contactanos">
+        <h1>Contáctanos</h1>
+        <p>Si tienes alguna duda o sugerencia, escríbenos tus datos y nos pondremos en contacto contigo tan rápido como nos sea posible.</p>
+
+        <form action="mailto:tuemail@ejemplo.com" method="post" enctype="text/plain">
+            <label for="nombre">Nombre:</label>
+            <input type="text" id="nombre" name="nombre" required><br><br>
+
+            <label for="email">Correo Electrónico:</label>
+            <input type="email" id="email" name="email" required><br><br>
+
+            <label for="mensaje">Mensaje:</label>
+            <input type="mensaje" id="mensaje" name="mensaje" required><br><br>
+
+            <div class="enviar-buttons">
+                <button type="submit">Enviar</button>
+            </div>
+            
+        </form>
+        <p>Si lo prefieres, comunícate directamente con nosotros:</p>
+        <p><strong>Teléfono:</strong> 123456789</p>
+        <p><strong>Correo:</strong> glowapp@glowapp.com</p>
+        </div>
+    </main>
+    <footer>
+        <button class="back-btn" onclick="window.location.href='/'">Volver a la Página Principal</button>
+    </footer>
+</body>
+</html>

@@ -113,12 +113,19 @@ main {
 }
 
 .salon-card {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: space-between;
     background: white;
     padding: 15px;
     border-radius: 10px;
     box-shadow: 0 2px 5px rgba(0, 0, 0, 0.15);
     text-align: center;
     transition: transform 0.3s;
+    width: 100%; /* Ajusta al tamaño de la grid */
+    max-width: 250px; /* Evita que se agranden demasiado */
+    overflow: hidden; /* Asegura que el contenido no se salga */
 }
 
 .salon-card:hover {
@@ -127,6 +134,8 @@ main {
 
 .salon-card img {
     width: 100%;
+    max-height: 180px; /* Limita el tamaño de la imagen */
+    object-fit: cover; /* Asegura que la imagen se recorte bien sin deformarse */
     border-radius: 10px;
     margin-bottom: 10px;
 }
@@ -153,10 +162,11 @@ main {
     width: 90%; /* Reducimos el ancho un poco */
     display: block;
     margin: 5px auto; /* Centra el slider y añade espacio arriba/abajo */
+    appearance: none; /* 🔹 Propiedad estándar */
+    -webkit-appearance: none; /* 🔹 Para navegadores basados en WebKit */
+    -moz-appearance: none; /* 🔹 Para Firefox */
     -webkit-appearance: none;
     background: transparent;
-   
-    
 }
 
 .filters input[type="range"]::-webkit-slider-runnable-track {
