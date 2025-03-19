@@ -1,21 +1,16 @@
 package es.dit.isst.glowapp.controller;
 
-import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Controller;
 import org.springframework.web.bind.annotation.GetMapping;
-import org.springframework.web.bind.annotation.PostMapping;
-import org.springframework.web.bind.annotation.RequestParam;
-import org.springframework.ui.Model;
 
-import es.dit.isst.glowapp.repository.ClienteRepository;
+// import es.dit.isst.glowapp.model.Cliente;
+// import es.dit.isst.glowapp.model.Negocio;
+// import es.dit.isst.glowapp.repository.ClienteRepository;
+// import es.dit.isst.glowapp.repository.NegocioRepository;
 
-import es.dit.isst.glowapp.model.Cliente;
 
 @Controller
 public class FrontController {
-
-    @Autowired
-    private ClienteRepository clienteRepository;
 
     @GetMapping("/")
     public String inicio() {

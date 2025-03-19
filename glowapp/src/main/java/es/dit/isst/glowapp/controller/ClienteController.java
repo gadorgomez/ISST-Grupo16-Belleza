@@ -44,7 +44,7 @@ public class ClienteController {
         return ResponseEntity.created(new URI("/clientes/" + savedCliente.getId())).body(savedCliente);
     }
 
-    @PostMapping("/clientes/register")
+    @PostMapping("/registro")
     public String registerCliente(@RequestParam String nombre, @RequestParam String email, @RequestParam String telefono, @RequestParam String password) {
         Cliente cliente = new Cliente();
         cliente.setNombre(nombre);
@@ -52,7 +52,7 @@ public class ClienteController {
         cliente.setTelefono(telefono);
         cliente.setPassword(password);
         clienteRepository.save(cliente);
-        return "redirect:/"; // Redirige a inicio
+        return "redirect:/login"; // Redirige a inicio
     }
 
     @PutMapping("/{id}")
