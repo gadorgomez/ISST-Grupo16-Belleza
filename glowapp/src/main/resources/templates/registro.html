@@ -17,96 +17,11 @@
             <h2>¡Bienvenid@!</h2>
             <img src="/img/logo.png" alt="GlowApp Logo" class="logo-below-title">
             
-
-           
-           
-            
             <div class="button-group">
                 <button onclick="mostrarFormulario('cliente')">Cliente</button>
                 <button onclick="mostrarFormulario('negocio')">Negocio</button>
-            
                 
-
-
-
-
-
-                <!-- <form th:action="@{/clientes/register}" method="post">
-                    <div class="form-group">
-                        <label for="username">Nombre de Usuario</label>
-                        <input type="text" name="nombre" placeholder="Tu nombre de usuario" required>
-                    </div>
-                    <div class="form-group">
-                        <label for="email">Correo Electrónico</label>
-                        <input type="email" name="email" placeholder="Tu correo" required>
-                    </div>
-                    <div class="form-group">
-                        <label for="password">Contraseña</label>
-                        <input type="password" name="password" placeholder="Tu contraseña" required>
-                    </div>
-                    <div class="form-group">
-                        <label for="phone">Número de Teléfono</label>
-                        <input type="text" name="telefono" placeholder="Tu número de teléfono" required>
-                    </div>
-                    <button class="submit-btn">Registrarse</button>
-                </form>
-                
-                <form id="form-register-negocio" style="display: none;">
-                    <div class="form-group">
-                        <label for="business-name">Nombre del Negocio</label>
-                        <input type="text" id="business-name" placeholder="Nombre del negocio">
-                    </div>
-                    <div class="form-group">
-                        <label for="business-email">Correo Electrónico</label>
-                        <input type="email" id="business-email" placeholder="Correo del negocio">
-                    </div>
-                    <div class="form-group">
-                        <label for="business-password">Contraseña</label>
-                        <input type="password" id="business-password" placeholder="Contraseña del negocio">
-                    </div>
-                    <div class="form-group">
-                        <label for="business-phone">Número de Teléfono</label>
-                        <input type="text" id="business-phone" placeholder="Número de contacto">
-                    </div>
-                    <div class="form-group">
-                        <label for="business-services">Servicios que Ofrece</label>
-                        <input type="text" id="business-services" placeholder="Ej. Corte, Peinado, Masajes">
-                    </div>
-                    <button class="submit-btn">Registrarse</button>
-                </form>
-
-                <form th:action="@{/negocios/register}" method="post">
-                    <div class="form-group">
-                        <label for="business-name">Nombre del Negocio</label>
-                        <input type="text" name="nombre" placeholder="Nombre del negocio" required>
-                    </div>
-                    <div class="form-group">
-                        <label for="business-email">Correo Electrónico</label>
-                        <input type="email" name="email" placeholder="Correo del negocio" required>
-                    </div>
-                    <div class="form-group">
-                        <label for="business-password">Contraseña</label>
-                        <input type="password" name="password" placeholder="Contraseña del negocio" required>
-                    </div>
-                    <div class="form-group">
-                        <label for="business-phone">Número de Teléfono</label>
-                        <input type="text" name="telefono" placeholder="Número de contacto" required>
-                    </div>
-                    <div class="form-group">
-                        <label for="business-services">Servicios que Ofrece</label>
-                        <input type="text" name="servicios" placeholder="Ej. Corte, Peinado, Masajes" required>
-                    </div>
-                    <button class="submit-btn">Registrarse</button>
-                </form>         -->
-
-
-
-
-
-
-                
-
-                <form id="formCliente" th:action="@{/clientes/registro}" method="post" style="display:none;">
+                <form id="formCliente" th:action="@{/clientes/registro}" method="post" style="display:none;"> <!-- aqui es donde hay que poner los html donde quieres que vaya -->
                     <h2>Registro Cliente</h2>
                     <input type="text" name="nombre" placeholder="Nombre de Usuario" required><br>
                     <input type="email" name="email" placeholder="Correo Electrónico" required><br>
@@ -115,7 +30,7 @@
                     <button type="submit">Registrarse</button>
                 </form>
 
-                <form id="formNegocio" th:action="@{/negocios/registro}" method="post" style="display:none;">
+                <form id="formNegocio" th:action="@{/negocios/registro}" method="post" style="display:none;"> <!-- aqui es donde hay que poner los html donde quieres que vaya -->
                     <h2>Registro Negocio</h2>
                     <input type="text" name="nombre" placeholder="Nombre del Negocio" required><br>
                     <input type="email" name="email" placeholder="Correo Electrónico" required><br>
@@ -124,15 +39,10 @@
                     <input type="text" name="servicios" placeholder="Servicios que ofrece"><br>
                     <button type="submit">Registrarse</button>
                 </form>
-    
 
-            
-            
             <button class="back-btn" onclick="window.location.href='/'">Volver a la Página Principal</button>
             <button class="back-btn" onclick="window.location.href='/login'">¿Ya te has registrado?</button>
             
-          
-           
         </div>
     </div>
 
