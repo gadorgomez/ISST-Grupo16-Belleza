@@ -15,8 +15,8 @@
         <nav>
             <ul>
                 <li><a href="/">Inicio</a></li>
-                <li><a href="/cliente/citas">Mis Citas</a></li>
-                <li><a href="/cliente/perfil">Perfil</a></li>
+                <li><a href="/clientes/citas">Mis Citas</a></li>
+                <li><a href="/clientes/editar">Perfil</a></li>
                 <li><a href="/logout">Cerrar Sesión</a></li>
             </ul>
         </nav>
@@ -29,8 +29,8 @@
             <p><strong>Teléfono:</strong> <span th:text="${cliente.telefono}">123456789</span></p>
 
             <div class="actions">
-                <button onclick="window.location.href='/cliente/citas'">Ver Mis Citas</button>
-                <button onclick="window.location.href='/cliente/editar'">Editar Perfil</button>
+                <button onclick="window.location.href='/clientes/citas'">Ver Mis Citas</button>
+                <button onclick="window.location.href='/clientes/editar'">Editar Perfil</button>
                 <button onclick="window.location.href='/'">Cerrar Sesión</button>
             </div>
         </section>

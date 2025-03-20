@@ -20,6 +20,9 @@ public class Negocio {
     private String telefono;
     private String password;
     private String email;
+    private String imagen; // URL o nombre del archivo de la imagen
+    private String descripcion;
+    private String horario;
 
 
     @OneToMany(mappedBy="negocio", cascade=CascadeType.ALL)
@@ -40,6 +43,13 @@ public class Negocio {
     public void setEmail(String email) { this.email = email; }
     public String getPassword() { return password; }
     public void setPassword(String password) { this.password = password; }
+    public String getImagen() { return imagen; }
+    public void setImagen(String imagen) { this.imagen = imagen; }
+    public String getDescripcion() { return descripcion; }
+    public void setDescripcion(String descripcion) { this.descripcion = descripcion; }
+    public String getHorario() { return horario; }
+    public void setHorario(String horario) { this.horario = horario; }
+
     public List<Servicio> getServicios() { return servicios; }
     public void setServicios(List<Servicio> servicios) { 
         this.servicios = servicios;

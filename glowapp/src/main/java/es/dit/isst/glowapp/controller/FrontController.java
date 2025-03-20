@@ -4,9 +4,9 @@ import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.GetMapping;
 
+import es.dit.isst.glowapp.model.Cliente;
 import es.dit.isst.glowapp.model.Negocio;
 import jakarta.servlet.http.HttpSession;
-// import es.dit.isst.glowapp.model.Negocio;
 // import es.dit.isst.glowapp.repository.ClienteRepository;
 // import es.dit.isst.glowapp.repository.NegocioRepository;
 
@@ -18,26 +18,6 @@ public class FrontController {
     public String inicio() {
         return "inicio"; // carga inicio.html
     }
-
-    // @GetMapping("/cliente/login")
-    // public String loginClienteForm() {
-    //     return "cliente/login"; // templates/cliente/login.html
-    // }
-
-    // @GetMapping("/cliente/registro")
-    // public String registroClienteForm() {
-    //     return "cliente/registro"; // templates/cliente/registro.html
-    // }
-
-    // @GetMapping("/negocio/login")
-    // public String loginNegocioForm() {
-    //     return "negocio/login"; // templates/negocio/login.html
-    // }
-
-    // @GetMapping("/negocio/registro")
-    // public String registroNegocioForm() {
-    //     return "negocio/registro"; // templates/negocio/registro.html
-    // }
 
     @GetMapping("/registro")
     public String registro() {
@@ -61,13 +41,15 @@ public class FrontController {
         return "contactanos"; // Carga contactanos.html desde templates/
     }
 
-
-
-    // @GetMapping("/cliente")
-    // public String panelCliente(@ModelAttribute("cliente") Cliente cliente, Model model) {
-    //     model.addAttribute("cliente", cliente);
-    //     return "cliente/cliente"; // Renderiza cliente.html
-    // }
+    @GetMapping("/cliente")
+    public String clientePanel(HttpSession session, Model model) {
+        Cliente cliente = (Cliente) session.getAttribute("cliente");
+        if (cliente == null) {
+            return "redirect:/login";
+        }
+        model.addAttribute("cliente", cliente);
+        return "cliente/cliente"; // Renderiza negocio.html en /templates/negocio
+    }
 
     @GetMapping("/negocio")
     public String negocioPanel(HttpSession session, Model model) {
