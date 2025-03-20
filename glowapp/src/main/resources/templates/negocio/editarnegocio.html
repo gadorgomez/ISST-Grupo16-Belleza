@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Editar Negocio - GlowApp</title>
+    <link rel="stylesheet" href="/css/styleeditarnegocio.css">
+</head>
+<body>
+
+    <header>
+        <div class="logo">
+            <img src="/img/logo.png" alt="GlowApp Logo">
+        </div>
+        <nav>
+            <ul>
+                <li><a href="/">Inicio</a></li>
+                <li><a href="/negocio">Panel</a></li>
+                <li><a href="/logout">Cerrar Sesión</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main>
+        <section class="editar-negocio">
+            <h2>Editar Información del Negocio</h2>
+
+            <form th:action="@{/negocios/editar}" method="post">
+                
+                <input type="hidden" name="id" th:value="${negocio.id}"/>
+                
+                <div class="form-group">
+                    <label>Nombre:</label>
+                    <input type="text" th:value="${negocio.nombre}" disabled>
+                </div>
+
+                <div class="form-group">
+                    <label>Dirección:</label>
+                    <input type="text" name="direccion" th:value="${negocio.direccion}" required>
+                </div>
+
+                <div class="form-group">
+                    <label>Teléfono:</label>
+                    <input type="text" name="telefono" th:value="${negocio.telefono}" required>
+                </div>
+
+                <div class="form-group">
+                    <label>Email:</label>
+                    <input type="email" name="email" th:value="${negocio.email}" required>
+                </div>
+
+                <div class="form-group">
+                    <label>Contraseña:</label>
+                    <input type="password" name="password" th:value="${negocio.password}" required>
+                </div>
+
+                <div class="form-group">
+                    <label>Imagen (URL):</label>
+                    <input type="text" name="imagen" th:value="${negocio.imagen}">
+                </div>
+
+                <div class="form-group">
+                    <label>Descripción:</label>
+                    <textarea name="descripcion" rows="3" th:text="${negocio.descripcion}"></textarea>
+                </div>
+
+                <div class="form-group">
+                    <label>Horario:</label>
+                    <input type="text" name="horario" th:value="${negocio.horario}">
+                </div>
+
+                <h3>Servicios Ofrecidos</h3>
+                <div th:each="servicio, iterStat : ${negocio.servicios}" class="servicio-block">
+                    <div class="form-group">
+                        <label>Nombre Servicio:</label>
+                        <input type="text" name="serviciosWrapper.servicios[__${iterStat.index}__].nombre" th:value="${servicio.nombre}" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Precio (€):</label>
+                        <input type="number" step="0.01" name="serviciosWrapper.servicios[__${iterStat.index}__].precio" th:value="${servicio.precio}" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Duración (minutos):</label>
+                        <input type="number" name="serviciosWrapper.servicios[__${iterStat.index}__].duracion" th:value="${servicio.duracion}" required>
+                    </div>
+                    <input type="hidden" name="serviciosWrapper.servicios[__${iterStat.index}__].id" th:value="${servicio.id}">
+                    <button formaction="#" class="delete-service-btn">Eliminar</button>
+                    <hr>
+                </div>
+
+                <!-- Botón para añadir un nuevo servicio (puede usarse con JS dinámico más adelante) -->
+                <div class="form-group">
+                    <button type="button" onclick="alert('Funcionalidad para añadir nuevos servicios pendiente')">Añadir Nuevo Servicio</button>
+                </div>
+
+                <div class="form-group">
+                    <button type="submit">Guardar Cambios</button>
+                </div>
+            </form>
+        </section>
+    </main>
+
+</body>
+</html>
