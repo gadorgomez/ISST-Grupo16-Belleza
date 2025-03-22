@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>GlowApp - Salones de Belleza</title>
-    <link rel="stylesheet" href="/css/styles.css">
+    <link rel="stylesheet" href="/css/stylesinicio.css">
 </head>
 <body>
     <header>
@@ -71,20 +71,14 @@
                 </form>
             </div>
             <div class="salon-list" onclick="window.location.href='registro'">
-                <div class="salon-card">
-                    <img src="img/dublin_barber.jpg" alt="Dublin BarberShop">
-                    <h3>Dublin BarberShop</h3>
-                    <p>⭐ 4.7 (1005)</p>
-                </div>
-                <div class="salon-card">
-                    <img src="img/imagen_peluqueria.jpg" alt="Peluquería Imagen">
-                    <h3>Peluquería Imagen</h3>
-                    <p>⭐ 4.6 (289)</p>
-                </div>
-                <div class="salon-card">
-                    <img src="img/anylu_belleza.jpg" alt="AnyLu Belleza y Armonía">
-                    <h3>AnyLu Belleza y Armonía</h3>
-                    <p>⭐ 5.0 (35)</p>
+                <div th:each="negocio : ${negocios}" class="salon-card">
+                    <img src="img/imagen_peluqueria.jpg" alt="Imagen Negocio">
+                    <h3 th:text="${negocio.nombre}">Nombre Negocio</h3>
+                    <p><strong>Dirección:</strong> <span th:text="${negocio.direccion}">Calle Falsa</span></p>
+                    <p><strong>Teléfono:</strong> <span th:text="${negocio.telefono}">123456789</span></p>
+                    <!-- <p><strong>Horario:</strong> <span th:text="#">10:00 - 20:00</span></p>
+                    <p><strong>Precio:</strong> <span th:text="#">10€</span></p>
+                    <p><strong>Rating:</strong> <span th:text="#">10€</span></p> -->
                 </div>
             </div>
         </section>

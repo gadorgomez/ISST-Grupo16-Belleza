@@ -3,6 +3,8 @@ package es.dit.isst.glowapp.model;
 import java.util.List;
 import java.util.Objects;
 
+import com.fasterxml.jackson.annotation.JsonIgnore;
+
 import jakarta.persistence.CascadeType;
 import jakarta.persistence.Entity;
 import jakarta.persistence.GeneratedValue;
@@ -21,6 +23,7 @@ public class Cliente {
     private String password;
 
     @OneToMany(mappedBy="cliente", cascade=CascadeType.ALL)
+    @JsonIgnore
     private List<Cita> citas;
 
     public Cliente() {} // Constructor vacío

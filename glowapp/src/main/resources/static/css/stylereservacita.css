@@ -1,0 +1,109 @@
+/* General */
+body {
+    font-family: 'Segoe UI', sans-serif;
+    background-color: #fdfdfd;
+    margin: 0;
+    padding: 0;
+}
+
+.header {
+    background-color: #ffc0cb;
+    padding: 1rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.header h1 {
+    color: #fff;
+    margin: 0;
+}
+
+.nav-buttons {
+    display: flex;
+    gap: 1rem;
+}
+
+.nav-buttons a {
+    background-color: white;
+    color: #ff69b4;
+    padding: 0.5rem 1rem;
+    border-radius: 20px;
+    text-decoration: none;
+    font-weight: bold;
+    transition: 0.3s;
+}
+
+.nav-buttons a:hover {
+    background-color: #ff69b4;
+    color: white;
+}
+
+.container {
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    padding: 2rem;
+    gap: 3rem;
+}
+
+/* Calendario */
+#calendar {
+    max-width: 600px;
+    width: 100%;
+    background-color: white;
+    box-shadow: 0px 0px 10px rgba(0,0,0,0.1);
+    padding: 1rem;
+    border-radius: 10px;
+}
+
+/* Horario */
+.horario-container {
+    flex: 1;
+    background-color: white;
+    box-shadow: 0px 0px 10px rgba(0,0,0,0.1);
+    padding: 1rem;
+    border-radius: 10px;
+}
+
+.horario-container h3 {
+    color: #ff69b4;
+}
+
+.horario-container ul {
+    list-style: none;
+    padding: 0;
+}
+
+.horario-container li {
+    margin: 0.5rem 0;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.horario-container button {
+    background-color: #ff69b4;
+    color: white;
+    border: none;
+    padding: 0.4rem 1rem;
+    border-radius: 10px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.horario-container button:hover {
+    background-color: #ff4081;
+}
+
+/* Responsive */
+@media (max-width: 900px) {
+    .container {
+        flex-direction: column;
+        align-items: center;
+    }
+
+    #calendar {
+        max-width: 100%;
+    }
+}

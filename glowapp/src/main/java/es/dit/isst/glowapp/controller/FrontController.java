@@ -1,22 +1,29 @@
 package es.dit.isst.glowapp.controller;
 
+import java.util.List;
+
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.GetMapping;
 
 import es.dit.isst.glowapp.model.Cliente;
 import es.dit.isst.glowapp.model.Negocio;
+import es.dit.isst.glowapp.repository.NegocioRepository;
 import jakarta.servlet.http.HttpSession;
-// import es.dit.isst.glowapp.repository.ClienteRepository;
-// import es.dit.isst.glowapp.repository.NegocioRepository;
 
 
 @Controller
 public class FrontController {
 
+    @Autowired
+    private NegocioRepository negocioRepository;
+
     @GetMapping("/")
-    public String inicio() {
-        return "inicio"; // carga inicio.html
+    public String inicio(Model model) {
+        List<Negocio> negocios = negocioRepository.findAll();
+        model.addAttribute("negocios", negocios);
+        return "inicio";
     }
 
     @GetMapping("/registro")

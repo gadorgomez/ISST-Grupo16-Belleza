@@ -2,6 +2,8 @@ package es.dit.isst.glowapp.model;
 
 import java.util.Objects;
 
+import com.fasterxml.jackson.annotation.JsonIgnore;
+
 import jakarta.persistence.Entity;
 import jakarta.persistence.FetchType;
 import jakarta.persistence.GeneratedValue;
@@ -22,17 +24,26 @@ public class Cita {
     private String fecha;
     
     private String estado; // Confirmada, Cancelada, Pendiente
+
+    private Integer hora; // Hora de la cita
+
+    private Integer puntuacion; // valores del 1 al 5
+
+    private Boolean valorada = false; // para saber si ya se valoró o no
     
     @ManyToOne(fetch=FetchType.EAGER)
     @JoinColumn(name="ClienteID", referencedColumnName="ID")
+    @JsonIgnore
     private Cliente cliente;
 
     @ManyToOne(fetch=FetchType.EAGER)
     @JoinColumn(name="NegocioID", referencedColumnName="ID")
+    @JsonIgnore
     private Negocio negocio;
     
     @ManyToOne(fetch=FetchType.EAGER)
     @JoinColumn(name="ServicioID", referencedColumnName="ID")
+    @JsonIgnore
     private Servicio servicio;
     
     // Getters y Setters
@@ -48,6 +59,13 @@ public class Cita {
     public void setNegocio(Negocio negocio) { this.negocio = negocio; }
     public Servicio getServicio() { return servicio; }
     public void setServicio(Servicio servicio) { this.servicio = servicio; }
+    public Integer getPuntuacion() { return puntuacion; }
+    public void setPuntuacion(Integer puntuacion) { this.puntuacion = puntuacion; }
+    public Boolean getValorada() { return valorada; }
+    public void setValorada(Boolean valorada) { this.valorada = valorada; }
+    public Integer getHora() { return hora; }
+    public void setHora(Integer hora) { this.hora = hora; }
+
 
     @Override
     public int hashCode() { return Objects.hash(id, fecha, estado, cliente, negocio, servicio); }

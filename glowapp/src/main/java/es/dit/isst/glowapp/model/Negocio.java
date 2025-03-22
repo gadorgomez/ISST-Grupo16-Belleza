@@ -2,6 +2,8 @@ package es.dit.isst.glowapp.model;
 
 import java.util.List;
 
+import com.fasterxml.jackson.annotation.JsonIgnore;
+
 import jakarta.persistence.CascadeType;
 import jakarta.persistence.Entity;
 import jakarta.persistence.GeneratedValue;
@@ -23,12 +25,15 @@ public class Negocio {
     private String imagen; // URL o nombre del archivo de la imagen
     private String descripcion;
     private String horario;
+    private Double rating = 0.0;
 
 
     @OneToMany(mappedBy="negocio", cascade=CascadeType.ALL)
+    @JsonIgnore
     private List<Servicio> servicios;
     
     @OneToMany(mappedBy="negocio", cascade=CascadeType.ALL)
+    @JsonIgnore
     private List<Cita> citas;
 
     public Integer getId() { return id; }
@@ -49,6 +54,8 @@ public class Negocio {
     public void setDescripcion(String descripcion) { this.descripcion = descripcion; }
     public String getHorario() { return horario; }
     public void setHorario(String horario) { this.horario = horario; }
+    public Double getRating() { return rating; }
+    public void setRating(Double rating) { this.rating = rating; }
 
     public List<Servicio> getServicios() { return servicios; }
     public void setServicios(List<Servicio> servicios) { 

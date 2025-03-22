@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Reservar Cita - GlowApp</title>
+    <link href="https://cdn.jsdelivr.net/npm/fullcalendar@6.1.8/index.global.min.css" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/fullcalendar@6.1.8/index.global.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/fullcalendar@6.1.8/locales/es.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/fullcalendar@6.1.8/locales-all.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/fullcalendar@6.1.8/main.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/fullcalendar@6.1.8/interaction/main.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/fullcalendar@6.1.8/daygrid/main.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/fullcalendar@6.1.8/timegrid/main.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/fullcalendar@6.1.8/list/main.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/fullcalendar@6.1.8/bootstrap/main.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/fullcalendar@6.1.8/moment/main.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/fullcalendar@6.1.8/moment-timezone/main.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/fullcalendar@6.1.8/moment/main.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/fullcalendar@6.1.8/moment-timezone/main.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/fullcalendar@6.1.8/moment/main.min.js"></script>
+    <link rel="stylesheet" href="/css/stylenegociodetalle.css">
+</head>
+<body>
+
+    <header>
+        <div class="logo">
+            <a href="/clientes/clienteppal">
+                <img src="/img/logo.png" alt="GlowApp Logo">
+            </a>
+        </div>
+        <nav>
+            <ul>
+                <li><a href="/clientes/clienteppal">Inicio</a></li>
+                <li><a href="/clientes/perfil">Mi Perfil</a></li>
+                <li><a href="/">Cerrar Sesión</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <div class="main-container">
+        <div id="calendar-container">
+            <div id="calendar"></div>
+        </div>
+
+        <div id="horario">
+            <h3 id="horario-titulo">Seleccione un día</h3>
+            <ul id="horas-lista"></ul>
+        </div>
+    </div>
+
+    <script th:inline="javascript">
+        // Serializamos correctamente las citas como JSON
+        var citas = /*[[${citasJson}]]*/ [];
+        citas = JSON.parse(citas);
+        //var citas = [];
+
+        var eventos = citas.map(function(cita) {
+        return {
+            title: cita.clienteNombre + (cita.servicioNombre ? " - " + cita.servicioNombre : ""),
+            start: cita.fecha,
+            allDay: true
+        };
+    });
+
+        document.addEventListener('DOMContentLoaded', function() {
+            var calendarEl = document.getElementById('calendar');
+
+            var calendar = new FullCalendar.Calendar(calendarEl, {
+                initialView: 'dayGridMonth',
+                events: eventos,
+                dateClick: function(info) {
+                    cargarHoras(info.dateStr);
+                }
+            });
+
+            calendar.render();
+
+            function cargarHoras(fecha) {
+                var horarioDiv = document.getElementById("horario");
+                horarioDiv.innerHTML = "<h3>Horario para " + fecha + "</h3><ul id='horas-lista'></ul>";
+                var lista = document.getElementById("horas-lista");
+
+                for (var hora = 10; hora <= 20; hora++) {
+                    var li = document.createElement("li");
+                    li.classList.add("hora-item");
+
+                    li.innerHTML = `
+                        <span>${hora}:00</span>
+                        <form method="post" action="/clientes/reservar/cita">
+                            <input type="hidden" name="negocioId" value="[[${negocio.id}]]">
+                            <input type="hidden" name="fecha" value="${fecha}">
+                            <input type="hidden" name="hora" value="${hora}">
+                            <button type="submit">Reservar</button>
+                        </form>
+                    `;
+                    lista.appendChild(li);
+                }
+            }
+        });
+    </script>
+
+
+</body>
+</html>

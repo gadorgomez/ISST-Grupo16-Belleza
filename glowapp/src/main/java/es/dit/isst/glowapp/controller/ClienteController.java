@@ -15,9 +15,18 @@ import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestParam;
+import org.springframework.web.bind.annotation.SessionAttribute;
 
+import com.fasterxml.jackson.core.JsonProcessingException;
+import com.fasterxml.jackson.databind.ObjectMapper;
+
+import es.dit.isst.glowapp.dto.CitaDTO;
+import es.dit.isst.glowapp.model.Cita;
 import es.dit.isst.glowapp.model.Cliente;
+import es.dit.isst.glowapp.model.Negocio;
+import es.dit.isst.glowapp.repository.CitaRepository;
 import es.dit.isst.glowapp.repository.ClienteRepository;
+import es.dit.isst.glowapp.repository.NegocioRepository;
 import jakarta.servlet.http.HttpSession;
 
 @Controller
@@ -26,6 +35,15 @@ public class ClienteController {
 
     @Autowired
     private ClienteRepository clienteRepository;
+
+    @Autowired
+    private NegocioRepository negocioRepository;
+
+    @Autowired
+    private CitaRepository citaRepository;
+
+    @Autowired
+    private ObjectMapper objectMapper;
 
     @GetMapping
     public List<Cliente> getAllClientes() {
@@ -56,8 +74,49 @@ public class ClienteController {
         return "redirect:/login"; // Redirige a inicio
     }
 
-    @PostMapping("/perfil")
+    @PostMapping("/clienteppal")
     public String loginCliente(@RequestParam String nombre, @RequestParam String password, Model model, HttpSession session) {
+        Cliente cliente = clienteRepository.findByNombre(nombre).stream().findFirst().orElse(null);
+        if (cliente != null && cliente.getPassword().equals(password)) {
+            // Login correcto: pasar datos al modelo si quieres
+            model.addAttribute("cliente", cliente);
+            session.setAttribute("cliente", cliente);
+            return "redirect:/clientes/clienteppal"; 
+        } else {
+            // Login fallido: redirigir o mostrar mensaje
+            return "redirect:/registro"; // Redirige a registro
+        }
+    }
+
+    @GetMapping("/clienteppal")
+    public String paginaCliente(HttpSession session, Model model) {
+        Cliente cliente = (Cliente) session.getAttribute("cliente");
+        if (cliente == null) {
+            return "redirect:/login";
+        }
+
+        List<Negocio> negocios = negocioRepository.findAll();
+
+        model.addAttribute("cliente", cliente);
+        model.addAttribute("negocios", negocios);
+
+        return "cliente/clienteppal"; // Renderiza cliente.html
+    }
+
+    @GetMapping("/perfil")
+    public String verPerfilCliente(HttpSession session, Model model) {
+        Cliente cliente = (Cliente) session.getAttribute("cliente");
+
+        if (cliente == null) {
+            return "redirect:/login";
+        }
+
+        model.addAttribute("cliente", cliente);
+        return "redirect:/cliente"; // Usa cliente.html para mostrar perfil
+    }
+
+    @PostMapping("/perfil")
+    public String perfilCliente(@RequestParam String nombre, @RequestParam String password, Model model, HttpSession session) {
         Cliente cliente = clienteRepository.findByNombre(nombre).stream().findFirst().orElse(null);
         if (cliente != null && cliente.getPassword().equals(password)) {
             // Login correcto: pasar datos al modelo si quieres
@@ -69,6 +128,7 @@ public class ClienteController {
             return "redirect:/registro"; // Redirige a registro
         }
     }
+
 
     // Mostrar formulario de edición
     @GetMapping("/editar")
@@ -112,6 +172,68 @@ public class ClienteController {
         } else {
             return "redirect:/";
         }
+    }
+
+    @GetMapping("/clienteppal/negocio/{id}")
+    public String verNegocioDetalle(@PathVariable Integer id, Model model) {
+        Negocio negocio = negocioRepository.findById(id).orElse(null);
+        if (negocio != null) {
+            model.addAttribute("negocio", negocio);
+            return "cliente/negociodetalle";
+        } else {
+            return "redirect:/clientes/clienteppal";
+        }
+    }
+
+    @GetMapping("/reservar/{id}")
+    public String mostrarCalendarioReservas(@PathVariable Integer id, Model model) throws JsonProcessingException {
+        Negocio negocio = negocioRepository.findById(id).orElse(null);
+        if (negocio != null) {
+            List<Cita> citas = citaRepository.findByNegocio(negocio);
+
+            List<CitaDTO> citasDTO = citas.stream()
+                .map(cita -> new CitaDTO(
+                        cita.getCliente() != null ? cita.getCliente().getNombre() : "Sin cliente",
+                        cita.getServicio() != null ? cita.getServicio().getNombre() : "",
+                        cita.getFecha()
+                ))
+                .toList();
+
+            String citasJson = objectMapper.writeValueAsString(citasDTO); // Convertimos a JSON
+            model.addAttribute("negocio", negocio);
+            model.addAttribute("citasJson", citasJson); // Ahora sí, como JSON
+
+            return "cliente/reservacita";
+        } else {
+            return "redirect:/clientes/clienteppal";
+        }
+    }
+
+    @GetMapping("/reservacita")
+    public String reservaCita(Model model) throws Exception {
+        List<Cita> citas = (List<Cita>) citaRepository.findAll();// fetch citas from the database
+        String citasJson = objectMapper.writeValueAsString(citas);
+        model.addAttribute("citasJson", citasJson);
+        return "cliente/reservacita";
+    }
+
+    @PostMapping("/reservar/cita")
+    public String reservarCita(@RequestParam Integer negocioId, 
+                            @RequestParam String fecha, 
+                            @RequestParam Integer hora, 
+                            @SessionAttribute("cliente") Cliente cliente, 
+                            Model model) {
+        Negocio negocio = negocioRepository.findById(negocioId).orElse(null);
+        if (negocio != null) {
+            Cita cita = new Cita();
+            cita.setCliente(cliente);
+            cita.setNegocio(negocio);
+            cita.setFecha(fecha + " " + hora + ":00");
+            cita.setEstado("Pendiente");
+            citaRepository.save(cita);
+            return "redirect:/clientes/citas";
+        }
+        return "redirect:/clientes/clienteppal";
     }
 
     @DeleteMapping("/{id}")

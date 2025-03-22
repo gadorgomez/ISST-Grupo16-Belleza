@@ -24,7 +24,7 @@
 
             
             <div id="formCliente" style="display:none;">
-                <form th:action="@{/clientes/perfil}" method="post">  <!-- aqui es donde hay que poner los html donde quieres que vaya -->
+                <form th:action="@{/clientes/clienteppal}" method="post">  <!-- aqui es donde hay que poner los html donde quieres que vaya -->
                     <label for="nombreCliente">Nombre Cliente:</label>
                     <input type="text" id="nombreCliente" name="nombre" placeholder="Tu nombre de usuario" required>
 
@@ -49,6 +49,7 @@
             </div>
 
             <button class="back-btn" onclick="window.location.href='/'">Volver a la Página Principal</button>
+            <button class="back-btn" onclick="window.location.href='/registro'">¿No te has registrado todavía?</button>
             
 
 

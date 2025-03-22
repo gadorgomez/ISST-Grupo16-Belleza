@@ -13,10 +13,13 @@ import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.PutMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
 
 import es.dit.isst.glowapp.model.Cita;
+import es.dit.isst.glowapp.model.Negocio;
 import es.dit.isst.glowapp.repository.CitaRepository;
+import es.dit.isst.glowapp.repository.NegocioRepository;
 
 @RestController
 @RequestMapping("/citas")
@@ -24,6 +27,9 @@ public class CitaController {
 
     @Autowired
     private CitaRepository citaRepository;
+
+    @Autowired
+    private NegocioRepository negocioRepository;
 
     @GetMapping
     public List<Cita> getAllCitas() {
@@ -62,5 +68,34 @@ public class CitaController {
     public ResponseEntity<Void> deleteCita(@PathVariable Integer id) {
         citaRepository.deleteById(id);
         return ResponseEntity.ok().build();
+    }
+
+    @PostMapping("/citas/{id}/valorar")
+    public String valorarCita(@PathVariable Integer id, @RequestParam Integer puntuacion) {
+        Cita cita = citaRepository.findById(id).orElse(null);
+
+        if (cita != null && !Boolean.TRUE.equals(cita.getValorada())) {
+            cita.setPuntuacion(puntuacion);
+            cita.setValorada(true);
+            citaRepository.save(cita);
+
+            // Recalcular rating del negocio
+            Negocio negocio = cita.getNegocio(); // Asumiendo que Cita tiene relación con Negocio
+
+            List<Cita> citasNegocio = negocio.getCitas();
+
+            List<Cita> citasValoradas = citasNegocio.stream()
+                .filter(c -> Boolean.TRUE.equals(c.getValorada()))
+                .toList();
+
+            if (!citasValoradas.isEmpty()) {
+                double suma = citasValoradas.stream().mapToInt(Cita::getPuntuacion).sum();
+                double media = suma / citasValoradas.size();
+                negocio.setRating(media);
+                negocioRepository.save(negocio);
+            }
+        }
+
+        return "redirect:/clientes/clienteppal"; // O a donde prefieras redirigir
     }
 }

@@ -17,6 +17,7 @@ import org.springframework.web.bind.annotation.RequestParam;
 import es.dit.isst.glowapp.dto.ServicioListWrapper;
 import es.dit.isst.glowapp.model.Negocio;
 import es.dit.isst.glowapp.model.Servicio;
+import es.dit.isst.glowapp.repository.CitaRepository;
 import es.dit.isst.glowapp.repository.NegocioRepository;
 import jakarta.servlet.http.HttpSession;
 
@@ -27,6 +28,9 @@ public class NegocioController {
 
     @Autowired
     private NegocioRepository negocioRepository;
+
+    @Autowired
+    private CitaRepository citaRepository;
 
     @PostMapping("/registro")
     public String registerNegocio(@RequestParam String nombre, @RequestParam String email, @RequestParam String telefono, @RequestParam String direccion, @RequestParam String password) {
@@ -122,6 +126,65 @@ public class NegocioController {
             return "redirect:/";
         }
     }
+
+    // @GetMapping("/citas")
+    // public String verCitasNegocio(HttpSession session, Model model) {
+    //     Negocio negocioSession = (Negocio) session.getAttribute("negocio");
+
+    //     if (negocioSession == null) {
+    //         return "redirect:/login";
+    //     }
+
+    //     // Volvemos a cargar el negocio completo desde la BBDD para evitar problemas Lazy
+    //     Optional<Negocio> negocioOptional = negocioRepository.findById(negocioSession.getId());
+    //     if (negocioOptional.isPresent()) {
+    //         Negocio negocio = negocioOptional.get();
+
+    //         // Forzar carga de citas
+    //         negocio.getCitas().size(); // Aquí Hibernate carga la lista
+
+    //         model.addAttribute("negocio", negocio);
+    //         model.addAttribute("citas", negocio.getCitas()); // Pásalas por separado
+
+    //         return "negocio/citasnegocio";
+    //     } else {
+    //         return "redirect:/";
+    //     }
+    // }
+
+
+    // @PostMapping("/citas/reservar")
+    // public String reservarHora(@RequestParam String fecha, @RequestParam Integer hora, HttpSession session) {
+    //     Negocio negocio = (Negocio) session.getAttribute("negocio");
+
+    //     if (negocio != null) {
+    //         Cita nuevaCita = new Cita();
+    //         nuevaCita.setNegocio(negocio);
+    //         nuevaCita.setFecha(fecha);
+    //         nuevaCita.setHora(hora);
+    //         // Aquí puedes vincular al cliente o dejarlo pendiente
+    //         citaRepository.save(nuevaCita);
+    //     }
+
+    //     return "redirect:/negocio/citasnegocio";
+    // }
+
+    // @GetMapping("/citas/dia/{fecha}")
+    // @ResponseBody
+    // public List<Cita> obtenerCitasDia(@PathVariable String fecha, HttpSession session) {
+    //     Negocio negocio = (Negocio) session.getAttribute("negocio");
+
+    //     if (negocio != null) {
+    //         // Filtrar las citas del negocio por fecha
+    //         List<Cita> citasDia = negocio.getCitas().stream()
+    //             .filter(c -> fecha.equals(c.getFecha()))
+    //             .toList();
+    //         return citasDia;
+    //     }
+
+    //     return new ArrayList<>();
+    // }
+
 
     @PostMapping("/negocios/delete/{id}")
     public String deleteNegocio(@PathVariable Integer id) {

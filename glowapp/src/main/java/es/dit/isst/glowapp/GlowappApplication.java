@@ -71,6 +71,19 @@ public class GlowappApplication {
                 servicio2.setNegocio(negocio1);
                 servicioRepository.save(servicio2);
 
+                // Crear cita para Pedro el 23 de marzo a las 12:00
+                Cliente clientePedro = clienteRepository.findByEmail("pedro@example.com");
+                if (clientePedro != null) {
+                    Servicio servicioCorte = servicioRepository.findByNombre("Corte de pelo").get(0); // Primer servicio
+                    Cita citaPedro = new Cita();
+                    citaPedro.setFecha("2025-03-23 12:00");
+                    citaPedro.setEstado("Confirmada");
+                    citaPedro.setCliente(clientePedro);
+                    citaPedro.setNegocio(negocio1);
+                    citaPedro.setServicio(servicioCorte);
+                    citaRepository.save(citaPedro);
+                }
+
                 // Crear cita solo si negocio recién creado
                 Cliente cliente1 = clienteRepository.findByEmail("pedro@example.com");
                 if (cliente1 != null) {
