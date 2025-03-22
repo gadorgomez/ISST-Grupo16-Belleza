@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>GlowApp - Bienvenido Cliente</title>
+    <link rel="stylesheet" href="/css/stylesinicio.css">
+</head>
+<body>
+
+<header>
+    <div class="logo">
+        <a href="/clientes/clienteppal">
+            <img src="/img/logo.png" alt="GlowApp Logo">
+        </a>
+    </div>
+    <nav>
+        <ul>
+            <li><a href="/clientes/clienteppal">Inicio</a></li>
+            <li><a href="/clientes/perfil">Mi Perfil</a></li>
+            <li><a href="/clientes/citas">Mis Citas</a></li>
+            <li><a href="/">Cerrar Sesión</a></li>
+        </ul>
+    </nav>
+</header>
+
+<main>
+
+    <aside class="filters">
+        <h3>Filtros</h3>
+
+        <label for="priceRange">
+            Rango de Precio: <span id="priceValue">5€</span>
+        </label>
+        <input type="range" id="priceRange" min="5" max="150" value="5" step="1" oninput="updatePriceValue(this.value)">
+        
+        <label>Servicios:</label>
+        <select>
+            <option>Manicura y pedicura</option>
+            <option selected>Peluquería</option>
+            <option>Masajes</option>
+            <option>Maquillaje</option>
+            <option>Tratamientos</option>
+        </select>
+
+        <label>Ratings</label>
+        <select>
+            <option>⭐⭐⭐⭐⭐</option>
+            <option>⭐⭐⭐⭐</option>
+            <option>⭐⭐⭐</option>
+            <option>⭐⭐</option>
+        </select>
+    </aside>
+
+    <section class="salons">
+        <h2>Negocios Disponibles</h2>
+        <div class="search-bar">
+            <form>
+                <div class="search-container">
+                    <input type="search" id="searchInput" placeholder="Buscar negocios..." class="search-input">
+                    <button type="submit" class="search-button">
+                        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" class="search-icon">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-5-5m0-8a8 8 0 1 1-16 0 8 8 0 0 1 16 0z"></path>
+                        </svg>
+                    </button>
+                </div>
+            </form>
+        </div>
+        <div class="salon-list">
+            <a th:href="@{/clientes/clienteppal/negocio/{id}(id=${negocio.id})}" th:each="negocio : ${negocios}">
+                <div class="salon-card">
+                    <img src="/img/imagen_peluqueria.jpg" alt="Imagen Negocio">
+                    <h3 th:text="${negocio.nombre}">Nombre Negocio</h3>
+                    <p><strong>Dirección:</strong> <span th:text="${negocio.direccion}">Calle Falsa</span></p>
+                    <p><strong>Teléfono:</strong> <span th:text="${negocio.telefono}">123456789</span></p>
+                    <p th:if="${negocio.rating != null}"><strong>Rating:</strong> <span th:text="${negocio.rating}">⭐⭐⭐⭐⭐</span></p>
+                </div>
+            </a>
+        </div>
+    </section>
+
+</main>
+
+<script>
+    function updatePriceValue(value) {
+        document.getElementById("priceValue").textContent = value + "€";
+    }
+</script>
+
+</body>
+</html>

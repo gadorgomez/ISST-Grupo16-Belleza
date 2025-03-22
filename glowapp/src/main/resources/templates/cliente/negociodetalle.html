@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title th:text="${negocio.nombre}">Negocio</title>
+    <link rel="stylesheet" href="/css/stylenegociodetalle.css">
+</head>
+<body>
+
+<header>
+    <div class="logo">
+        <a href="/clientes/clienteppal">
+            <img src="/img/logo.png" alt="GlowApp Logo">
+        </a>
+    </div>
+    <nav>
+        <ul>
+            <li><a href="/clientes/clienteppal">Inicio</a></li>
+            <li><a href="/clientes/perfil">Mi Perfil</a></li>
+            <li><a href="/clientes/citas">Mis Citas</a></li>
+            <li><a href="/">Cerrar Sesión</a></li>
+        </ul>
+    </nav>
+</header>
+
+<main>
+    <section class="negocio-detalle">
+        <h2 th:text="${negocio.nombre}">Nombre Negocio</h2>
+        <img th:src="${negocio.imagen != null} ? ${negocio.imagen} : '/img/imagen_peluqueria.jpg'" alt="Imagen del negocio" />
+        <p><strong>Dirección:</strong> <span th:text="${negocio.direccion}"></span></p>
+        <p><strong>Teléfono:</strong> <span th:text="${negocio.telefono}"></span></p>
+        <p><strong>Email:</strong> <span th:text="${negocio.email}"></span></p>
+        <p><strong>Horario:</strong> <span th:text="${negocio.horario}"></span></p>
+        <p><strong>Descripción:</strong> <span th:text="${negocio.descripcion}"></span></p>
+
+        <div class="actions">
+            <button th:onclick="|window.location.href='/clientes/reservar/${negocio.id}'|">Reservar Cita</button>
+            <button th:onclick="|window.location.href='/clientes/clienteppal'|">Volver</button>
+        </div>
+    </section>
+</main>
+
+</body>
+</html>

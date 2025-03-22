@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Editar Cliente - GlowApp</title>
+    <link rel="stylesheet" href="/css/styleeditarcliente.css">
+</head>
+<body>
+
+    <header>
+        <div class="logo">
+            <img src="/img/logo.png" alt="GlowApp Logo">
+        </div>
+        <nav>
+            <ul>
+                <li><a href="/clientes/clienteppal">Inicio</a></li>
+                <li><a href="/cliente">Perfil</a></li>
+                <li><a href="/logout">Cerrar Sesión</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main>
+        <section class="editar-cliente">
+            <h2>Editar Información del Cliente</h2>
+
+            <form th:action="@{/clientes/editar}" method="post">
+                
+                <input type="hidden" name="id" th:value="${cliente.id}"/>
+
+                <div class="form-group">
+                    <label>Nombre:</label>
+                    <input type="text" th:value="${cliente.nombre}" disabled>
+                </div>
+
+                <div class="form-group">
+                    <label>Email:</label>
+                    <input type="email" name="email" th:value="${cliente.email}" required>
+                </div>
+
+                <div class="form-group">
+                    <label>Teléfono:</label>
+                    <input type="text" name="telefono" th:value="${cliente.telefono}" required>
+                </div>
+
+                <div class="form-group">
+                    <label>Contraseña:</label>
+                    <input type="password" name="password" th:value="${cliente.password}" required>
+                </div>
+
+                <div class="form-group">
+                    <button type="submit">Guardar Cambios</button>
+                </div>
+            </form>
+        </section>
+    </main>
+
+</body>
+</html>

@@ -1,0 +1,134 @@
+/* Estilos generales */
+body {
+    font-family: Arial, sans-serif;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    /*flex-direction: column;*/
+    /*align-items: flex-start; /* Corrige el alineamiento a la izquierda */
+    align-items: left;
+    background-color: #ebe9e5;
+    padding-left: 10%; /* Añade un margen para alejarlo del borde izquierdo */
+}
+
+/* Encabezado (header) */
+header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    width: 100%;
+    background-color: rgb(3, 3, 3);
+    padding: 15px 30px;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+    height: 80px;
+    position: fixed;
+    top: 0;
+    left: 0;
+    overflow: visible;
+    padding-right: 80px;
+}
+
+/* Logo */
+.logo img {
+    height: 75px;
+    margin-left: 20px;
+}
+
+/* Navegación */
+nav ul {
+    list-style: none;
+    display: flex;
+    gap: 20px;
+    padding: 0;
+    margin: 0;
+}
+
+nav ul li a {
+    text-decoration: none;
+    color: #dbdbdb;
+    font-weight: bold;
+    padding: 8px 12px;
+    transition: color 0.3s;
+}
+
+nav ul li a:hover {
+    color: #ff6f61;
+}
+
+.enviar-buttons button {
+    padding: 8px 15px;
+    border: none;
+    background-color: #61ff69;
+    color: white;
+    border-radius: 5px;
+    cursor: pointer;
+    transition: background 0.3s;
+}
+
+
+/* Botones de Iniciar Sesión y Registrarse */
+.auth-buttons {
+    display: flex;
+    gap: 10px;
+    margin-right: 50px;
+}
+
+.auth-buttons button {
+    padding: 8px 15px;
+    border: none;
+    background-color: #ff6f61;
+    color: white;
+    border-radius: 5px;
+    cursor: pointer;
+    transition: background 0.3s;
+}
+
+.auth-buttons button:hover {
+    background-color: #e55a50;
+}
+
+/* Contenido Principal */
+main {
+    max-width: 800px;
+    padding-top: 100px;
+    text-align: left;
+    margin-left: 10%; 
+}
+
+/* Títulos */
+h1, h2 {
+    color: black;
+    margin-top: 20px;
+    text-align: left;
+}
+
+/* Párrafos */cd 
+p {
+    color: #333;
+    line-height: 1.6;
+    text-align: left;
+}
+
+/* Listas */
+ul {
+    list-style: none;
+    padding: 0;
+    text-align: left;
+}
+
+ul li {
+    margin: 10px 0;
+}
+
+/* Enlace para volver al inicio */
+.volver-inicio {
+    display: block;
+    margin-top: 30px;
+    color: #5a5ac9;
+    text-decoration: none;
+    font-weight: bold;
+}
+
+.volver-inicio:hover {
+    text-decoration: underline;
+}
