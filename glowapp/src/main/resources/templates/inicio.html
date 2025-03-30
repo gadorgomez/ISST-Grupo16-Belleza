@@ -72,7 +72,9 @@
             </div>
             <div class="salon-list" onclick="window.location.href='registro'">
                 <div th:each="negocio : ${negocios}" class="salon-card">
-                    <img src="img/imagen_peluqueria.jpg" alt="Imagen Negocio">
+                    <!-- <img th:src="'data:image/jpeg;base64,' + ${negocio.imagen}" alt="Imagen del negocio" /> -->
+                    <img th:if="${negocio.imagen != null}" th:src="'data:image/jpeg;base64,' + ${negocio.imagen}" alt="Imagen negocio" />
+                    <img th:if="${negocio.imagen == null}" th:src="@{/img/default.png}" alt="Imagen por defecto" />  
                     <h3 th:text="${negocio.nombre}">Nombre Negocio</h3>
                     <p><strong>Dirección:</strong> <span th:text="${negocio.direccion}">Calle Falsa</span></p>
                     <p><strong>Teléfono:</strong> <span th:text="${negocio.telefono}">123456789</span></p>
