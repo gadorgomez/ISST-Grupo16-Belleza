@@ -5,6 +5,7 @@ import java.util.List;
 import com.fasterxml.jackson.annotation.JsonIgnore;
 
 import jakarta.persistence.CascadeType;
+import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
@@ -22,8 +23,11 @@ public class Negocio {
     private String telefono;
     private String password;
     private String email;
+    @Column(length = 10485760) // 10MB
     private String imagen; // URL o nombre del archivo de la imagen
+    @Column(length = 500) 
     private String descripcion;
+
     private String horario;
     private Double rating = 0.0;
 

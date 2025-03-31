@@ -15,12 +15,7 @@ import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestParam;
-import org.springframework.web.bind.annotation.SessionAttribute;
 
-import com.fasterxml.jackson.core.JsonProcessingException;
-import com.fasterxml.jackson.databind.ObjectMapper;
-
-import es.dit.isst.glowapp.dto.CitaDTO;
 import es.dit.isst.glowapp.model.Cita;
 import es.dit.isst.glowapp.model.Cliente;
 import es.dit.isst.glowapp.model.Negocio;
@@ -42,20 +37,20 @@ public class ClienteController {
     @Autowired
     private CitaRepository citaRepository;
 
-    @Autowired
-    private ObjectMapper objectMapper;
+    // @Autowired
+    // private ObjectMapper objectMapper;
 
     @GetMapping
     public List<Cliente> getAllClientes() {
         return (List<Cliente>) clienteRepository.findAll();
     }
 
-    @GetMapping("/{id}")
-    public ResponseEntity<Cliente> getClienteById(@PathVariable Integer id) {
-        return clienteRepository.findById(id)
-                .map(ResponseEntity::ok)
-                .orElse(ResponseEntity.notFound().build());
-    }
+    // @GetMapping("/{id}")
+    // public ResponseEntity<Cliente> getClienteById(@PathVariable Integer id) {
+    //     return clienteRepository.findById(id)
+    //             .map(ResponseEntity::ok)
+    //             .orElse(ResponseEntity.notFound().build());
+    // }
 
     @PostMapping
     public ResponseEntity<Cliente> createCliente(@RequestBody Cliente cliente) throws URISyntaxException {
@@ -174,6 +169,19 @@ public class ClienteController {
         }
     }
 
+    @GetMapping("/miscitas")
+    public String mostrarMisCitas(Model model, HttpSession session) {
+        Cliente cliente = (Cliente) session.getAttribute("cliente");
+
+        if (cliente != null) {
+            List<Cita> citas = citaRepository.findByCliente(cliente);
+            model.addAttribute("citas", citas);
+            return "cliente/citas";
+        } else {
+            return "redirect:/login";
+        }
+    }
+
     @GetMapping("/clienteppal/negocio/{id}")
     public String verNegocioDetalle(@PathVariable Integer id, Model model) {
         Negocio negocio = negocioRepository.findById(id).orElse(null);
@@ -185,56 +193,7 @@ public class ClienteController {
         }
     }
 
-    @GetMapping("/reservar/{id}")
-    public String mostrarCalendarioReservas(@PathVariable Integer id, Model model) throws JsonProcessingException {
-        Negocio negocio = negocioRepository.findById(id).orElse(null);
-        if (negocio != null) {
-            List<Cita> citas = citaRepository.findByNegocio(negocio);
-
-            List<CitaDTO> citasDTO = citas.stream()
-                .map(cita -> new CitaDTO(
-                        cita.getCliente() != null ? cita.getCliente().getNombre() : "Sin cliente",
-                        cita.getServicio() != null ? cita.getServicio().getNombre() : "",
-                        cita.getFecha()
-                ))
-                .toList();
-
-            String citasJson = objectMapper.writeValueAsString(citasDTO); // Convertimos a JSON
-            model.addAttribute("negocio", negocio);
-            model.addAttribute("citasJson", citasJson); // Ahora sí, como JSON
-
-            return "cliente/reservacita";
-        } else {
-            return "redirect:/clientes/clienteppal";
-        }
-    }
-
-    @GetMapping("/reservacita")
-    public String reservaCita(Model model) throws Exception {
-        List<Cita> citas = (List<Cita>) citaRepository.findAll();// fetch citas from the database
-        String citasJson = objectMapper.writeValueAsString(citas);
-        model.addAttribute("citasJson", citasJson);
-        return "cliente/reservacita";
-    }
-
-    @PostMapping("/reservar/cita")
-    public String reservarCita(@RequestParam Integer negocioId, 
-                            @RequestParam String fecha, 
-                            @RequestParam Integer hora, 
-                            @SessionAttribute("cliente") Cliente cliente, 
-                            Model model) {
-        Negocio negocio = negocioRepository.findById(negocioId).orElse(null);
-        if (negocio != null) {
-            Cita cita = new Cita();
-            cita.setCliente(cliente);
-            cita.setNegocio(negocio);
-            cita.setFecha(fecha + " " + hora + ":00");
-            cita.setEstado("Pendiente");
-            citaRepository.save(cita);
-            return "redirect:/clientes/citas";
-        }
-        return "redirect:/clientes/clienteppal";
-    }
+    
 
     @DeleteMapping("/{id}")
     public ResponseEntity<Void> deleteCliente(@PathVariable Integer id) {

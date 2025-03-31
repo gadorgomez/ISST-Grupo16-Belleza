@@ -1,5 +1,7 @@
 package es.dit.isst.glowapp;
 
+import java.util.stream.StreamSupport;
+
 import org.springframework.boot.CommandLineRunner;
 import org.springframework.boot.SpringApplication;
 import org.springframework.boot.autoconfigure.SpringBootApplication;
@@ -58,23 +60,23 @@ public class GlowappApplication {
 
                 // Crear Servicios SOLO si negocio no existía
                 Servicio servicio1 = new Servicio();
-                servicio1.setNombre("Corte de pelo");
+                servicio1.setTipo(Servicio.TipoServicio.PELUQUERIA);
                 servicio1.setPrecio(15.0);
-                servicio1.setDuracion(30);
                 servicio1.setNegocio(negocio1);
                 servicioRepository.save(servicio1);
 
                 Servicio servicio2 = new Servicio();
-                servicio2.setNombre("Manicura");
+                servicio2.setTipo(Servicio.TipoServicio.MANICURA_PEDICURA);
                 servicio2.setPrecio(20.0);
-                servicio2.setDuracion(45);
                 servicio2.setNegocio(negocio1);
                 servicioRepository.save(servicio2);
 
                 // Crear cita para Pedro el 23 de marzo a las 12:00
                 Cliente clientePedro = clienteRepository.findByEmail("pedro@example.com");
                 if (clientePedro != null) {
-                    Servicio servicioCorte = servicioRepository.findByNombre("Corte de pelo").get(0); // Primer servicio
+                    Servicio servicioCorte = StreamSupport.stream(servicioRepository.findAll().spliterator(), false)
+                        .filter(s -> s.getTipo() == Servicio.TipoServicio.PELUQUERIA)
+                        .findFirst().orElse(null);
                     Cita citaPedro = new Cita();
                     citaPedro.setFecha("2025-03-23 12:00");
                     citaPedro.setEstado("Confirmada");
