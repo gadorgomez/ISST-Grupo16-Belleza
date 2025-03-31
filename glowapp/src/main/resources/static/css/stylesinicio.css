@@ -77,12 +77,14 @@ main {
 }
 
 .filters {
-    width: 20%; /* En vez de un ancho fijo */
+    width: 20%;
     min-width: 200px;
-    background: rgb(255, 255, 255);
+    background: rgba(255, 255, 255, 0.4);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
     padding: 20px;
-    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
     border-radius: 10px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
 }
 
 .filters h3 {
@@ -104,10 +106,12 @@ main {
 .salons {
     flex-grow: 1;
     margin-left: 20px;
-    background: rgb(255, 255, 255);
+    background: rgba(255, 255, 255, 0.4);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
     padding: 20px;
     border-radius: 10px;
-    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
 }
 
 .salons h2 {

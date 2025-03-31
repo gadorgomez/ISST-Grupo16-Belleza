@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <title>Editar Negocio - GlowApp</title>
-    <link rel="stylesheet" href="/css/styleeditarnegocio.css">
+    <link rel="stylesheet" href="/css/stylenegocioeditar.css">
 </head>
 <body>
 
@@ -13,9 +13,11 @@
         </div>
         <nav>
             <ul>
-                <li><a href="/">Inicio</a></li>
-                <li><a href="/negocio">Panel</a></li>
-                <li><a href="/logout">Cerrar Sesión</a></li>
+                <li><a href="/negocios/negocio">Inicio</a></li>
+                <li><a href="/citas/negocio/citas">Citas</a></li>
+                <li><a href="/negocios/editar">Mi negocio</a></li>
+
+                <li><a href="/">Cerrar Sesión</a></li>
             </ul>
         </nav>
     </header>
@@ -24,7 +26,7 @@
         <section class="editar-negocio">
             <h2>Editar Información del Negocio</h2>
 
-            <form th:action="@{/negocios/editar}" method="post">
+            <form th:action="@{/negocios/editar}" method="post" enctype="multipart/form-data">
                 
                 <input type="hidden" name="id" th:value="${negocio.id}"/>
                 
@@ -55,7 +57,7 @@
 
                 <div class="form-group">
                     <label>Imagen (URL):</label>
-                    <input type="text" name="imagen" th:value="${negocio.imagen}">
+                    <input type="file" name="imagenFile" accept="image/*">
                 </div>
 
                 <div class="form-group">
@@ -68,34 +70,39 @@
                     <input type="text" name="horario" th:value="${negocio.horario}">
                 </div>
 
-                <h3>Servicios Ofrecidos</h3>
-                <div th:each="servicio, iterStat : ${negocio.servicios}" class="servicio-block">
-                    <div class="form-group">
-                        <label>Nombre Servicio:</label>
-                        <input type="text" name="serviciosWrapper.servicios[__${iterStat.index}__].nombre" th:value="${servicio.nombre}" required>
-                    </div>
-                    <div class="form-group">
-                        <label>Precio (€):</label>
-                        <input type="number" step="0.01" name="serviciosWrapper.servicios[__${iterStat.index}__].precio" th:value="${servicio.precio}" required>
-                    </div>
-                    <div class="form-group">
-                        <label>Duración (minutos):</label>
-                        <input type="number" name="serviciosWrapper.servicios[__${iterStat.index}__].duracion" th:value="${servicio.duracion}" required>
-                    </div>
-                    <input type="hidden" name="serviciosWrapper.servicios[__${iterStat.index}__].id" th:value="${servicio.id}">
-                    <button formaction="#" class="delete-service-btn">Eliminar</button>
-                    <hr>
-                </div>
-
-                <!-- Botón para añadir un nuevo servicio (puede usarse con JS dinámico más adelante) -->
-                <div class="form-group">
-                    <button type="button" onclick="alert('Funcionalidad para añadir nuevos servicios pendiente')">Añadir Nuevo Servicio</button>
-                </div>
-
                 <div class="form-group">
                     <button type="submit">Guardar Cambios</button>
                 </div>
             </form>
+            <div>
+                <h3>Añadir servicio</h3>
+                <form th:action="@{/servicios/crear}" method="post">
+                    <label for="tipo">Tipo de servicio:</label>
+                    <select id="tipo" name="tipo" required>
+                        <option value="MANICURA_PEDICURA">Manicura y Pedicura</option>
+                        <option value="PELUQUERIA">Peluquería</option>
+                        <option value="MASAJES">Masajes</option>
+                        <option value="MAQUILLAJE">Maquillaje</option>
+                        <option value="TRATAMIENTOS">Tratamientos</option>
+                    </select>
+
+                    <label for="precio">Precio (€):</label>
+                    <input type="number" id="precio" name="precio" step="0.01" min="0" required>
+
+                    <!-- oculto: negocio ID -->
+                    <input type="hidden" name="negocioId" th:value="${negocio.id}">
+
+                    <button type="submit">Añadir servicio</button>
+                </form>
+
+                <h4>Servicios actuales</h4>
+                <ul>
+                    <li th:each="s : ${negocio.servicios}">
+                        <span th:text="${s.tipo}">Tipo</span> - 
+                        <span th:text="${s.precio}">Precio</span> €
+                    </li>
+                </ul>
+            </div>
         </section>
     </main>
 

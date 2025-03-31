@@ -1,0 +1,157 @@
+body {
+    font-family: Arial, sans-serif;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    
+    
+    background-image: url('/img/inicio.jpg');
+}
+
+header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    width: 100%;
+    background-color: rgb(3, 3, 3);
+    padding: 15px 30px;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+}
+
+.logo img {
+    height: 75px;
+    margin-left: 20px;
+}
+
+nav ul {
+    list-style: none;
+    display: flex;
+    gap: 20px;
+    padding: 0;
+    margin: 0;
+}
+
+nav ul li {
+    display: inline;
+}
+
+nav ul li a {
+    text-decoration: none;
+    color: #dbdbdb;
+    font-weight: bold;
+    padding: 8px 12px;
+    transition: color 0.3s;
+}
+
+nav ul li a:hover {
+    color: #ff6f61;
+}
+
+main {
+    width: 100%;
+    padding: 40px 20px;
+    display: flex;
+    justify-content: center;
+    box-sizing: border-box;
+}
+
+.editar-negocio {
+    display: flex;
+    flex-direction: row;
+    gap: 30px;
+    background: rgba(255, 255, 255, 0.4);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    border-radius: 16px;
+    padding: 30px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+    width: 100%;
+    max-width: 1000px;
+}
+
+.form-section,
+.servicio-section {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+}
+
+.editar-negocio h2,
+.editar-negocio h3,
+.editar-negocio h4 {
+    color: #ff6f61;
+    margin-bottom: 16px;
+    font-size: 1.3em;
+    text-align: left;
+}
+
+form {
+    margin-bottom: 25px;
+}
+
+.form-group {
+    margin-bottom: 16px;
+    display: flex;
+    flex-direction: column;
+}
+
+.form-group label {
+    font-size: 0.9em;
+    font-weight: bold;
+    margin-bottom: 5px;
+    color: #333;
+}
+
+.form-group input,
+.form-group select,
+.form-group textarea {
+    padding: 8px 10px;
+    font-size: 0.9em;
+    border: 1px solid #ccc;
+    border-radius: 6px;
+    background-color: #fff;
+}
+
+.form-group input:disabled {
+    background-color: #eee;
+    cursor: not-allowed;
+}
+
+.form-group button,
+.servicio-section button {
+    padding: 10px;
+    background-color: #ff6f61;
+    color: white;
+    border: none;
+    border-radius: 20px;
+    font-weight: bold;
+    font-size: 0.9em;
+    cursor: pointer;
+    transition: background-color 0.3s;
+    margin-top: 10px;
+}
+
+.form-group button:hover,
+.servicio-section button:hover {
+    background-color: #e55a50;
+}
+
+.servicio-section select,
+.servicio-section input[type="number"] {
+    max-width: 100%;
+}
+
+.servicio-section ul {
+    list-style: none;
+    padding-left: 15px;
+    margin-top: 10px;
+    font-size: 0.95em;
+    color: #333;
+}
+
+.servicio-section ul li {
+    margin-bottom: 6px;
+    font-weight: bold;
+}

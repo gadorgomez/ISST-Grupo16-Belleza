@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Mis Citas - GlowApp</title>
+    <link rel="stylesheet" th:href="@{/css/stylecitas.css}">
+</head>
+
+<body>
+    <header>
+        <div class="logo">
+            <a th:href="@{/clientes/clienteppal}">
+                <img th:src="@{/img/logo.png}" alt="GlowApp Logo">
+            </a>
+        </div>
+        <nav>
+            <ul>
+                <li><a th:href="@{/clientes/clienteppal}">Inicio</a></li>
+                <li><a th:href="@{/clientes/perfil}">Mi Perfil</a></li>
+                <li><a th:href="@{/clientes/citas}">Mis Citas</a></li>
+                <li><a th:href="@{/}">Cerrar Sesión</a></li>
+            </ul>
+        </nav>
+    </header>
+</body>
+
+
+    <main>
+        <h1>Mis Citas Reservadas</h1>
+
+        <div class="citas-container">
+            <table class="citas-table">
+                <thead>
+                    <tr>
+                        <th>Negocio</th>
+                        <th>Fecha</th>
+                        <th>Hora</th>
+                        <th>Servicio</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr th:each="cita : ${citas}">
+                        <td th:text="${cita.negocio.nombre}">Nombre Negocio</td>
+                        <td th:text="${cita.fecha}">2025-03-22</td>
+                        <td th:text="${cita.hora}">12:00</td>
+                        <td th:if="${cita.servicio != null}" th:text="${cita.servicio.tipo + ' - ' + cita.servicio.precio + '€'}"></td>
+                        <td th:if="${cita.servicio == null}">Servicio no asignado aún</td>
+                        <td>
+                            <form th:action="@{/citas/citas/borrar/{id}(id=${cita.id})}" method="post">
+                                <button type="submit">Cancelar</button>
+                            </form>
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </main>
+</body>
+
+</html>

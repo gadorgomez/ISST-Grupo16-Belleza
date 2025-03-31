@@ -15,10 +15,13 @@
     </div>
     <nav>
         <ul>
+            
             <li><a href="/clientes/clienteppal">Inicio</a></li>
             <li><a href="/clientes/perfil">Mi Perfil</a></li>
-            <li><a href="/clientes/citas">Mis Citas</a></li>
+            <li><a href="/clientes/miscitas">Mis Citas</a></li>
             <li><a href="/">Cerrar Sesión</a></li>
+       
+
         </ul>
     </nav>
 </header>
@@ -68,7 +71,8 @@
         <div class="salon-list">
             <a th:href="@{/clientes/clienteppal/negocio/{id}(id=${negocio.id})}" th:each="negocio : ${negocios}">
                 <div class="salon-card">
-                    <img src="/img/imagen_peluqueria.jpg" alt="Imagen Negocio">
+                    <img th:if="${negocio.imagen != null}" th:src="'data:image/jpeg;base64,' + ${negocio.imagen}" alt="Imagen negocio" />
+                    <img th:if="${negocio.imagen == null}" th:src="@{/img/default.png}" alt="Imagen por defecto" /> 
                     <h3 th:text="${negocio.nombre}">Nombre Negocio</h3>
                     <p><strong>Dirección:</strong> <span th:text="${negocio.direccion}">Calle Falsa</span></p>
                     <p><strong>Teléfono:</strong> <span th:text="${negocio.telefono}">123456789</span></p>

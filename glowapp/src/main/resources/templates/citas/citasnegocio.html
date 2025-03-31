@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Calendario de Citas - Negocio</title>
+    <link href="https://cdn.jsdelivr.net/npm/fullcalendar@6.1.8/index.global.min.css" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/fullcalendar@6.1.8/index.global.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/fullcalendar@6.1.8/locales/es.js"></script>
+    <link rel="stylesheet" href="/css/stylecitasnegocio.css">
+</head>
+<body>
+
+<header>
+    <div class="logo">
+        <a href="/negocios/perfil">
+            <img src="/img/logo.png" alt="GlowApp Logo">
+        </a>
+    </div>
+    <nav>
+        <ul>
+            <li><a href="/negocios/negocio">Inicio</a></li>
+            
+            <li><a href="/citas/negocio/citas">Citas</a></li>
+            <li><a href="/negocios/editar">Mi negocio</a></li>
+            <li><a href="/">Cerrar Sesión</a></li>
+        </ul>
+    </nav>
+</header>
+
+<main>
+    <div class="reserva-container">
+        <div class="calendar-panel">
+            <div id="calendar"></div>
+        </div>
+
+        <div class="horario-panel">
+            <h3 id="fecha-seleccionada">Seleccione un día</h3>
+            <ul id="horas-disponibles"></ul>
+        </div>
+    </div>
+   
+</main>
+
+<script th:inline="javascript">
+    const citas = /*[[${citas}]]*/ [];
+    const negocioId = /*[[${negocio.id}]]*/ 0;
+
+    console.log("Citas:", citas);
+
+    document.addEventListener('DOMContentLoaded', function () {
+        const calendarEl = document.getElementById('calendar');
+        const horasUl = document.getElementById('horas-disponibles');
+        const fechaLabel = document.getElementById('fecha-seleccionada');
+
+        // Cargar citas como eventos
+        const eventos = citas.map(cita => ({
+            title: cita.clienteNombre,
+            start: `${cita.fecha}T${cita.hora}`,
+            allDay: false
+        }));
+
+        const calendar = new FullCalendar.Calendar(calendarEl, {
+            initialView: 'dayGridMonth',
+            locale: 'es',
+            height: 'auto',
+            events: eventos,
+            dateClick: function (info) {
+                const fecha = info.dateStr;
+                fechaLabel.textContent = "Horario para " + fecha;
+
+                const horas = Array.from({ length: 11 }, (_, i) => i + 10); // 10 a 20
+                horasUl.innerHTML = '';
+
+                horas.forEach(hora => {
+                    const horaTexto = hora.toString().padStart(2, '0') + ":00";
+                    const cita = citas.find(c =>
+                        c.fecha.startsWith(fecha) &&
+                        c.hora.toString().padStart(2, '0') + ":00" === horaTexto
+                    );
+
+                    const li = document.createElement('li');
+                    if (cita) {
+                        li.innerHTML = `<span><strong>${horaTexto}</strong></span><span>Ocupado por <b>${cita.clienteNombre}</b></span>`;
+                    } else {
+                        li.innerHTML = `<span><strong>${horaTexto}</strong></span><span></span>`;
+                    }
+
+                    horasUl.appendChild(li);
+                });
+            }
+        });
+
+        calendar.render();
+    });
+    /*]]>*/
+</script>
+
+</body>
+</html>
+
+
+
+<!-- <!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Mis Citas del Negocio</title>
+    <link href="https://cdn.jsdelivr.net/npm/fullcalendar@6.1.8/index.global.min.css" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/fullcalendar@6.1.8/index.global.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/fullcalendar@6.1.8/locales/es.js"></script>
+    <link rel="stylesheet" href="/css/stylereserva.css">
+</head>
+<body>
+
+<header>
+    <div class="logo">
+        <a href="/negocios/perfil">
+            <img src="/img/logo.png" alt="GlowApp Logo">
+        </a>
+    </div>
+    <nav>
+        <ul>
+            <li><a href="/negocios/perfil">Perfil</a></li>
+            <li><a href="/">Cerrar Sesión</a></li>
+        </ul>
+    </nav>
+</header>
+
+<main>
+    <div class="reserva-container">
+        <div class="calendar-panel">
+            <h3>Selecciona un día</h3>
+            <input type="date" id="fechaSeleccionada" name="fecha" onchange="cargarHoras()" />
+        </div>
+
+        <div class="horario-panel">
+            <h3>Horas del día <span id="fechaTexto">seleccionado</span></h3>
+            <ul id="horas-disponibles">
+            </ul>
+        </div>
+    </div>
+</main>
+
+<script th:inline="javascript">
+    /*<![CDATA[*/
+    let citas = /*[[${citas}]]*/ [];
+    let negocioId = /*[[${negocio.id}]]*/ 0;
+
+    function cargarHoras() {
+        const fecha = document.getElementById("fechaSeleccionada").value;
+        document.getElementById("fechaTexto").textContent = fecha;
+
+        const lista = document.getElementById("horas-disponibles");
+        lista.innerHTML = "";
+
+        const horas = Array.from({length: 11}, (_, i) => i + 10); // 10 a 20
+
+        horas.forEach(hora => {
+            const horaStr = hora + ":00";
+            const cita = citas.find(c => c.fecha === fecha && c.hora === horaStr);
+
+            const li = document.createElement("li");
+
+            if (cita) {
+                li.innerHTML = `<span><strong>${horaStr}</strong></span><span>Ocupado por <b>${cita.cliente.nombre}</b></span>`;
+            } else {
+                li.innerHTML = `<span><strong>${horaStr}</strong></span><span></span>`;
+            }
+
+            lista.appendChild(li);
+        });
+    }
+    /*]]>*/
+</script>
+
+</body>
+</html> -->

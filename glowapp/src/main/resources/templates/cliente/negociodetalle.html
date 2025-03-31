@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+<!-- <!DOCTYPE html>
 <html xmlns:th="http://www.thymeleaf.org">
 <head>
     <meta charset="UTF-8">
@@ -34,10 +34,66 @@
         <p><strong>Descripción:</strong> <span th:text="${negocio.descripcion}"></span></p>
 
         <div class="actions">
-            <button th:onclick="|window.location.href='/clientes/reservar/${negocio.id}'|">Reservar Cita</button>
+            <button th:onclick="|window.location.href='/citas/reserva/${negocio.id}'|">Reservar Cita</button>
             <button th:onclick="|window.location.href='/clientes/clienteppal'|">Volver</button>
         </div>
     </section>
+</main>
+
+</body>
+</html> -->
+
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title th:text="${negocio.nombre}">Negocio</title>
+    <link rel="stylesheet" href="/css/stylenegociodetalle.css">
+</head>
+<body>
+
+<header>
+    <div class="logo">
+        <a href="/clientes/clienteppal">
+            <img src="/img/logo.png" alt="GlowApp Logo">
+        </a>
+    </div>
+    <nav>
+        <ul>
+            <li><a href="/clientes/clienteppal">Inicio</a></li>
+            <li><a href="/clientes/perfil">Mi negocio</a></li>
+            <li><a href="/clientes/miscitas">Citas</a></li>
+            <li><a href="/">Cerrar Sesión</a></li>
+        </ul>
+    </nav>
+</header>
+
+<main class="negocio-container">
+    <div class="imagen-negocio">
+        <img th:if="${negocio.imagen}" th:src="'data:image/jpeg;base64,' + ${negocio.imagen}" alt="Imagen del negocio" />
+        <img th:if="${negocio.imagen} == null" src="/img/imagen_peluqueria.jpg" alt="Sin imagen disponible" />
+    </div>
+
+    <div class="info-negocio">
+        <h2 th:text="${negocio.nombre}">Nombre Negocio</h2>
+        <p><strong>Dirección:</strong> <span th:text="${negocio.direccion}"></span></p>
+        <p><strong>Teléfono:</strong> <span th:text="${negocio.telefono}"></span></p>
+        <p><strong>Email:</strong> <span th:text="${negocio.email}"></span></p>
+        <p><strong>Horario:</strong> <span th:text="${negocio.horario}"></span></p>
+        <p><strong>Descripción:</strong> <span th:text="${negocio.descripcion}"></span></p>
+        <h3>Servicios disponibles</h3>
+        <ul>
+            <li th:each="serv : ${negocio.servicios}">
+                <span th:text="${serv.tipo}">Tipo</span> -
+                <span th:text="${serv.precio} + ' €'">Precio</span>
+            </li>
+        </ul>
+
+        <div class="actions">
+            <button th:onclick="|window.location.href='/citas/reserva/${negocio.id}'|">Reservar Cita</button>
+            <button th:onclick="|window.location.href='/clientes/clienteppal'|">Volver</button>
+        </div>
+    </div>
 </main>
 
 </body>

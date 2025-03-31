@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Reservar Cita - GlowApp</title>
+    <link href="https://cdn.jsdelivr.net/npm/fullcalendar@6.1.8/index.global.min.css" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/fullcalendar@6.1.8/index.global.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/fullcalendar@6.1.8/locales/es.js"></script>
+    <link rel="stylesheet" href="/css/stylereservas.css">
+</head>
+<body>
+
+<header>
+    <div class="logo">
+        <a href="/clientes/clienteppal">
+            <img src="/img/logo.png" alt="GlowApp Logo">
+        </a>
+    </div>
+    <nav>
+        <ul>
+            <li><a href="/clientes/clienteppal">Inicio</a></li>
+            <li><a href="/clientes/perfil">Mi Perfil</a></li>
+            <li><a href="/">Cerrar Sesión</a></li>
+        </ul>
+    </nav>
+</header>
+
+<main>
+    <div class="reserva-container">
+        <div class="calendar-panel">
+            <div id="calendar"></div>
+        </div>
+        <div class="horario-panel">
+            <h3 id="fecha-seleccionada">Seleccione un día</h3>
+            <ul id="horas-disponibles"></ul>
+            
+        </div>
+        
+    </div>
+</main>
+
+<script th:inline="javascript">
+    const negocioId = /*[[${negocio.id}]]*/ 0;
+    let fechaSeleccionada = "";
+
+    document.addEventListener('DOMContentLoaded', function () {
+        const calendarEl = document.getElementById('calendar');
+        const horasUl = document.getElementById('horas-disponibles');
+        const fechaLabel = document.getElementById('fecha-seleccionada');
+
+        const calendar = new FullCalendar.Calendar(calendarEl, {
+            initialView: 'dayGridMonth',
+            locale: 'es',
+            dateClick: function (info) {
+                const fecha = info.dateStr;
+                fechaSeleccionada = fecha;
+                fechaLabel.textContent = "Horario para " + fecha;
+
+                fetch(`/citas/horasDisponibles?negocioId=${negocioId}&fecha=${fecha}`)
+                    .then(response => response.json())
+                    .then(horas => {
+                        horasUl.innerHTML = '';
+                     
+
+                        if (horas.length === 0) {
+                            horasUl.innerHTML = '<p>No hay horas disponibles.</p>';
+                        } else {
+                            horas.forEach(hora => {
+    const li = document.createElement('li');
+    const button = document.createElement('button');
+    button.type = "button";
+    button.textContent = `Reservar`;
+    button.onclick = () => mostrarPanelServicios(fecha, hora, button);
+    li.appendChild(document.createTextNode(`${hora}:00 `));
+    li.appendChild(button);
+    horasUl.appendChild(li);
+});
+                        }
+                    });
+            }
+        });
+
+        calendar.render();
+    });
+
+    function mostrarPanelServicios(fecha, hora, boton) {
+    // Elimina otros formularios abiertos
+    document.querySelectorAll('.servicio-panel').forEach(e => e.remove());
+
+    // Crear nuevo contenedor justo debajo del botón pulsado
+    const panel = document.createElement('div');
+    panel.className = 'servicio-panel';
+    panel.style.marginTop = '10px';
+
+    fetch(`/servicios/negocio/${negocioId}`)
+        .then(response => response.json())
+        .then(servicios => {
+            if (servicios.length === 0) {
+                panel.innerHTML = "<p>No hay servicios disponibles.</p>";
+                return;
+            }
+
+            const form = document.createElement('form');
+            form.method = "post";
+            form.action = "/citas/reservar/cita";
+
+            form.innerHTML = `
+                <input type="hidden" name="negocioId" value="${negocioId}">
+                <input type="hidden" name="fecha" value="${fecha}">
+                <input type="hidden" name="hora" value="${hora}">
+            `;
+
+            const select = document.createElement('select');
+            select.name = "servicioId";
+            select.required = true;
+
+            const defaultOption = document.createElement('option');
+            defaultOption.value = "";
+            defaultOption.textContent = "-- Selecciona un servicio --";
+            select.appendChild(defaultOption);
+
+            servicios.forEach(serv => {
+                const option = document.createElement('option');
+                option.value = serv.id;
+                option.textContent = `${serv.tipo} - ${serv.precio}€`;
+                select.appendChild(option);
+            });
+
+            const submit = document.createElement('button');
+            submit.type = "submit";
+            submit.textContent = "Confirmar Reserva";
+
+            form.appendChild(select);
+            form.appendChild(document.createElement("br"));
+            form.appendChild(submit);
+            panel.appendChild(form);
+
+            // Oculta el botón "Reservar"
+            boton.style.display = "none";
+
+            // Añade el panel justo debajo del botón
+            boton.parentElement.appendChild(panel);
+        });
+}
+
+</script>
+
+</body>
+</html>
+
+
+
+
+
+
+
+<!-- <!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Reservar Cita - GlowApp</title>
+    <link href="https://cdn.jsdelivr.net/npm/fullcalendar@6.1.8/index.global.min.css" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/fullcalendar@6.1.8/index.global.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/fullcalendar@6.1.8/locales/es.js"></script>
+    <link rel="stylesheet" href="/css/stylereserva.css">
+</head>
+<body>
+
+<header>
+    <div class="logo">
+        <a href="/clientes/clienteppal">
+            <img src="/img/logo.png" alt="GlowApp Logo">
+        </a>
+    </div>
+    <nav>
+        <ul>
+            <li><a href="/clientes/clienteppal">Inicio</a></li>
+            <li><a href="/clientes/perfil">Mi Perfil</a></li>
+            <li><a href="/">Cerrar Sesión</a></li>
+        </ul>
+    </nav>
+</header>
+
+<main>
+    <div class="reserva-container">
+        <div class="calendar-panel">
+            <div id="calendar"></div>
+        </div>
+        <div class="horario-panel">
+            <h3 id="fecha-seleccionada">Seleccione un día</h3>
+            <ul id="horas-disponibles"></ul>
+        </div>
+    </div>
+</main>
+
+<script th:inline="javascript">
+    const negocioId = /*[[${negocio.id}]]*/ 0;
+
+    document.addEventListener('DOMContentLoaded', function() {
+        const calendarEl = document.getElementById('calendar');
+        const horasUl = document.getElementById('horas-disponibles');
+        const fechaLabel = document.getElementById('fecha-seleccionada');
+
+        const calendar = new FullCalendar.Calendar(calendarEl, {
+            initialView: 'dayGridMonth',
+            locale: 'es',
+            dateClick: function(info) {
+                const fecha = info.dateStr;
+                fechaLabel.textContent = "Horario para " + fecha;
+                fetch(`/citas/horasDisponibles?negocioId=${negocioId}&fecha=${fecha}`)
+                    .then(response => response.json())
+                    .then(horas => {
+                        horasUl.innerHTML = '';
+                        if (horas.length === 0) {
+                            horasUl.innerHTML = '<p>No hay horas disponibles.</p>';
+                        } else {
+                            horas.forEach(hora => {
+                                const li = document.createElement('li');
+                                li.innerHTML = `
+                                    <span>${hora}:00</span>
+                                    <form method="post" action="/citas/reservar/cita">
+                                        <input type="hidden" name="negocioId" value="${negocioId}">
+                                        <input type="hidden" name="fecha" value="${fecha}">
+                                        <input type="hidden" name="hora" value="${hora}">
+                                        <button type="submit">Reservar</button> 
+                                        
+                                    </form>
+                                `;
+                                horasUl.appendChild(li);
+                            });
+                        }
+                    });
+            }
+        });
+
+        calendar.render();
+    });
+</script>
+
+</body>
+</html> -->

@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+<!-- <!DOCTYPE html>
 <html xmlns:th="http://www.thymeleaf.org">
 <head>
     <meta charset="UTF-8">
@@ -35,6 +35,63 @@
             </div>
         </section>
     </main>
+
+</body>
+</html> -->
+
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Panel Negocio - GlowApp</title>
+    <link rel="stylesheet" href="/css/stylenegociodetalle.css">
+</head>
+<body>
+
+<header>
+    <div class="logo">
+        <a href="/negocio">
+            <img src="/img/logo.png" alt="GlowApp Logo">
+        </a>
+    </div>
+    <nav>
+        <ul>
+            <li><a href="/negocios/negocio">Inicio</a></li>
+            <li><a href="/citas/negocio/citas">Citas</a></li>
+            <li><a href="/negocios/editar">Mi negocio</a></li>
+            <li><a href="/">Cerrar Sesión</a></li>
+        </ul>
+    </nav>
+</header>
+
+<main class="negocio-container">
+    <div class="imagen-negocio">
+        <img th:if="${negocio.imagen}" th:src="'data:image/jpeg;base64,' + ${negocio.imagen}" alt="Imagen del Negocio" />
+        <img th:if="${negocio.imagen} == null" src="/img/default.jpg" alt="Sin imagen disponible" />
+    </div>
+
+    <div class="info-negocio">
+        <h2 th:text="${negocio.nombre}">Nombre del Negocio</h2>
+        <p><strong>Email:</strong> <span th:text="${negocio.email}">email@negocio.com</span></p>
+        <p><strong>Teléfono:</strong> <span th:text="${negocio.telefono}">987654321</span></p>
+        <p><strong>Dirección:</strong> <span th:text="${negocio.direccion}">Calle Falsa 123</span></p>
+        <p><strong>Horario:</strong> <span th:text="${negocio.horario}">09:00 - 18:00</span></p>
+        <p><strong>Descripción:</strong> <span th:text="${negocio.descripcion}">Servicios de peluquería y estética...</span></p>
+        <h3>Servicios ofrecidos</h3>
+        <ul>
+            <li th:each="serv : ${negocio.servicios}">
+                <span th:text="${serv.tipo}">Tipo</span> -
+                <span th:text="${serv.precio} + ' €'">Precio</span>
+            </li>
+        </ul>
+
+        <div class="actions">
+            <button onclick="window.location.href='/citas/negocio/citas'">Ver Citas</button>
+            <button onclick="window.location.href='/negocios/editar'">Editar Perfil</button>
+            <button onclick="window.location.href='/'">Cerrar Sesión</button>
+        </div>
+    </div>
+</main>
 
 </body>
 </html>
