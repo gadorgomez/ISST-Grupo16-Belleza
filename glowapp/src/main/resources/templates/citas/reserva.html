@@ -66,15 +66,15 @@
                             horasUl.innerHTML = '<p>No hay horas disponibles.</p>';
                         } else {
                             horas.forEach(hora => {
-    const li = document.createElement('li');
-    const button = document.createElement('button');
-    button.type = "button";
-    button.textContent = `Reservar`;
-    button.onclick = () => mostrarPanelServicios(fecha, hora, button);
-    li.appendChild(document.createTextNode(`${hora}:00 `));
-    li.appendChild(button);
-    horasUl.appendChild(li);
-});
+                                const li = document.createElement('li');
+                                const button = document.createElement('button');
+                                button.type = "button";
+                                button.textContent = `Reservar`;
+                                button.onclick = () => mostrarPanelServicios(fecha, hora, button);
+                                li.appendChild(document.createTextNode(`${hora}:00 `));
+                                li.appendChild(button);
+                                horasUl.appendChild(li);
+                            });
                         }
                     });
             }

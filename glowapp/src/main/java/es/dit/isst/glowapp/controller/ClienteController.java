@@ -19,6 +19,7 @@ import org.springframework.web.bind.annotation.RequestParam;
 import es.dit.isst.glowapp.model.Cita;
 import es.dit.isst.glowapp.model.Cliente;
 import es.dit.isst.glowapp.model.Negocio;
+import es.dit.isst.glowapp.model.Servicio;
 import es.dit.isst.glowapp.repository.CitaRepository;
 import es.dit.isst.glowapp.repository.ClienteRepository;
 import es.dit.isst.glowapp.repository.NegocioRepository;
@@ -193,7 +194,34 @@ public class ClienteController {
         }
     }
 
-    
+    @GetMapping("/buscar")
+    public String buscarNegocios(@RequestParam("nombre") String nombre, Model model) {
+        List<Negocio> negocios = negocioRepository.findByNombreContainingIgnoreCase(nombre);
+        model.addAttribute("negocios", negocios);
+        return "cliente/clienteppal"; 
+    }
+
+    @GetMapping("/cliente/filtrarPorServicio")
+    public String filtrarPorServicio(@RequestParam(value = "tipo", required = false) String tipo, Model model) {
+        List<Negocio> negocios;
+        Servicio.TipoServicio tipoSeleccionado = null;
+
+        if (tipo == null || tipo.trim().isEmpty()) {
+            negocios = negocioRepository.findAll(); // ✅ Mostrar todos
+        } else {
+            try {
+                tipoSeleccionado = Servicio.TipoServicio.valueOf(tipo);
+                negocios = negocioRepository.findByServicioTipo(tipoSeleccionado); // ✅ Buscar por tipo
+            } catch (IllegalArgumentException e) {
+                negocios = negocioRepository.findAll(); // 🛑 Por si llega un valor inesperado
+            }
+        }
+
+        model.addAttribute("negocios", negocios);
+        model.addAttribute("tipoSeleccionado", tipoSeleccionado); // 💡 para el HTML
+
+        return "cliente/clienteppal"; // o "clienteppal" si es para cliente
+    }
 
     @DeleteMapping("/{id}")
     public ResponseEntity<Void> deleteCliente(@PathVariable Integer id) {

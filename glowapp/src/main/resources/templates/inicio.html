@@ -16,7 +16,7 @@
         <nav>
             <ul>
                 <li><a href="/">Home</a></li>
-                <li><a href="/negocio">Publicar Negocio</a></li>
+                <li><a href="/registro">Publicar Negocio</a></li>
                 <li><a href="/sobreNosotros">Sobre Nosotros</a></li>
                 <li><a href="/contactanos">Contáctanos</a></li>
             </ul>
@@ -36,15 +36,23 @@
                 Rango de Precio: <span id="priceValue"> </span>5€</span>
             </label>
             <input type="range" id="priceRange" min="5" max="150" value="5" step="1" oninput="updatePriceValue(this.value)">
-            <label>Servicios:</label>
-            <select>
-                <option>Manicura y pedicura</option>
-                <option selected>Peluqueria</option>
-                <option>Masajes</option>
-                <option>Maquillaje</option>
-                <option>Tratamientos</option>
-
-            </select>
+            
+            <form id="formServicio" method="get">
+                <label>Servicios:</label>
+                <select name="tipo" onchange="handleFiltroServicio(this.value)">
+                    <option value="">-- Todos --</option>
+                    <option value="MANICURA_PEDICURA"
+                            th:selected="${tipoSeleccionado?.name() == 'MANICURA_PEDICURA'}">Manicura y pedicura</option>
+                    <option value="PELUQUERIA"
+                            th:selected="${tipoSeleccionado?.name() == 'PELUQUERIA'}">Peluquería</option>
+                    <option value="MASAJES"
+                            th:selected="${tipoSeleccionado?.name() == 'MASAJES'}">Masajes</option>
+                    <option value="MAQUILLAJE"
+                            th:selected="${tipoSeleccionado?.name() == 'MAQUILLAJE'}">Maquillaje</option>
+                    <option value="TRATAMIENTOS"
+                            th:selected="${tipoSeleccionado?.name() == 'TRATAMIENTOS'}">Tratamientos</option>
+                </select>
+            </form>
             
             <label>Ratings</label>
             <select>
@@ -59,14 +67,10 @@
         <section class="salons">
             <h2>Salones</h2>
             <div class="search-bar">
-                <form>
+                <form action="/buscar" method="get">
                     <div class="search-container">
-                        <input type="search" id="searchInput" placeholder="Buscar salones..." class="search-input">
-                        <button type="submit" class="search-button">
-                            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" class="search-icon">
-                                <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-5-5m0-8a8 8 0 1 1-16 0 8 8 0 0 1 16 0z"></path>
-                            </svg>
-                        </button>
+                        <input type="search" id="searchInput" name="nombre" placeholder="Buscar negocios..." class="search-input">
+                        <button type="submit" class="search-button">Buscar</button>
                     </div>
                 </form>
             </div>
@@ -78,6 +82,7 @@
                     <h3 th:text="${negocio.nombre}">Nombre Negocio</h3>
                     <p><strong>Dirección:</strong> <span th:text="${negocio.direccion}">Calle Falsa</span></p>
                     <p><strong>Teléfono:</strong> <span th:text="${negocio.telefono}">123456789</span></p>
+                    <p th:if="${negocio.rating != null}"><strong>Rating:</strong> <span th:text="${negocio.rating}">⭐⭐⭐⭐⭐</span></p>
                     <!-- <p><strong>Horario:</strong> <span th:text="#">10:00 - 20:00</span></p>
                     <p><strong>Precio:</strong> <span th:text="#">10€</span></p>
                     <p><strong>Rating:</strong> <span th:text="#">10€</span></p> -->
@@ -89,6 +94,15 @@
     <script>
         function updatePriceValue(value) {
             document.getElementById("priceValue").textContent = value;
+        }
+        function handleFiltroServicio(valor) {
+            if (valor === "") {
+                window.location.href = "/"; // o "/clientes/clienteppal" si es vista cliente
+            } else {
+                const form = document.getElementById("formServicio");
+                form.action = "/filtrarPorServicio";
+                form.submit();
+            }
         }
     </script>
 </body>
