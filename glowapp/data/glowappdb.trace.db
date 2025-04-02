@@ -1,0 +1,84 @@
+2025-04-01 18:24:16.478075+02:00 jdbc[13]: exception
+org.h2.jdbc.JdbcSQLSyntaxErrorException: Error de Sintaxis en sentencia SQL "SELECT * FROM CITA CLIENTE [*]NEGOCIO SERVICIO"
+Syntax error in SQL statement "SELECT * FROM CITA CLIENTE [*]NEGOCIO SERVICIO"; SQL statement:
+SELECT * FROM CITA CLIENTE NEGOCIO SERVICIO [42000-232]
+2025-04-01 18:24:25.992160+02:00 jdbc[13]: exception
+org.h2.jdbc.JdbcSQLSyntaxErrorException: Error de Sintaxis en sentencia SQL "SELECT * [*]ALL"
+Syntax error in SQL statement "SELECT * [*]ALL"; SQL statement:
+SELECT * ALL [42000-232]
+2025-04-01 18:24:34.145365+02:00 jdbc[13]: exception
+org.h2.jdbc.JdbcSQLSyntaxErrorException: Error de Sintaxis en sentencia SQL "SELECT * [*]CITA"
+Syntax error in SQL statement "SELECT * [*]CITA"; SQL statement:
+SELECT * CITA [42000-232]
+2025-04-01 18:25:16.217057+02:00 jdbc[13]: exception
+org.h2.jdbc.JdbcSQLSyntaxErrorException: Error de Sintaxis en sentencia SQL "SELECT * FROM [*]*"; se esperaba "identifier"
+Syntax error in SQL statement "SELECT * FROM [*]*"; expected "identifier"; SQL statement:
+SELECT * FROM * [42001-232]
+2025-04-01 18:25:17.150167+02:00 jdbc[13]: exception
+org.h2.jdbc.JdbcSQLSyntaxErrorException: Error de Sintaxis en sentencia SQL "SELECT * FROM [*]*"; se esperaba "identifier"
+Syntax error in SQL statement "SELECT * FROM [*]*"; expected "identifier"; SQL statement:
+SELECT * FROM * [42001-232]
+2025-04-01 18:25:22.932756+02:00 jdbc[13]: exception
+org.h2.jdbc.JdbcSQLSyntaxErrorException: Error de Sintaxis en sentencia SQL "SELECT * FROM [*]ALL"; se esperaba "identifier"
+Syntax error in SQL statement "SELECT * FROM [*]ALL"; expected "identifier"; SQL statement:
+SELECT * FROM ALL [42001-232]
+2025-04-01 18:25:31.052799+02:00 jdbc[13]: exception
+org.h2.jdbc.JdbcSQLSyntaxErrorException: Error de Sintaxis en sentencia SQL "SELECT * FROM CITA CLIENTE [*]NEGOCIO SERVICIO"
+Syntax error in SQL statement "SELECT * FROM CITA CLIENTE [*]NEGOCIO SERVICIO"; SQL statement:
+SELECT * FROM CITA CLIENTE NEGOCIO SERVICIO [42000-232]
+2025-04-01 18:26:17.397153+02:00 jdbc[13]: exception
+org.h2.jdbc.JdbcSQLSyntaxErrorException: Error de Sintaxis en sentencia SQL "SELECT * FROM CITA\000d\000a[*]SELECT * FROM CLIENTE \000d\000aSELECT * FROM NEGOCIO\000d\000aSELECT * FROM SERVICIO"
+Syntax error in SQL statement "SELECT * FROM CITA\000d\000a[*]SELECT * FROM CLIENTE \000d\000aSELECT * FROM NEGOCIO\000d\000aSELECT * FROM SERVICIO"; SQL statement:
+SELECT * FROM CITA
+SELECT * FROM CLIENTE 
+SELECT * FROM NEGOCIO
+SELECT * FROM SERVICIO [42000-232]
+2025-04-01 18:26:18.916231+02:00 jdbc[13]: exception
+org.h2.jdbc.JdbcSQLSyntaxErrorException: Error de Sintaxis en sentencia SQL "SELECT * FROM CITA\000d\000a[*]SELECT * FROM CLIENTE \000d\000aSELECT * FROM NEGOCIO\000d\000aSELECT * FROM SERVICIO"
+Syntax error in SQL statement "SELECT * FROM CITA\000d\000a[*]SELECT * FROM CLIENTE \000d\000aSELECT * FROM NEGOCIO\000d\000aSELECT * FROM SERVICIO"; SQL statement:
+SELECT * FROM CITA
+SELECT * FROM CLIENTE 
+SELECT * FROM NEGOCIO
+SELECT * FROM SERVICIO [42000-232]
+2025-04-01 18:26:22.689498+02:00 jdbc[13]: exception
+org.h2.jdbc.JdbcSQLSyntaxErrorException: Error de Sintaxis en sentencia SQL "SELECT * FROM CITA\000d\000a[*]SELECT * FROM CLIENTE \000d\000aSELECT * FROM NEGOCIO\000d\000aSELECT * FROM SERVICIO"
+Syntax error in SQL statement "SELECT * FROM CITA\000d\000a[*]SELECT * FROM CLIENTE \000d\000aSELECT * FROM NEGOCIO\000d\000aSELECT * FROM SERVICIO"; SQL statement:
+SELECT * FROM CITA
+SELECT * FROM CLIENTE 
+SELECT * FROM NEGOCIO
+SELECT * FROM SERVICIO [42000-232]
+2025-04-01 18:26:24.487249+02:00 jdbc[13]: exception
+org.h2.jdbc.JdbcSQLSyntaxErrorException: Error de Sintaxis en sentencia SQL "SELECT * FROM CITA\000d\000a[*]SELECT * FROM CLIENTE \000d\000aSELECT * FROM NEGOCIO\000d\000aSELECT * FROM SERVICIO"
+Syntax error in SQL statement "SELECT * FROM CITA\000d\000a[*]SELECT * FROM CLIENTE \000d\000aSELECT * FROM NEGOCIO\000d\000aSELECT * FROM SERVICIO"; SQL statement:
+SELECT * FROM CITA
+SELECT * FROM CLIENTE 
+SELECT * FROM NEGOCIO
+SELECT * FROM SERVICIO [42000-232]
+2025-04-01 18:26:38.813599+02:00 jdbc[13]: exception
+org.h2.jdbc.JdbcSQLSyntaxErrorException: Error de Sintaxis en sentencia SQL "SELECT * FROM CITA\000d\000a[*]SELECT * FROM CLIENTE \000d\000aSELECT * FROM NEGOCIO\000d\000aSELECT * FROM SERVICIO"
+Syntax error in SQL statement "SELECT * FROM CITA\000d\000a[*]SELECT * FROM CLIENTE \000d\000aSELECT * FROM NEGOCIO\000d\000aSELECT * FROM SERVICIO"; SQL statement:
+SELECT * FROM CITA
+SELECT * FROM CLIENTE 
+SELECT * FROM NEGOCIO
+SELECT * FROM SERVICIO [42000-232]
+2025-04-01 18:26:48.256055+02:00 jdbc[13]: exception
+org.h2.jdbc.JdbcSQLSyntaxErrorException: Error de Sintaxis en sentencia SQL "SELECT * FROM CITA\000d\000a[*]SELECT * FROM CLIENTE \000d\000aSELECT * FROM NEGOCIO\000d\000aSELECT * FROM SERVICIO"
+Syntax error in SQL statement "SELECT * FROM CITA\000d\000a[*]SELECT * FROM CLIENTE \000d\000aSELECT * FROM NEGOCIO\000d\000aSELECT * FROM SERVICIO"; SQL statement:
+SELECT * FROM CITA
+SELECT * FROM CLIENTE 
+SELECT * FROM NEGOCIO
+SELECT * FROM SERVICIO [42000-232]
+2025-04-01 18:27:07.960327+02:00 jdbc[13]: exception
+org.h2.jdbc.JdbcSQLSyntaxErrorException: Error de Sintaxis en sentencia SQL "SELECT * FROM CITA,\000d\000a[*]SELECT * FROM CLIENTE,\000d\000aSELECT * FROM NEGOCIO,\000d\000aSELECT * FROM SERVICIO"; se esperaba "identifier"
+Syntax error in SQL statement "SELECT * FROM CITA,\000d\000a[*]SELECT * FROM CLIENTE,\000d\000aSELECT * FROM NEGOCIO,\000d\000aSELECT * FROM SERVICIO"; expected "identifier"; SQL statement:
+SELECT * FROM CITA,
+SELECT * FROM CLIENTE,
+SELECT * FROM NEGOCIO,
+SELECT * FROM SERVICIO [42001-232]
+2025-04-01 18:27:12.433432+02:00 jdbc[13]: exception
+org.h2.jdbc.JdbcSQLSyntaxErrorException: Error de Sintaxis en sentencia SQL "SELECT * FROM CITA,\000d\000a[*]SELECT * FROM CLIENTE,\000d\000aSELECT * FROM NEGOCIO,\000d\000aSELECT * FROM SERVICIO ,"; se esperaba "identifier"
+Syntax error in SQL statement "SELECT * FROM CITA,\000d\000a[*]SELECT * FROM CLIENTE,\000d\000aSELECT * FROM NEGOCIO,\000d\000aSELECT * FROM SERVICIO ,"; expected "identifier"; SQL statement:
+SELECT * FROM CITA,
+SELECT * FROM CLIENTE,
+SELECT * FROM NEGOCIO,
+SELECT * FROM SERVICIO , [42001-232]
