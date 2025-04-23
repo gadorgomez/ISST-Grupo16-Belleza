@@ -31,6 +31,9 @@ public class Negocio {
     private String horario;
     private Double rating = 0.0;
 
+    private Double latitud;
+    private Double longitud;
+
 
     @OneToMany(mappedBy="negocio", cascade=CascadeType.ALL)
     @JsonIgnore
@@ -72,4 +75,9 @@ public class Negocio {
     }
     public List<Cita> getCitas() { return citas; }
     public void setCitas(List<Cita> citas) { this.citas = citas; }
+
+    public Double getLatitud() { return latitud; }
+    public void setLatitud(Double latitud) { this.latitud = latitud; }
+    public Double getLongitud() { return longitud; }   
+    public void setLongitud(Double longitud) { this.longitud = longitud;}
 }

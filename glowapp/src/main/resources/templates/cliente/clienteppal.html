@@ -4,6 +4,11 @@
     <meta charset="UTF-8">
     <title>GlowApp - Bienvenido Cliente</title>
     <link rel="stylesheet" href="/css/stylesinicio.css">
+    <!-- <script
+    src="https://maps.googleapis.com/maps/api/js?key=TU_API_KEY&callback=iniciarMapa"
+    async defer></script> -->
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.3/dist/leaflet.css" />
+    <script src="https://unpkg.com/leaflet@1.9.3/dist/leaflet.js"></script>
 </head>
 <body>
 
@@ -31,35 +36,43 @@
     <aside class="filters">
         <h3>Filtros</h3>
 
-        <label for="priceRange">
+        <!-- <label for="priceRange">
             Rango de Precio: <span id="priceValue">5€</span>
         </label>
-        <input type="range" id="priceRange" min="5" max="150" value="5" step="1" oninput="updatePriceValue(this.value)">
+        <input type="range" id="priceRange" min="5" max="150" value="5" step="1" oninput="updatePriceValue(this.value)"> -->
         
-        <form id="formServicio" method="get">
-            <label>Servicios:</label>
-            <select name="tipo" onchange="handleFiltroServicio(this.value)">
-                <option value="">-- Todos --</option>
-                <option value="MANICURA_PEDICURA"
-                        th:selected="${tipoSeleccionado?.name() == 'MANICURA_PEDICURA'}">Manicura y pedicura</option>
-                <option value="PELUQUERIA"
-                        th:selected="${tipoSeleccionado?.name() == 'PELUQUERIA'}">Peluquería</option>
-                <option value="MASAJES"
-                        th:selected="${tipoSeleccionado?.name() == 'MASAJES'}">Masajes</option>
-                <option value="MAQUILLAJE"
-                        th:selected="${tipoSeleccionado?.name() == 'MAQUILLAJE'}">Maquillaje</option>
-                <option value="TRATAMIENTOS"
-                        th:selected="${tipoSeleccionado?.name() == 'TRATAMIENTOS'}">Tratamientos</option>
+        <form id="filtrosForm" method="get" action="/clientes/clienteppal" style="display: flex; gap: 20px; flex-wrap: wrap; align-items: center; margin-bottom: 20px;">
+            <!-- Filtro favoritos -->
+            <label for="filtroFavoritos">Mostrar:</label>
+            <select name="filtro" id="filtroFavoritos" onchange="this.form.submit()">
+                <option value="todos" th:selected="${filtro == 'todos'}">Todos</option>
+                <option value="favoritos" th:selected="${filtro == 'favoritos'}">Solo favoritos</option>
+            </select>
+        
+            <!-- Filtro rating mínimo -->
+            <label for="ratingMinimo">Rating mínimo:</label>
+            <select name="rating" id="ratingMinimo" onchange="this.form.submit()">
+                <option value="0" th:selected="${ratingSeleccionado == 0}">Todos</option>
+                <option value="5" th:selected="${ratingSeleccionado == 5}">⭐⭐⭐⭐⭐</option>
+                <option value="4" th:selected="${ratingSeleccionado == 4}">⭐⭐⭐⭐</option>
+                <option value="3" th:selected="${ratingSeleccionado == 3}">⭐⭐⭐</option>
+                <option value="2" th:selected="${ratingSeleccionado == 2}">⭐⭐</option>
+                <option value="1" th:selected="${ratingSeleccionado == 1}">⭐</option>
+            </select>
+        
+            <!-- Filtro por tipo de servicio -->
+            <label for="tipoServicio">Servicio:</label>
+            <select name="servicio" id="tipoServicio" onchange="this.form.submit()">
+                <option value="todos" th:selected="${servicioSeleccionado == 'todos'}">Todos</option>
+                <option value="PELUQUERIA" th:selected="${servicioSeleccionado == 'PELUQUERIA'}">Peluquería</option>
+                <option value="MANICURA_PEDICURA" th:selected="${servicioSeleccionado == 'MANICURA_PEDICURA'}">Manicura y pedicura</option>
+                <option value="MAQUILLAJE" th:selected="${servicioSeleccionado == 'MAQUILLAJE'}">Maquillaje</option>
+                <option value="MASAJES" th:selected="${servicioSeleccionado == 'MASAJES'}">Masajes</option>
+                <option value="TRATAMIENTOS" th:selected="${servicioSeleccionado == 'TRATAMIENTOS'}">Tratamientos</option>
             </select>
         </form>
+        
 
-        <label>Ratings</label>
-        <select>
-            <option>⭐⭐⭐⭐⭐</option>
-            <option>⭐⭐⭐⭐</option>
-            <option>⭐⭐⭐</option>
-            <option>⭐⭐</option>
-        </select>
     </aside>
 
     <section class="salons">
@@ -68,7 +81,7 @@
             <form action="/clientes/buscar" method="get">
                 <div class="search-container">
                     <input type="search" id="searchInput" name="nombre" placeholder="Buscar negocios..." class="search-input">
-                    <button type="submit" class="search-button">...</button>
+                    <button type="submit" class="search-button">🔍</button>
                 </div>
             </form>
         </div>
@@ -86,7 +99,43 @@
         </div>
     </section>
 
+    <section class="mapa-negocios">
+        <h2>🗺 Mapa de Negocios</h2>
+    
+        <form id="buscadorCiudad">
+            <input type="text" id="ciudadInput" placeholder="Introduce ciudad (ej: Madrid)">
+            <button type="submit">Buscar</button>
+        </form>
+    
+        <div id="mapContainer">
+            <div id="map"></div>
+        </div>
+    
+        <button id="abrirMapa" class="open-map-btn">Ver mapa</button>
+    </section>
+    
+    <!-- Overlay a pantalla completa -->
+    <div id="mapOverlay" class="map-overlay" style="display: none;">
+        <button id="cerrarMapa" class="close-map-btn">✕</button>
+        <div id="mapFull" class="map-full"></div>
+    </div>  
+
 </main>
+
+<!-- Botón flotante de chat -->
+<div id="chat-icon" onclick="toggleChat()" title="Ayuda / Chat">💬</div>
+
+<!-- Ventana de chat -->
+<div id="chat-window" style="display: none;">
+    <div id="chat-header">Soporte GlowApp <span onclick="toggleChat()" style="cursor:pointer;float:right;">✖</span></div>
+    <div id="chat-body">
+        <div class="chat-bot-msg">Hola 👋 ¿En qué puedo ayudarte?</div>
+    </div>
+    <form id="chat-form" onsubmit="return enviarPregunta()">
+        <input type="text" id="chat-input" placeholder="Escribe tu duda..." required />
+        <button type="submit">Enviar</button>
+    </form>
+</div>
 
 <script>
     function updatePriceValue(value) {
@@ -101,7 +150,123 @@
             form.submit();
         }
     }
+
+    const map = L.map('map').setView([40.4168, -3.7038], 12);
+    L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+        attribution: 'Map data © OpenStreetMap contributors'
+    }).addTo(map);
+
+    cargarNegocios(); // mapa estándar
+
+    function cargarNegocios(ciudad = "") {
+        fetch("/negocios/negociosubi")
+            .then(r => r.json())
+            .then(negocios => {
+                negocios.forEach(n => {
+                    if (n.latitud && n.longitud) {
+                        const coincide = n.direccion.toLowerCase().includes(ciudad.toLowerCase());
+                        if (!ciudad || coincide) {
+                            const marker = L.marker([n.latitud, n.longitud]).addTo(map);
+                            marker.bindPopup(`
+                                <strong>${n.nombre}</strong><br>
+                                ${n.direccion}<br>
+                                <a href="/clientes/clienteppal/negocio/${n.id}">Reservar</a>
+                            `);
+                        }
+                    }
+                });
+            });
+    }
+
+    document.getElementById("buscadorCiudad").addEventListener("submit", e => {
+        e.preventDefault();
+        const ciudad = document.getElementById("ciudadInput").value;
+        if (ciudad) {
+            fetch(`https://nominatim.openstreetmap.org/search?q=${encodeURIComponent(ciudad)}&format=json&limit=1`)
+                .then(r => r.json())
+                .then(res => {
+                    if (res.length > 0) {
+                        const { lat, lon } = res[0];
+                        map.setView([lat, lon], 13);
+                        cargarNegocios(ciudad);
+                    } else {
+                        alert("Ciudad no encontrada.");
+                    }
+                });
+        }
+    });
+
+    // Mapa a pantalla completa
+    const abrirMapaBtn = document.getElementById("abrirMapa");
+    const cerrarMapaBtn = document.getElementById("cerrarMapa");
+    const overlay = document.getElementById("mapOverlay");
+    let fullMap;
+
+    abrirMapaBtn.addEventListener("click", () => {
+        overlay.style.display = "block";
+
+        if (!fullMap) {
+            fullMap = L.map('mapFull').setView([40.4168, -3.7038], 12);
+            L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+                attribution: 'Map data © OpenStreetMap contributors'
+            }).addTo(fullMap);
+
+            fetch("/negocios/negociosubi")
+                .then(r => r.json())
+                .then(negocios => {
+                    negocios.forEach(n => {
+                        if (n.latitud && n.longitud) {
+                            const marker = L.marker([n.latitud, n.longitud]).addTo(fullMap);
+                            marker.bindPopup(`
+                                <strong>${n.nombre}</strong><br>
+                                ${n.direccion}<br>
+                                <a href="/clientes/clienteppal/negocio/${n.id}">Reservar</a>
+                            `);
+                        }
+                    });
+                });
+        } else {
+            fullMap.invalidateSize();
+        }
+    });
+
+    cerrarMapaBtn.addEventListener("click", () => {
+        overlay.style.display = "none";
+    });
+
+    //Chat
+    function toggleChat() {
+        const chat = document.getElementById("chat-window");
+        chat.style.display = chat.style.display === "none" ? "block" : "none";
+    }
+
+    function enviarPregunta() {
+        const input = document.getElementById("chat-input");
+        const chatBody = document.getElementById("chat-body");
+        const pregunta = input.value.trim();
+
+        if (pregunta) {
+            // Mensaje del usuario
+            const msgUser = document.createElement("div");
+            msgUser.className = "chat-user-msg";
+            msgUser.innerText = pregunta;
+            chatBody.appendChild(msgUser);
+
+            // Respuesta automática
+            const msgBot = document.createElement("div");
+            msgBot.className = "chat-bot-msg";
+            msgBot.innerText = "Este es nuestro correo si tiene algún problema o duda: glowapp@soporte.com";
+            chatBody.appendChild(msgBot);
+
+            chatBody.scrollTop = chatBody.scrollHeight;
+            input.value = "";
+        }
+
+        return false;
+    }
+
 </script>
+
 
 </body>
 </html>

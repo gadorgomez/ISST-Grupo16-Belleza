@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Panel de Administración</title>
+    <link rel="stylesheet" href="/css/stylesinicio.css">
+    <style>
+        .admin-panel {
+            max-width: 800px;
+            margin: 50px auto;
+            background: rgba(255,255,255,0.85);
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+            text-align: center;
+        }
+
+        .admin-panel h1 {
+            margin-bottom: 30px;
+        }
+
+        .admin-panel a {
+            display: block;
+            margin: 15px auto;
+            padding: 12px 25px;
+            background-color: #000;
+            color: white;
+            text-decoration: none;
+            border-radius: 8px;
+            width: 60%;
+        }
+
+        .admin-panel a:hover {
+            background-color: #333;
+        }
+    </style>
+</head>
+<body>
+
+<div class="admin-panel">
+    <h1>Panel de Administración</h1>
+
+    <a href="/admin/clientes">👤 Gestionar Clientes</a>
+    <a href="/admin/negocios">🏪 Gestionar Negocios</a>
+    <a href="/admin/citas">📅 Gestionar Citas</a>
+    <a href="/cerrarSesion">Cerrar Sesión</a>
+</div>
+
+</body>
+</html>

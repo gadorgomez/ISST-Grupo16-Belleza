@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Mapa de Negocios - GlowApp</title>
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.3/dist/leaflet.css"/>
+    <style>
+        #map {
+            height: 600px;
+            width: 90%;
+            margin: 20px auto;
+            border: 2px solid #ddd;
+            border-radius: 10px;
+        }
+        body {
+            font-family: Arial, sans-serif;
+            text-align: center;
+        }
+    </style>
+</head>
+<body>
+    <h2>Negocios en el Mapa</h2>
+    <div id="map"></div>
+
+    <script src="https://unpkg.com/leaflet@1.9.3/dist/leaflet.js"></script>
+    <script>
+        const map = L.map('map').setView([40.4168, -3.7038], 12); // Por defecto: Madrid
+
+        L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+            attribution: 'Map data © OpenStreetMap contributors'
+        }).addTo(map);
+
+        fetch('/negociosubi')
+            .then(response => response.json())
+            .then(negocios => {
+                negocios.forEach(n => {
+                    if (n.latitud && n.longitud) {
+                        const marker = L.marker([n.latitud, n.longitud]).addTo(map);
+                        marker.bindPopup(`
+                            <strong>${n.nombre}</strong><br>
+                            ${n.direccion}<br>
+                            <a href="/clientes/clienteppal/negocio/${n.id}">Reservar cita</a>
+                        `);
+                    }
+                });
+            });
+
+        // Mostrar la ubicación del usuario
+        if (navigator.geolocation) {
+            navigator.geolocation.getCurrentPosition(pos => {
+                const coords = [pos.coords.latitude, pos.coords.longitude];
+                L.marker(coords).addTo(map).bindPopup("Tu ubicación").openPopup();
+                map.setView(coords, 13);
+            });
+        }
+    </script>
+</body>
+</html>

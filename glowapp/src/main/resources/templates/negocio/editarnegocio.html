@@ -98,8 +98,11 @@
                 <h4>Servicios actuales</h4>
                 <ul>
                     <li th:each="s : ${negocio.servicios}">
-                        <span th:text="${s.tipo}">Tipo</span> - 
+                        <span th:text="${s.tipo}">Tipo</span> -
                         <span th:text="${s.precio}">Precio</span> €
+                        <form th:action="@{/servicios/eliminar/{id}(id=${s.id})}" method="post" style="display:inline;">
+                            <button type="submit" style="margin-left: 10px; background-color: #ff6f61; color: white; border: none; padding: 4px 10px; border-radius: 5px;">Eliminar</button>
+                        </form>
                     </li>
                 </ul>
             </div>

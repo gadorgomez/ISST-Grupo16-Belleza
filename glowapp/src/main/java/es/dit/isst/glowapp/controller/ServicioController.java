@@ -15,6 +15,7 @@ import es.dit.isst.glowapp.model.Negocio;
 import es.dit.isst.glowapp.model.Servicio;
 import es.dit.isst.glowapp.repository.NegocioRepository;
 import es.dit.isst.glowapp.repository.ServicioRepository;
+import jakarta.servlet.http.HttpSession;
 
 @Controller
 @RequestMapping("/servicios")
@@ -53,5 +54,18 @@ public class ServicioController {
         servicioRepository.save(servicio);
 
         return "redirect:/negocios/editar"; // o donde quieras redirigir
+    }
+
+    @PostMapping("/eliminar/{id}")
+    public String eliminarServicio(@PathVariable Integer id, HttpSession session) {
+        Negocio negocioSesion = (Negocio) session.getAttribute("negocio");
+        if (negocioSesion == null) return "redirect:/login";
+
+        Servicio servicio = servicioRepository.findById(id).orElse(null);
+        if (servicio != null && servicio.getNegocio().getId().equals(negocioSesion.getId())) {
+            servicioRepository.deleteById(id);
+        }
+
+        return "redirect:/negocios/editar";
     }
 }

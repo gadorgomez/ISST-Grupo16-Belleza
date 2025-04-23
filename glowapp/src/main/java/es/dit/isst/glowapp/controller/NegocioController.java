@@ -6,6 +6,8 @@ import java.util.Base64;
 import java.util.List;
 import java.util.Optional;
 
+import org.json.JSONArray;
+import org.json.JSONObject;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
@@ -15,6 +17,8 @@ import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestParam;
+import org.springframework.web.bind.annotation.ResponseBody;
+import org.springframework.web.client.RestTemplate;
 import org.springframework.web.multipart.MultipartFile;
 
 import es.dit.isst.glowapp.dto.ServicioListWrapper;
@@ -40,6 +44,13 @@ public class NegocioController {
         negocio.setDireccion(direccion);
         negocio.setPassword(password);
         negocioRepository.save(negocio);
+
+        double[] coordenadas = obtenerCoordenadasDesdeDireccion(direccion);
+        if (coordenadas != null) {
+            negocio.setLatitud(coordenadas[0]);
+            negocio.setLongitud(coordenadas[1]);
+        }
+
         return "redirect:/login"; // Después del registro, manda al login
     }
 
@@ -116,6 +127,11 @@ public class NegocioController {
                                 @RequestParam(required = false) String horario,
                                 @ModelAttribute ServicioListWrapper serviciosWrapper,
                                 Model model, HttpSession session) {
+        // Verificar si el negocio está en sesión
+        Negocio negocioSession = (Negocio) session.getAttribute("negocio");
+        if (negocioSession == null) {
+            return "redirect:/login";
+        }
         // Buscar el negocio
         Negocio negocio = negocioRepository.findById(id).orElse(null);
         if (negocio != null) {
@@ -126,6 +142,13 @@ public class NegocioController {
             // negocio.setImagen(imagenFile);
             negocio.setDescripcion(descripcion);
             negocio.setHorario(horario);
+
+            // Obtener coordenadas de la dirección
+            double[] coordenadas = obtenerCoordenadasDesdeDireccion(direccion);
+            if (coordenadas != null) {
+                negocio.setLatitud(coordenadas[0]);
+                negocio.setLongitud(coordenadas[1]);
+            }
 
             // Convertir imagen a base64 si se sube
             if (imagenFile != null && !imagenFile.isEmpty()) {
@@ -155,64 +178,46 @@ public class NegocioController {
         }
     }
 
-    // @GetMapping("/citas")
-    // public String verCitasNegocio(HttpSession session, Model model) {
-    //     Negocio negocioSession = (Negocio) session.getAttribute("negocio");
+    @GetMapping("/negociosubi")
+    @ResponseBody
+    public List<Negocio> obtenerNegociosConUbicacion() {
+        return negocioRepository.findAll().stream()
+            .filter(n -> n.getLatitud() != null && n.getLongitud() != null)
+            .toList();
+    }
 
-    //     if (negocioSession == null) {
-    //         return "redirect:/login";
-    //     }
-
-    //     // Volvemos a cargar el negocio completo desde la BBDD para evitar problemas Lazy
-    //     Optional<Negocio> negocioOptional = negocioRepository.findById(negocioSession.getId());
-    //     if (negocioOptional.isPresent()) {
-    //         Negocio negocio = negocioOptional.get();
-
-    //         // Forzar carga de citas
-    //         negocio.getCitas().size(); // Aquí Hibernate carga la lista
-
-    //         model.addAttribute("negocio", negocio);
-    //         model.addAttribute("citas", negocio.getCitas()); // Pásalas por separado
-
-    //         return "negocio/citasnegocio";
-    //     } else {
-    //         return "redirect:/";
-    //     }
-    // }
-
-
-    // @PostMapping("/citas/reservar")
-    // public String reservarHora(@RequestParam String fecha, @RequestParam Integer hora, HttpSession session) {
-    //     Negocio negocio = (Negocio) session.getAttribute("negocio");
-
-    //     if (negocio != null) {
-    //         Cita nuevaCita = new Cita();
-    //         nuevaCita.setNegocio(negocio);
-    //         nuevaCita.setFecha(fecha);
-    //         nuevaCita.setHora(hora);
-    //         // Aquí puedes vincular al cliente o dejarlo pendiente
-    //         citaRepository.save(nuevaCita);
-    //     }
-
-    //     return "redirect:/negocio/citasnegocio";
-    // }
-
-    // @GetMapping("/citas/dia/{fecha}")
-    // @ResponseBody
-    // public List<Cita> obtenerCitasDia(@PathVariable String fecha, HttpSession session) {
-    //     Negocio negocio = (Negocio) session.getAttribute("negocio");
-
-    //     if (negocio != null) {
-    //         // Filtrar las citas del negocio por fecha
-    //         List<Cita> citasDia = negocio.getCitas().stream()
-    //             .filter(c -> fecha.equals(c.getFecha()))
-    //             .toList();
-    //         return citasDia;
-    //     }
-
-    //     return new ArrayList<>();
-    // }
-
+    private double[] obtenerCoordenadasDesdeDireccion(String direccion) {
+        try {
+            String url = "https://nominatim.openstreetmap.org/search?q=" +
+                         direccion.replace(" ", "+") + "&format=json&limit=1";
+    
+            RestTemplate restTemplate = new RestTemplate();
+    
+            // Establecer User-Agent (requerido por Nominatim)
+            org.springframework.http.HttpHeaders headers = new org.springframework.http.HttpHeaders();
+            headers.add("User-Agent", "GlowApp/1.0 (contacto@glowapp.com)");
+            org.springframework.http.HttpEntity<String> entity = new org.springframework.http.HttpEntity<>(headers);
+    
+            org.springframework.http.ResponseEntity<String> response = restTemplate.exchange(
+                url,
+                org.springframework.http.HttpMethod.GET,
+                entity,
+                String.class
+            );
+    
+            JSONArray json = new JSONArray(response.getBody());
+            if (!json.isEmpty()) {
+                JSONObject resultado = json.getJSONObject(0);
+                double lat = resultado.getDouble("lat");
+                double lon = resultado.getDouble("lon");
+                return new double[]{lat, lon};
+            }
+        } catch (Exception e) {
+            System.err.println("Error al geocodificar: " + e.getMessage());
+        }
+    
+        return null;
+    }
 
     @PostMapping("/negocios/delete/{id}")
     public String deleteNegocio(@PathVariable Integer id) {

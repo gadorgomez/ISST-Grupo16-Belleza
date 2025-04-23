@@ -22,11 +22,39 @@ public class FrontController {
     private NegocioRepository negocioRepository;
 
     @GetMapping("/")
-    public String inicio(Model model) {
+    public String inicio(
+        @RequestParam(required = false, defaultValue = "todos") String tipo,
+        @RequestParam(required = false, defaultValue = "0") Double rating,
+        Model model
+    ) {
         List<Negocio> negocios = negocioRepository.findAll();
+
+        // Filtrar por tipo de servicio (si no es "todos")
+        if (!"todos".equalsIgnoreCase(tipo) && !tipo.isBlank()) {
+            try {
+                Servicio.TipoServicio tipoServicio = Servicio.TipoServicio.valueOf(tipo.toUpperCase());
+                negocios = negocios.stream()
+                    .filter(n -> n.getServicios().stream()
+                        .anyMatch(s -> s.getTipo() == tipoServicio))
+                    .toList();
+                model.addAttribute("tipoSeleccionado", tipoServicio);
+            } catch (IllegalArgumentException e) {
+                // Si no es válido, se ignora
+            }
+        }
+
+        // Filtrar por rating mínimo
+        double ratingMinimo = rating != null ? rating : 0;
+        negocios = negocios.stream()
+            .filter(n -> n.getRating() != null && n.getRating() >= ratingMinimo)
+            .toList();
+
         model.addAttribute("negocios", negocios);
+        model.addAttribute("ratingSeleccionado", ratingMinimo);
+
         return "inicio";
     }
+
 
     @GetMapping("/registro")
     public String registro() {
@@ -35,7 +63,7 @@ public class FrontController {
 
     @GetMapping("/login")
     public String login() {
-        return "login"; // carga registro.html
+        return "login"; // carga login.html
     }
 
     @GetMapping("/sobreNosotros")
@@ -77,31 +105,10 @@ public class FrontController {
         return "inicio"; 
     }
 
-    @GetMapping("/filtrarPorServicio")
-    public String filtrarPorServicio(@RequestParam(value = "tipo", required = false) String tipo, Model model) {
-        List<Negocio> negocios;
-        Servicio.TipoServicio tipoSeleccionado = null;
-
-        if (tipo == null || tipo.trim().isEmpty()) {
-            negocios = negocioRepository.findAll(); // ✅ Mostrar todos
-        } else {
-            try {
-                tipoSeleccionado = Servicio.TipoServicio.valueOf(tipo);
-                negocios = negocioRepository.findByServicioTipo(tipoSeleccionado); // ✅ Buscar por tipo
-            } catch (IllegalArgumentException e) {
-                negocios = negocioRepository.findAll(); // 🛑 Por si llega un valor inesperado
-            }
-        }
-
-        model.addAttribute("negocios", negocios);
-        model.addAttribute("tipoSeleccionado", tipoSeleccionado); // 💡 para el HTML
-
-        return "inicio"; // o "clienteppal" si es para cliente
-    }
-
     @GetMapping("/cerrarSesion")
     public String cerrarSesion(HttpSession session) {
         session.invalidate(); // Invalida la sesión actual
         return "redirect:/"; // Redirige a la página de inicio
     }
+
 }

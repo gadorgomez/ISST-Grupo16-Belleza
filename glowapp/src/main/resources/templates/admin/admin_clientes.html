@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Administración - Clientes</title>
+    <link rel="stylesheet" href="/css/stylesinicio.css">
+    <link rel="stylesheet" href="/css/admin.css"> <!-- opcional si separas estilos -->
+</head>
+<body>
+
+<div class="admin-section">
+    <h1>👤 Gestión de Clientes</h1>
+
+    <table>
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>Nombre</th>
+                <th>Email</th>
+                <th>Teléfono</th>
+                <th>Acciones</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr th:each="cliente : ${clientes}">
+                <td th:text="${cliente.id}">1</td>
+                <td th:text="${cliente.nombre}">Nombre</td>
+                <td th:text="${cliente.email}">email@ejemplo.com</td>
+                <td th:text="${cliente.telefono}">600000000</td>
+                <td>
+                    <form th:action="@{/admin/clientes/eliminar/{id}(id=${cliente.id})}" method="post">
+                        <button type="submit">Eliminar</button>
+                    </form>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+
+    <a href="/admin" class="back-link">← Volver al panel</a>
+</div>
+
+</body>
+</html>

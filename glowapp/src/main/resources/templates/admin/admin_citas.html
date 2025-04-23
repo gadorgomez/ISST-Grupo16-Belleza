@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Administración - Citas</title>
+    <link rel="stylesheet" href="/css/stylesinicio.css">
+    <link rel="stylesheet" href="/css/admin.css">
+</head>
+<body>
+
+<div class="admin-section">
+    <h1>📅 Gestión de Citas</h1>
+
+    <table>
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>Cliente</th>
+                <th>Negocio</th>
+                <th>Fecha</th>
+                <th>Hora</th>
+                <th>Servicio</th>
+                <th>Acciones</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr th:each="cita : ${citas}">
+                <td th:text="${cita.id}">1</td>
+                <td th:text="${cita.cliente?.nombre}">Cliente</td>
+                <td th:text="${cita.negocio?.nombre}">Negocio</td>
+                <td th:text="${cita.fecha}">2025-04-19</td>
+                <td th:text="${cita.hora}">12:00</td>
+                <td th:text="${cita.servicio?.tipo}">Peluquería</td>
+                <td>
+                    <form th:action="@{/admin/citas/eliminar/{id}(id=${cita.id})}" method="post">
+                        <button type="submit">Eliminar</button>
+                    </form>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+
+    <a href="/admin" class="back-link">← Volver al panel</a>
+</div>
+
+</body>
+</html>

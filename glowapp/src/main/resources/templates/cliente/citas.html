@@ -25,10 +25,10 @@
     </header>
 </body>
 
-
     <main>
         <h1>Mis Citas Reservadas</h1>
 
+        <h2>Pendientes</h2>
         <div class="citas-container">
             <table class="citas-table">
                 <thead>
@@ -37,10 +37,11 @@
                         <th>Fecha</th>
                         <th>Hora</th>
                         <th>Servicio</th>
+                        <th></th>
                     </tr>
                 </thead>
                 <tbody>
-                    <tr th:each="cita : ${citas}">
+                    <tr th:each="cita : ${citasPendientes}">
                         <td th:text="${cita.negocio.nombre}">Nombre Negocio</td>
                         <td th:text="${cita.fecha}">2025-03-22</td>
                         <td th:text="${cita.hora}">12:00</td>
@@ -55,7 +56,50 @@
                 </tbody>
             </table>
         </div>
+
+        <h2>Realizadas</h2>
+        <div class="citas-container">
+            <table class="citas-table">
+                <thead>
+                    <tr>
+                        <th>Negocio</th>
+                        <th>Fecha</th>
+                        <th>Hora</th>
+                        <th>Servicio</th>
+                        <th>Reseña</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr th:each="cita : ${citasRealizadas}">
+                        <td th:text="${cita.negocio.nombre}">Nombre Negocio</td>
+                        <td th:text="${cita.fecha}">2025-03-22</td>
+                        <td th:text="${cita.hora}">12:00</td>
+                        <td th:if="${cita.servicio != null}" th:text="${cita.servicio.tipo + ' - ' + cita.servicio.precio + '€'}"></td>
+                        <td th:if="${cita.servicio == null}">Servicio no asignado</td>
+                        <td>
+                            <div th:if="${cita.puntuacion == null}">
+                                <form th:action="@{/citas/{id}/valorar(id=${cita.id})}" method="post">
+                                    <select name="puntuacion" required>
+                                        <option value="">⭐ Elige</option>
+                                        <option value="1">⭐</option>
+                                        <option value="2">⭐⭐</option>
+                                        <option value="3">⭐⭐⭐</option>
+                                        <option value="4">⭐⭐⭐⭐</option>
+                                        <option value="5">⭐⭐⭐⭐⭐</option>
+                                    </select>
+                                    <button type="submit">Valorar</button>
+                                </form>
+                            </div>
+                            <div th:if="${cita.puntuacion != null}">
+                                <span th:text="'Valorado con ' + ${cita.puntuacion} + ' ⭐'"></span>
+                            </div>
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
     </main>
+
 </body>
 
 </html>

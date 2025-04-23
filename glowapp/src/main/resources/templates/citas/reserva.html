@@ -60,7 +60,6 @@
                     .then(response => response.json())
                     .then(horas => {
                         horasUl.innerHTML = '';
-                     
 
                         if (horas.length === 0) {
                             horasUl.innerHTML = '<p>No hay horas disponibles.</p>';
@@ -84,66 +83,172 @@
     });
 
     function mostrarPanelServicios(fecha, hora, boton) {
-    // Elimina otros formularios abiertos
-    document.querySelectorAll('.servicio-panel').forEach(e => e.remove());
+        document.querySelectorAll('.servicio-panel').forEach(e => e.remove());
+        document.getElementById("resumenReserva")?.remove();
 
-    // Crear nuevo contenedor justo debajo del botón pulsado
-    const panel = document.createElement('div');
-    panel.className = 'servicio-panel';
-    panel.style.marginTop = '10px';
+        const panel = document.createElement('div');
+        panel.className = 'servicio-panel';
+        panel.style.marginTop = '10px';
 
-    fetch(`/servicios/negocio/${negocioId}`)
-        .then(response => response.json())
-        .then(servicios => {
-            if (servicios.length === 0) {
-                panel.innerHTML = "<p>No hay servicios disponibles.</p>";
-                return;
-            }
+        fetch(`/servicios/negocio/${negocioId}`)
+            .then(response => response.json())
+            .then(servicios => {
+                if (servicios.length === 0) {
+                    panel.innerHTML = "<p>No hay servicios disponibles.</p>";
+                    return;
+                }
 
-            const form = document.createElement('form');
-            form.method = "post";
-            form.action = "/citas/reservar/cita";
+                const select = document.createElement('select');
+                select.name = "servicioId";
+                select.required = true;
 
-            form.innerHTML = `
-                <input type="hidden" name="negocioId" value="${negocioId}">
-                <input type="hidden" name="fecha" value="${fecha}">
-                <input type="hidden" name="hora" value="${hora}">
-            `;
+                const defaultOption = document.createElement('option');
+                defaultOption.value = "";
+                defaultOption.textContent = "-- Selecciona un servicio --";
+                select.appendChild(defaultOption);
 
-            const select = document.createElement('select');
-            select.name = "servicioId";
-            select.required = true;
+                servicios.forEach(serv => {
+                    const option = document.createElement('option');
+                    option.value = serv.id;
+                    option.textContent = `${serv.tipo} - ${serv.precio}€`;
+                    select.appendChild(option);
+                });
 
-            const defaultOption = document.createElement('option');
-            defaultOption.value = "";
-            defaultOption.textContent = "-- Selecciona un servicio --";
-            select.appendChild(defaultOption);
+                const btnResumen = document.createElement('button');
+                btnResumen.type = "button";
+                btnResumen.textContent = "Ver resumen";
 
-            servicios.forEach(serv => {
-                const option = document.createElement('option');
-                option.value = serv.id;
-                option.textContent = `${serv.tipo} - ${serv.precio}€`;
-                select.appendChild(option);
+                btnResumen.onclick = () => {
+                    const selectedOption = select.options[select.selectedIndex];
+                    if (select.value === "") {
+                        alert("Selecciona un servicio primero.");
+                        return;
+                    }
+
+                    const resumenDiv = document.createElement('div');
+                    resumenDiv.id = "resumenReserva";
+                    resumenDiv.style.border = "1px solid #ccc";
+                    resumenDiv.style.padding = "10px";
+                    resumenDiv.style.marginTop = "10px";
+                    resumenDiv.innerHTML = `
+                        <h3>Resumen de la Reserva</h3>
+                        <p><strong>Fecha:</strong> ${fecha}</p>
+                        <p><strong>Hora:</strong> ${hora}:00</p>
+                        <p><strong>Servicio:</strong> ${selectedOption.text}</p>
+                        <form method="post" action="/citas/reservar/cita">
+                            <input type="hidden" name="negocioId" value="${negocioId}">
+                            <input type="hidden" name="fecha" value="${fecha}">
+                            <input type="hidden" name="hora" value="${hora}">
+                            <input type="hidden" name="servicioId" value="${select.value}">
+                            <button type="submit">Confirmar Reserva</button>
+                            <button type="button" onclick="document.getElementById('resumenReserva').remove()">Cancelar</button>
+                        </form>
+                    `;
+
+                    panel.appendChild(resumenDiv);
+                };
+
+                panel.appendChild(select);
+                panel.appendChild(document.createElement("br"));
+                panel.appendChild(btnResumen);
+                boton.style.display = "none";
+                boton.parentElement.appendChild(panel);
             });
-
-            const submit = document.createElement('button');
-            submit.type = "submit";
-            submit.textContent = "Confirmar Reserva";
-
-            form.appendChild(select);
-            form.appendChild(document.createElement("br"));
-            form.appendChild(submit);
-            panel.appendChild(form);
-
-            // Oculta el botón "Reservar"
-            boton.style.display = "none";
-
-            // Añade el panel justo debajo del botón
-            boton.parentElement.appendChild(panel);
-        });
-}
-
+    }
 </script>
+
 
 </body>
 </html>
+
+
+
+
+
+
+
+<!-- <!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Reservar Cita - GlowApp</title>
+    <link href="https://cdn.jsdelivr.net/npm/fullcalendar@6.1.8/index.global.min.css" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/fullcalendar@6.1.8/index.global.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/fullcalendar@6.1.8/locales/es.js"></script>
+    <link rel="stylesheet" href="/css/stylereserva.css">
+</head>
+<body>
+
+<header>
+    <div class="logo">
+        <a href="/clientes/clienteppal">
+            <img src="/img/logo.png" alt="GlowApp Logo">
+        </a>
+    </div>
+    <nav>
+        <ul>
+            <li><a href="/clientes/clienteppal">Inicio</a></li>
+            <li><a href="/clientes/perfil">Mi Perfil</a></li>
+            <li><a href="/">Cerrar Sesión</a></li>
+        </ul>
+    </nav>
+</header>
+
+<main>
+    <div class="reserva-container">
+        <div class="calendar-panel">
+            <div id="calendar"></div>
+        </div>
+        <div class="horario-panel">
+            <h3 id="fecha-seleccionada">Seleccione un día</h3>
+            <ul id="horas-disponibles"></ul>
+        </div>
+    </div>
+</main>
+
+<script th:inline="javascript">
+    const negocioId = /*[[${negocio.id}]]*/ 0;
+
+    document.addEventListener('DOMContentLoaded', function() {
+        const calendarEl = document.getElementById('calendar');
+        const horasUl = document.getElementById('horas-disponibles');
+        const fechaLabel = document.getElementById('fecha-seleccionada');
+
+        const calendar = new FullCalendar.Calendar(calendarEl, {
+            initialView: 'dayGridMonth',
+            locale: 'es',
+            dateClick: function(info) {
+                const fecha = info.dateStr;
+                fechaLabel.textContent = "Horario para " + fecha;
+                fetch(`/citas/horasDisponibles?negocioId=${negocioId}&fecha=${fecha}`)
+                    .then(response => response.json())
+                    .then(horas => {
+                        horasUl.innerHTML = '';
+                        if (horas.length === 0) {
+                            horasUl.innerHTML = '<p>No hay horas disponibles.</p>';
+                        } else {
+                            horas.forEach(hora => {
+                                const li = document.createElement('li');
+                                li.innerHTML = `
+                                    <span>${hora}:00</span>
+                                    <form method="post" action="/citas/reservar/cita">
+                                        <input type="hidden" name="negocioId" value="${negocioId}">
+                                        <input type="hidden" name="fecha" value="${fecha}">
+                                        <input type="hidden" name="hora" value="${hora}">
+                                        <button type="submit">Reservar</button> 
+                                        
+                                    </form>
+                                `;
+                                horasUl.appendChild(li);
+                            });
+                        }
+                    });
+            }
+        });
+
+        calendar.render();
+    });
+</script>
+
+</body>
+</html> -->

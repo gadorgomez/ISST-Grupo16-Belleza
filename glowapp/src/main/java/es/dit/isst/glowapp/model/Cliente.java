@@ -1,5 +1,6 @@
 package es.dit.isst.glowapp.model;
 
+import java.util.ArrayList;
 import java.util.List;
 import java.util.Objects;
 
@@ -10,6 +11,9 @@ import jakarta.persistence.Entity;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
+import jakarta.persistence.JoinColumn;
+import jakarta.persistence.JoinTable;
+import jakarta.persistence.ManyToMany;
 import jakarta.persistence.OneToMany;
 
 @Entity
@@ -25,6 +29,14 @@ public class Cliente {
     @OneToMany(mappedBy="cliente", cascade=CascadeType.ALL)
     @JsonIgnore
     private List<Cita> citas;
+
+    @ManyToMany
+    @JoinTable(
+        name = "cliente_favoritos",
+        joinColumns = @JoinColumn(name = "cliente_id"),
+        inverseJoinColumns = @JoinColumn(name = "negocio_id")
+    )
+    private List<Negocio> favoritos = new ArrayList<>();
 
     public Cliente() {} // Constructor vacío
 
@@ -52,6 +64,8 @@ public class Cliente {
     public void setPassword(String password) { this.password = password; }
     public List<Cita> getCitas() { return citas; }
     public void setCitas(List<Cita> citas) { this.citas = citas; }
+    public List<Negocio> getFavoritos() { return favoritos; }
+    public void setFavoritos(List<Negocio> favoritos) { this.favoritos = favoritos; }
 
     @Override
     public int hashCode() { return Objects.hash(id, email); }

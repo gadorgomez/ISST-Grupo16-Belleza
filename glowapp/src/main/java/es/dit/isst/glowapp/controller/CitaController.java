@@ -42,6 +42,9 @@ public class CitaController {
     @Autowired
     private ServicioRepository servicioRepository; 
 
+    @Autowired
+    private es.dit.isst.glowapp.service.EmailService emailService;
+
     @PostMapping("/{id}/valorar")
     public String valorarCita(@PathVariable Integer id, @RequestParam Integer puntuacion) {
         Cita cita = citaRepository.findById(id).orElse(null);
@@ -68,7 +71,7 @@ public class CitaController {
             }
         }
 
-        return "redirect:/clientes/clienteppal"; // O a donde prefieras redirigir
+        return "redirect:/clientes/miscitas"; // O a donde prefieras redirigir
     }
 
     @GetMapping("/reservar/{id}")
@@ -147,6 +150,71 @@ public class CitaController {
             cita.setServicio(servicio);
     
             citaRepository.save(cita);
+
+            // Enviar correo al cliente
+            String asunto = "🧾 Confirmación de tu cita en GlowApp";
+            String html = """
+            <!DOCTYPE html>
+            <html lang="es">
+            <head>
+            <meta charset="UTF-8">
+            <style>
+                body { font-family: Arial, sans-serif; background-color: #f7f7f7; padding: 20px; color: #333; }
+                .card {
+                max-width: 500px; margin: auto; background: #fff; padding: 20px;
+                border-radius: 10px; box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+                }
+                .logo {
+                text-align: center;
+                margin-bottom: 20px;
+                }
+                .logo img {
+                width: 120px;
+                }
+                .details {
+                font-size: 16px;
+                }
+                .footer {
+                margin-top: 20px;
+                font-size: 13px;
+                color: #777;
+                text-align: center;
+                }
+            </style>
+            </head>
+            <body>
+            <div class="card">
+                <div class="logo">
+                <h1 style="font-size: 24px; color:rgb(0, 0, 0);">GlowApp</h1>
+                </div>
+                <h2 style="text-align:center;">¡Tu cita ha sido confirmada! </h2>
+                <div class="details">
+                <p><strong>Cliente:</strong> %s</p>
+                <p><strong>Negocio:</strong> %s</p>
+                <p><strong>Servicio:</strong> %s</p>
+                <p><strong>Fecha:</strong> %s</p>
+                <p><strong>Hora:</strong> %s:00</p>
+                </div>
+                <div class="footer">
+                Gracias por confiar en GlowApp. ¡Te esperamos! ✨
+                </div>
+            </div>
+            </body>
+            </html>
+            """.formatted(
+                    cliente.getNombre(),
+                    negocio.getNombre(),
+                    servicio != null ? servicio.getTipo() + " - " + servicio.getPrecio() + "€" : "Sin servicio",
+                    fecha,
+                    horaInt
+            );
+
+            try {
+                emailService.enviarCorreoHtml(cliente.getEmail(), asunto, html);
+            } catch (Exception e) {
+                System.err.println("Error al enviar el email: " + e.getMessage());
+            }
+
             return "redirect:/clientes/miscitas";
         }
         return "redirect:/clientes/clienteppal";

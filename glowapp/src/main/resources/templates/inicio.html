@@ -5,6 +5,8 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>GlowApp - Salones de Belleza</title>
     <link rel="stylesheet" href="/css/stylesinicio.css">
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.3/dist/leaflet.css" />
+    <script src="https://unpkg.com/leaflet@1.9.3/dist/leaflet.js"></script>
 </head>
 <body>
     <header>
@@ -32,36 +34,38 @@
         <aside class="filters">
             <h3>Filtros</h3>
             
-            <label for="priceRange">
+            <!-- <label for="priceRange">
                 Rango de Precio: <span id="priceValue"> </span>5€</span>
             </label>
-            <input type="range" id="priceRange" min="5" max="150" value="5" step="1" oninput="updatePriceValue(this.value)">
+            <input type="range" id="priceRange" min="5" max="150" value="5" step="1" oninput="updatePriceValue(this.value)"> -->
             
-            <form id="formServicio" method="get">
-                <label>Servicios:</label>
-                <select name="tipo" onchange="handleFiltroServicio(this.value)">
-                    <option value="">-- Todos --</option>
-                    <option value="MANICURA_PEDICURA"
-                            th:selected="${tipoSeleccionado?.name() == 'MANICURA_PEDICURA'}">Manicura y pedicura</option>
-                    <option value="PELUQUERIA"
-                            th:selected="${tipoSeleccionado?.name() == 'PELUQUERIA'}">Peluquería</option>
-                    <option value="MASAJES"
-                            th:selected="${tipoSeleccionado?.name() == 'MASAJES'}">Masajes</option>
-                    <option value="MAQUILLAJE"
-                            th:selected="${tipoSeleccionado?.name() == 'MAQUILLAJE'}">Maquillaje</option>
-                    <option value="TRATAMIENTOS"
-                            th:selected="${tipoSeleccionado?.name() == 'TRATAMIENTOS'}">Tratamientos</option>
+            <form method="get" action="/" style="display: flex; flex-direction: column; gap: 15px;">
+
+                <!-- Filtro por tipo de servicio -->
+                <label for="tipo">Servicios:</label>
+                <select name="tipo" id="tipo" onchange="this.form.submit()">
+                    <option value="todos" th:selected="${tipoSeleccionado == null}">-- Todos --</option>
+                    <option value="MANICURA_PEDICURA" th:selected="${tipoSeleccionado?.name() == 'MANICURA_PEDICURA'}">Manicura y pedicura</option>
+                    <option value="PELUQUERIA" th:selected="${tipoSeleccionado?.name() == 'PELUQUERIA'}">Peluquería</option>
+                    <option value="MASAJES" th:selected="${tipoSeleccionado?.name() == 'MASAJES'}">Masajes</option>
+                    <option value="MAQUILLAJE" th:selected="${tipoSeleccionado?.name() == 'MAQUILLAJE'}">Maquillaje</option>
+                    <option value="TRATAMIENTOS" th:selected="${tipoSeleccionado?.name() == 'TRATAMIENTOS'}">Tratamientos</option>
                 </select>
+            
+                <!-- Filtro por rating mínimo -->
+                <label for="rating">Rating mínimo:</label>
+                <select name="rating" id="rating" onchange="this.form.submit()">
+                    <option value="0" th:selected="${ratingSeleccionado == 0}">Todos</option>
+                    <option value="5" th:selected="${ratingSeleccionado == 5}">⭐⭐⭐⭐⭐</option>
+                    <option value="4" th:selected="${ratingSeleccionado == 4}">⭐⭐⭐⭐</option>
+                    <option value="3" th:selected="${ratingSeleccionado == 3}">⭐⭐⭐</option>
+                    <option value="2" th:selected="${ratingSeleccionado == 2}">⭐⭐</option>
+                    <option value="1" th:selected="${ratingSeleccionado == 1}">⭐</option>
+                </select>
+            
             </form>
             
-            <label>Ratings</label>
-            <select>
-                <option>⭐⭐⭐⭐⭐</option>
-                <option>⭐⭐⭐⭐</option>
-                <option>⭐⭐⭐</option>
-                <option>⭐⭐</option>
 
-            </select>
         </aside>
         
         <section class="salons">
@@ -70,7 +74,7 @@
                 <form action="/buscar" method="get">
                     <div class="search-container">
                         <input type="search" id="searchInput" name="nombre" placeholder="Buscar negocios..." class="search-input">
-                        <button type="submit" class="search-button">Buscar</button>
+                        <button type="submit" class="search-button">🔍</button>
                     </div>
                 </form>
             </div>
@@ -89,6 +93,28 @@
                 </div>
             </div>
         </section>
+
+        <section class="mapa-negocios">
+            <h2>🗺 Mapa de Negocios</h2>
+        
+            <form id="buscadorCiudad">
+                <input type="text" id="ciudadInput" placeholder="Introduce ciudad (ej: Madrid)">
+                <button type="submit">Buscar</button>
+            </form>
+        
+            <div id="mapContainer">
+                <div id="map"></div>
+            </div>
+        
+            <button id="abrirMapa" class="open-map-btn">Ver mapa</button>
+        </section>
+        
+        <!-- Overlay a pantalla completa -->
+        <div id="mapOverlay" class="map-overlay" style="display: none;">
+            <button id="cerrarMapa" class="close-map-btn">✕</button>
+            <div id="mapFull" class="map-full"></div>
+        </div>
+        
     </main>
 
     <script>
@@ -104,6 +130,89 @@
                 form.submit();
             }
         }
+
+        const map = L.map('map').setView([40.4168, -3.7038], 12);
+        L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+            attribution: 'Map data © OpenStreetMap contributors'
+        }).addTo(map);
+
+        cargarNegocios(); // mapa estándar
+
+        function cargarNegocios(ciudad = "") {
+            fetch("/negocios/negociosubi")
+                .then(r => r.json())
+                .then(negocios => {
+                    negocios.forEach(n => {
+                        if (n.latitud && n.longitud) {
+                            const coincide = n.direccion.toLowerCase().includes(ciudad.toLowerCase());
+                            if (!ciudad || coincide) {
+                                const marker = L.marker([n.latitud, n.longitud]).addTo(map);
+                                marker.bindPopup(`
+                                    <strong>${n.nombre}</strong><br>
+                                    ${n.direccion}<br>
+                                    <a href="/registro">Reservar</a>
+                                `);
+                            }
+                        }
+                    });
+                });
+        }
+
+        document.getElementById("buscadorCiudad").addEventListener("submit", e => {
+            e.preventDefault();
+            const ciudad = document.getElementById("ciudadInput").value;
+            if (ciudad) {
+                fetch(`https://nominatim.openstreetmap.org/search?q=${encodeURIComponent(ciudad)}&format=json&limit=1`)
+                    .then(r => r.json())
+                    .then(res => {
+                        if (res.length > 0) {
+                            const { lat, lon } = res[0];
+                            map.setView([lat, lon], 13);
+                            cargarNegocios(ciudad);
+                        } else {
+                            alert("Ciudad no encontrada.");
+                        }
+                    });
+            }
+        });
+
+        // Mapa a pantalla completa
+        const abrirMapaBtn = document.getElementById("abrirMapa");
+        const cerrarMapaBtn = document.getElementById("cerrarMapa");
+        const overlay = document.getElementById("mapOverlay");
+        let fullMap;
+
+        abrirMapaBtn.addEventListener("click", () => {
+            overlay.style.display = "block";
+
+            if (!fullMap) {
+                fullMap = L.map('mapFull').setView([40.4168, -3.7038], 12);
+                L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+                    attribution: 'Map data © OpenStreetMap contributors'
+                }).addTo(fullMap);
+
+                fetch("/negocios/negociosubi")
+                    .then(r => r.json())
+                    .then(negocios => {
+                        negocios.forEach(n => {
+                            if (n.latitud && n.longitud) {
+                                const marker = L.marker([n.latitud, n.longitud]).addTo(fullMap);
+                                marker.bindPopup(`
+                                    <strong>${n.nombre}</strong><br>
+                                    ${n.direccion}<br>
+                                    <a href="/registro">Reservar</a>
+                                `);
+                            }
+                        });
+                    });
+            } else {
+                fullMap.invalidateSize();
+            }
+        });
+
+        cerrarMapaBtn.addEventListener("click", () => {
+            overlay.style.display = "none";
+        });
     </script>
 </body>
 </html>
