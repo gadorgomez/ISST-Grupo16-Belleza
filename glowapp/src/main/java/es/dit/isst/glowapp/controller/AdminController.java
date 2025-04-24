@@ -1,6 +1,8 @@
 package es.dit.isst.glowapp.controller;
 
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.security.core.context.SecurityContextHolder;
+import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.GetMapping;
@@ -12,7 +14,8 @@ import es.dit.isst.glowapp.repository.CitaRepository;
 import es.dit.isst.glowapp.repository.ClienteRepository;
 import es.dit.isst.glowapp.repository.NegocioRepository;
 import es.dit.isst.glowapp.repository.ServicioRepository;
-import jakarta.servlet.http.HttpSession;
+import org.springframework.security.core.Authentication;
+import org.springframework.web.bind.annotation.RequestParam;
 
 @Controller
 @RequestMapping("/admin")
@@ -32,19 +35,19 @@ public class AdminController {
 
     // Vista principal del panel
     @GetMapping("")
-    public String admin(HttpSession session) {
-        String usuario = (String) session.getAttribute("usuario");
-
-        if ("admin".equals(usuario)) {
-            return "/admin/adminppal";
-        } else {
-            return "redirect:/"; // o redirect:/ si lo prefieres
+    public String adminPanel() {
+        Authentication auth = SecurityContextHolder.getContext().getAuthentication();
+        if (auth == null || auth.getAuthorities().stream().noneMatch(a -> a.getAuthority().equals("ROLE_ADMIN"))) {
+            return "redirect:/login";
         }
+
+        return "/admin/adminppal";
     }
 
     @GetMapping("/clientes")
-    public String listarClientes(Model model, HttpSession session) {
-        if (!"admin".equals(session.getAttribute("usuario"))) {
+    public String listarClientes(Model model) {
+        Authentication auth = SecurityContextHolder.getContext().getAuthentication();
+        if (auth == null || auth.getAuthorities().stream().noneMatch(a -> a.getAuthority().equals("ROLE_ADMIN"))) {
             return "redirect:/login";
         }
 
@@ -53,8 +56,9 @@ public class AdminController {
     }
 
     @GetMapping("/negocios")
-    public String listarNegocios(Model model, HttpSession session) {
-        if (!"admin".equals(session.getAttribute("usuario"))) {
+    public String listarNegocios(Model model) {
+        Authentication auth = SecurityContextHolder.getContext().getAuthentication();
+        if (auth == null || auth.getAuthorities().stream().noneMatch(a -> a.getAuthority().equals("ROLE_ADMIN"))) {
             return "redirect:/login";
         }
 
@@ -63,8 +67,9 @@ public class AdminController {
     }
 
     @GetMapping("/citas")
-    public String listarCitas(Model model, HttpSession session) {
-        if (!"admin".equals(session.getAttribute("usuario"))) {
+    public String listarCitas(Model model) {
+        Authentication auth = SecurityContextHolder.getContext().getAuthentication();
+        if (auth == null || auth.getAuthorities().stream().noneMatch(a -> a.getAuthority().equals("ROLE_ADMIN"))) {
             return "redirect:/login";
         }
         model.addAttribute("citas", citaRepository.findAll());
@@ -72,8 +77,9 @@ public class AdminController {
     }
     
     @PostMapping("/clientes/eliminar/{id}")
-    public String eliminarCliente(@PathVariable Integer id, HttpSession session) {
-        if (!"admin".equals(session.getAttribute("usuario"))) {
+    public String eliminarCliente(@PathVariable Integer id) {
+        Authentication auth = SecurityContextHolder.getContext().getAuthentication();
+        if (auth == null || auth.getAuthorities().stream().noneMatch(a -> a.getAuthority().equals("ROLE_ADMIN"))) {
             return "redirect:/login";
         }
 
@@ -82,8 +88,9 @@ public class AdminController {
     }
 
     @PostMapping("/negocios/eliminar/{id}")
-    public String eliminarNegocio(@PathVariable Integer id, HttpSession session) {
-        if (!"admin".equals(session.getAttribute("usuario"))) {
+    public String eliminarNegocio(@PathVariable Integer id) {
+        Authentication auth = SecurityContextHolder.getContext().getAuthentication();
+        if (auth == null || auth.getAuthorities().stream().noneMatch(a -> a.getAuthority().equals("ROLE_ADMIN"))) {
             return "redirect:/login";
         }
         negocioRepository.deleteById(id);
@@ -91,8 +98,9 @@ public class AdminController {
     }
 
     @PostMapping("/citas/eliminar/{id}")
-    public String eliminarCita(@PathVariable Integer id, HttpSession session) {
-        if (!"admin".equals(session.getAttribute("usuario"))) {
+    public String eliminarCita(@PathVariable Integer id) {
+        Authentication auth = SecurityContextHolder.getContext().getAuthentication();
+        if (auth == null || auth.getAuthorities().stream().noneMatch(a -> a.getAuthority().equals("ROLE_ADMIN"))) {
             return "redirect:/login";
         }
         citaRepository.deleteById(id);
@@ -100,8 +108,9 @@ public class AdminController {
     }
 
     @GetMapping("/negocios/ver/{id}")
-    public String verNegocioAdmin(@PathVariable Integer id, Model model, HttpSession session) {
-        if (!"admin".equals(session.getAttribute("usuario"))) {
+    public String verNegocioAdmin(@PathVariable Integer id, Model model) {
+        Authentication auth = SecurityContextHolder.getContext().getAuthentication();
+        if (auth == null || auth.getAuthorities().stream().noneMatch(a -> a.getAuthority().equals("ROLE_ADMIN"))) {
             return "redirect:/login";
         }
 

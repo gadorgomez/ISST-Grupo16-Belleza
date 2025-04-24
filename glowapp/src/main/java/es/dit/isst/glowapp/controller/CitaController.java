@@ -3,6 +3,7 @@ package es.dit.isst.glowapp.controller;
 import java.util.List;
 
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.security.core.context.SecurityContextHolder;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.GetMapping;
@@ -22,9 +23,13 @@ import es.dit.isst.glowapp.model.Cliente;
 import es.dit.isst.glowapp.model.Negocio;
 import es.dit.isst.glowapp.model.Servicio;
 import es.dit.isst.glowapp.repository.CitaRepository;
+import es.dit.isst.glowapp.repository.ClienteRepository;
 import es.dit.isst.glowapp.repository.NegocioRepository;
 import es.dit.isst.glowapp.repository.ServicioRepository;
-import jakarta.servlet.http.HttpSession;
+
+
+import org.springframework.security.core.Authentication;
+
 
 @Controller
 @RequestMapping("/citas")
@@ -32,6 +37,9 @@ public class CitaController {
 
     @Autowired
     private CitaRepository citaRepository;
+
+    @Autowired
+    private ClienteRepository clienteRepository;
 
     @Autowired
     private ObjectMapper objectMapper;  
@@ -109,15 +117,17 @@ public class CitaController {
     }
 
     @GetMapping("/reservar/cita")
-    public String mostrarCitas(HttpSession session, Model model) {
-        Cliente cliente = (Cliente) session.getAttribute("cliente");
-        if (cliente != null) {
-            List<Cita> citas = citaRepository.findByCliente(cliente);
-            model.addAttribute("citas", citas);
-            return "cliente/citas";
-        } else {
-            return "redirect:/login"; // Por si alguien accede sin sesión iniciada
+    public String mostrarCitas(Model model) {
+        Authentication auth = SecurityContextHolder.getContext().getAuthentication();
+        if (auth == null || auth.getAuthorities().stream().noneMatch(a -> a.getAuthority().equals("ROLE_CLIENTE"))) {
+            return "redirect:/login";
         }
+        String nombreCliente = auth.getName(); // Este es el username
+        Cliente cliente = clienteRepository.findByNombre(nombreCliente).stream().findFirst().orElse(null);
+
+        List<Cita> citas = citaRepository.findByCliente(cliente);
+        model.addAttribute("citas", citas);
+        return "cliente/citas";
     }
 
     @PostMapping("/citas/borrar/{id}")
@@ -259,11 +269,18 @@ public class CitaController {
 
 
     @GetMapping("/negocio/citas")
-    public String verCitasDelNegocio(HttpSession session, Model model) {
-        Negocio negocio = (Negocio) session.getAttribute("negocio");
+    public String verCitasDelNegocio(Model model) {
+        Authentication auth = SecurityContextHolder.getContext().getAuthentication();
+
+        if (auth == null || auth.getAuthorities().stream().noneMatch(a -> a.getAuthority().equals("ROLE_NEGOCIO"))) {
+            return "redirect:/login";
+        }
+
+        String nombre = auth.getName();
+        Negocio negocio = negocioRepository.findByNombre(nombre).stream().findFirst().orElse(null);
 
         if (negocio == null) {
-            return "redirect:/login";
+            return "redirect:/";
         }
 
         List<Cita> citasDelNegocio = citaRepository.findByNegocioId(negocio.getId());
@@ -281,4 +298,5 @@ public class CitaController {
         model.addAttribute("negocio", negocio);
         return "citas/citasnegocio";
     }
+
 }

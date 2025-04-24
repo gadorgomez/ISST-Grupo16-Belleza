@@ -3,6 +3,8 @@ package es.dit.isst.glowapp.controller;
 import java.util.List;
 
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.security.core.Authentication;
+import org.springframework.security.core.context.SecurityContextHolder;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.GetMapping;
@@ -12,7 +14,10 @@ import es.dit.isst.glowapp.model.Cliente;
 import es.dit.isst.glowapp.model.Negocio;
 import es.dit.isst.glowapp.model.Servicio;
 import es.dit.isst.glowapp.repository.NegocioRepository;
-import jakarta.servlet.http.HttpSession;
+import es.dit.isst.glowapp.repository.ClienteRepository;
+import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
+
+
 
 
 @Controller
@@ -20,6 +25,12 @@ public class FrontController {
 
     @Autowired
     private NegocioRepository negocioRepository;
+
+    @Autowired
+    private BCryptPasswordEncoder passwordEncoder;
+
+    @Autowired
+    private ClienteRepository clienteRepository;
 
     @GetMapping("/")
     public String inicio(
@@ -79,8 +90,13 @@ public class FrontController {
     }
 
     @GetMapping("/cliente")
-    public String clientePanel(HttpSession session, Model model) {
-        Cliente cliente = (Cliente) session.getAttribute("cliente");
+    public String clientePanel(Model model) {
+        Authentication auth = SecurityContextHolder.getContext().getAuthentication();
+        if (auth == null || auth.getAuthorities().stream().noneMatch(a -> a.getAuthority().equals("ROLE_CLIENTE"))) {
+            return "redirect:/login";
+        }
+        String nombreCliente = auth.getName(); // Este es el username
+        Cliente cliente = clienteRepository.findByNombre(nombreCliente).stream().findFirst().orElse(null);
         if (cliente == null) {
             return "redirect:/login";
         }
@@ -89,8 +105,13 @@ public class FrontController {
     }
 
     @GetMapping("/negocio")
-    public String negocioPanel(HttpSession session, Model model) {
-        Negocio negocio = (Negocio) session.getAttribute("negocio");
+    public String negocioPanel(Model model) {
+        Authentication auth = SecurityContextHolder.getContext().getAuthentication();
+        if (auth == null || auth.getAuthorities().stream().noneMatch(a -> a.getAuthority().equals("ROLE_NEGOCIO"))) {
+            return "redirect:/login";
+        }
+        String nombreNegocio = auth.getName(); // Este es el username
+        Negocio negocio = negocioRepository.findByNombre(nombreNegocio).stream().findFirst().orElse(null);
         if (negocio == null) {
             return "redirect:/login";
         }
@@ -103,12 +124,6 @@ public class FrontController {
         List<Negocio> negocios = negocioRepository.findByNombreContainingIgnoreCase(nombre);
         model.addAttribute("negocios", negocios);
         return "inicio"; 
-    }
-
-    @GetMapping("/cerrarSesion")
-    public String cerrarSesion(HttpSession session) {
-        session.invalidate(); // Invalida la sesión actual
-        return "redirect:/"; // Redirige a la página de inicio
     }
 
 }

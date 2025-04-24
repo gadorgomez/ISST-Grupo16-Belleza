@@ -6,15 +6,20 @@ import org.springframework.boot.CommandLineRunner;
 import org.springframework.boot.SpringApplication;
 import org.springframework.boot.autoconfigure.SpringBootApplication;
 import org.springframework.context.annotation.Bean;
+import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
 
 import es.dit.isst.glowapp.model.Cita;
 import es.dit.isst.glowapp.model.Cliente;
 import es.dit.isst.glowapp.model.Negocio;
 import es.dit.isst.glowapp.model.Servicio;
+import es.dit.isst.glowapp.model.Admin;
+import es.dit.isst.glowapp.repository.AdminRepository;
 import es.dit.isst.glowapp.repository.CitaRepository;
 import es.dit.isst.glowapp.repository.ClienteRepository;
 import es.dit.isst.glowapp.repository.NegocioRepository;
 import es.dit.isst.glowapp.repository.ServicioRepository;
+
+import org.springframework.boot.web.servlet.FilterRegistrationBean;
 
 @SpringBootApplication
 // @ComponentScan({"es.dit.isst.glowapp", "controller", "repository", "model"})
@@ -24,6 +29,20 @@ public class GlowappApplication {
 	public static void main(String[] args) {
 		SpringApplication.run(GlowappApplication.class, args);
 	}
+
+    @Bean
+    public CommandLineRunner testAdmin(AdminRepository adminRepository, BCryptPasswordEncoder encoder) {
+        return args -> {
+            Admin admin = adminRepository.findByNombre("admin1");
+            if (admin == null) {
+                System.out.println("❌ Admin no encontrado.");
+            } else {
+                System.out.println("✅ Admin: " + admin.getNombre());
+                System.out.println("Hash guardado: " + admin.getPassword());
+                System.out.println("¿Contraseña válida (admin123)? " + encoder.matches("admin123", admin.getPassword()));
+            }
+        };
+    }
 
 	@Bean
     CommandLineRunner initData(ClienteRepository clienteRepository, NegocioRepository negocioRepository, ServicioRepository servicioRepository, CitaRepository citaRepository) {

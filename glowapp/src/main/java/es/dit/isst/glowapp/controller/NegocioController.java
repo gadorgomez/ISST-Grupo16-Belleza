@@ -9,6 +9,8 @@ import java.util.Optional;
 import org.json.JSONArray;
 import org.json.JSONObject;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.security.core.context.SecurityContextHolder;
+import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.GetMapping;
@@ -25,8 +27,9 @@ import es.dit.isst.glowapp.dto.ServicioListWrapper;
 import es.dit.isst.glowapp.model.Negocio;
 import es.dit.isst.glowapp.model.Servicio;
 import es.dit.isst.glowapp.repository.NegocioRepository;
-import jakarta.servlet.http.HttpSession;
 
+
+import org.springframework.security.core.Authentication;
 
 @Controller
 @RequestMapping("/negocios")
@@ -35,6 +38,9 @@ public class NegocioController {
     @Autowired
     private NegocioRepository negocioRepository;
 
+    @Autowired
+    private BCryptPasswordEncoder passwordEncoder;
+
     @PostMapping("/registro")
     public String registerNegocio(@RequestParam String nombre, @RequestParam String email, @RequestParam String telefono, @RequestParam String direccion, @RequestParam String password) {
         Negocio negocio = new Negocio();
@@ -42,7 +48,7 @@ public class NegocioController {
         negocio.setEmail(email);
         negocio.setTelefono(telefono);
         negocio.setDireccion(direccion);
-        negocio.setPassword(password);
+        negocio.setPassword(passwordEncoder.encode(password));
         negocioRepository.save(negocio);
 
         double[] coordenadas = obtenerCoordenadasDesdeDireccion(direccion);
@@ -54,37 +60,41 @@ public class NegocioController {
         return "redirect:/login"; // Después del registro, manda al login
     }
 
-    @PostMapping("/perfil")
-    public String loginNegocio(@RequestParam String nombre, @RequestParam String password, Model model, HttpSession session) {
+    // @PostMapping("/perfil")
+    // public String loginNegocio(@RequestParam String nombre, @RequestParam String password, Model model, HttpSession session) {
 
-        Negocio negocio = negocioRepository.findByNombre(nombre).stream().findFirst().orElse(null);
+    //     Negocio negocio = negocioRepository.findByNombre(nombre).stream().findFirst().orElse(null);
 
-        if (negocio != null && negocio.getPassword().equals(password)) {
-            model.addAttribute("negocio", negocio); 
-            session.setAttribute("negocio", negocio); // Guardamos negocio en sesión
-            return "redirect:/negocios/negocio"; // Renderiza negocio.html
-        } else {
-            // Login fallido: redirigir o mostrar mensaje
-            return "redirect:/registro"; // Redirige a registro
-        }
-    }
+    //     if (negocio != null && passwordEncoder.matches(password, negocio.getPassword())) {
+    //         model.addAttribute("negocio", negocio); 
+    //         session.setAttribute("negocio", negocio); // Guardamos negocio en sesión
+    //         return "redirect:/negocios/negocio"; // Renderiza negocio.html
+    //     } else {
+    //         // Login fallido: redirigir o mostrar mensaje
+    //         return "redirect:/registro"; // Redirige a registro
+    //     }
+    // }
 
     @GetMapping("/negocio")
-    public String mostrarNegocio(HttpSession session, Model model) {
-        Negocio sesionNegocio = (Negocio) session.getAttribute("negocio");
+    public String mostrarNegocio(Model model) {
+        Authentication auth = SecurityContextHolder.getContext().getAuthentication();
 
-        if (sesionNegocio != null) {
-            // Recargar desde la base de datos para evitar lazy init
-            Negocio negocio = negocioRepository.findById(sesionNegocio.getId()).orElse(null);
-
-            if (negocio != null) {
-                negocio.getServicios().size(); // 🔥 fuerza la carga de los servicios
-                model.addAttribute("negocio", negocio);
-                return "negocio/negocio";
-            }
+        if (auth == null || auth.getAuthorities().stream().noneMatch(a -> a.getAuthority().equals("ROLE_NEGOCIO"))) {
+            return "redirect:/login";
         }
-        return "redirect:/login";
+
+        String nombre = auth.getName(); // nombre del negocio autenticado
+        Negocio negocio = negocioRepository.findByNombre(nombre).stream().findFirst().orElse(null);
+
+        if (negocio != null) {
+            negocio.getServicios().size(); // 🔥 fuerza carga de servicios si están en Lazy
+            model.addAttribute("negocio", negocio);
+            return "negocio/negocio";
+        }
+
+        return "redirect:/";
     }
+
 
     @GetMapping("/negocios/{id}")
     public String getNegocioById(@PathVariable Integer id, Model model) {
@@ -98,17 +108,18 @@ public class NegocioController {
     }
 
     @GetMapping("/editar")
-    public String mostrarFormularioEditar(HttpSession session, Model model) {
-        Negocio negocioSession = (Negocio) session.getAttribute("negocio");
-        if (negocioSession == null) {
+    public String mostrarFormularioEditar(Model model) {
+        Authentication auth = SecurityContextHolder.getContext().getAuthentication();
+
+        if (auth == null || auth.getAuthorities().stream().noneMatch(a -> a.getAuthority().equals("ROLE_NEGOCIO"))) {
             return "redirect:/login";
         }
-        // Volver a cargar el negocio completo desde BBDD para evitar problemas Lazy
-        Optional<Negocio> negocioOptional = negocioRepository.findById(negocioSession.getId());
-        if (negocioOptional.isPresent()) {
-            Negocio negocio = negocioOptional.get();
-            // Forzar carga de servicios (Lazy Initialization)
-            negocio.getServicios().size(); // Esto inicializa la colección
+
+        String nombre = auth.getName();
+        Negocio negocio = negocioRepository.findByNombre(nombre).stream().findFirst().orElse(null);
+
+        if (negocio != null) {
+            negocio.getServicios().size(); // Fuerza carga de servicios (por lazy)
             model.addAttribute("negocio", negocio);
             return "negocio/editarnegocio";
         } else {
@@ -117,8 +128,7 @@ public class NegocioController {
     }
 
     @PostMapping("/editar")
-    public String editarNegocio(@RequestParam Integer id,
-                                @RequestParam String direccion,
+    public String editarNegocio(@RequestParam String direccion,
                                 @RequestParam String telefono,
                                 @RequestParam String email,
                                 @RequestParam String password,
@@ -126,20 +136,21 @@ public class NegocioController {
                                 @RequestParam(required = false) String descripcion,
                                 @RequestParam(required = false) String horario,
                                 @ModelAttribute ServicioListWrapper serviciosWrapper,
-                                Model model, HttpSession session) {
-        // Verificar si el negocio está en sesión
-        Negocio negocioSession = (Negocio) session.getAttribute("negocio");
-        if (negocioSession == null) {
+                                Model model) {
+
+        Authentication auth = SecurityContextHolder.getContext().getAuthentication();
+        if (auth == null || auth.getAuthorities().stream().noneMatch(a -> a.getAuthority().equals("ROLE_NEGOCIO"))) {
             return "redirect:/login";
         }
-        // Buscar el negocio
-        Negocio negocio = negocioRepository.findById(id).orElse(null);
+
+        String nombre = auth.getName();
+        Negocio negocio = negocioRepository.findByNombre(nombre).stream().findFirst().orElse(null);
+
         if (negocio != null) {
             negocio.setDireccion(direccion);
             negocio.setTelefono(telefono);
             negocio.setEmail(email);
-            negocio.setPassword(password);
-            // negocio.setImagen(imagenFile);
+            negocio.setPassword(password); // ⚠️ Asegúrate de cifrarla si usas Spring Security
             negocio.setDescripcion(descripcion);
             negocio.setHorario(horario);
 
@@ -161,22 +172,23 @@ public class NegocioController {
                 }
             }
 
-            // Actualizar servicios directamente con tu modelo
+            // Actualizar servicios
             List<Servicio> serviciosForm = serviciosWrapper.getServicios();
             if (serviciosForm != null) {
                 for (Servicio s : serviciosForm) {
-                    s.setNegocio(negocio); // Relación bidireccional
+                    s.setNegocio(negocio);
                 }
                 negocio.setServicios(serviciosForm);
             }
+
             negocioRepository.save(negocio);
-            model.addAttribute("negocio", negocio); // Actualizamos en sesión
-            session.setAttribute("negocio", negocio); // Actualizamos en sesión
+            model.addAttribute("negocio", negocio);
             return "redirect:/negocios/negocio";
-        } else {
-            return "redirect:/";
         }
+
+        return "redirect:/";
     }
+
 
     @GetMapping("/negociosubi")
     @ResponseBody
