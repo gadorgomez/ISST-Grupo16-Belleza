@@ -5,6 +5,7 @@ import java.util.List;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.security.core.Authentication;
 import org.springframework.security.core.context.SecurityContextHolder;
+import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.GetMapping;
@@ -13,9 +14,8 @@ import org.springframework.web.bind.annotation.RequestParam;
 import es.dit.isst.glowapp.model.Cliente;
 import es.dit.isst.glowapp.model.Negocio;
 import es.dit.isst.glowapp.model.Servicio;
-import es.dit.isst.glowapp.repository.NegocioRepository;
 import es.dit.isst.glowapp.repository.ClienteRepository;
-import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
+import es.dit.isst.glowapp.repository.NegocioRepository;
 
 
 
@@ -101,7 +101,7 @@ public class FrontController {
             return "redirect:/login";
         }
         model.addAttribute("cliente", cliente);
-        return "cliente/cliente"; // Renderiza negocio.html en /templates/negocio
+        return "cliente/cliente"; 
     }
 
     @GetMapping("/negocio")

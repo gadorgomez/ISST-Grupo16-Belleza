@@ -1,0 +1,658 @@
+{
+	"info": {
+		"_postman_id": "42c805d9-c239-48c5-a87b-4e52db551260",
+		"name": "GlowAppTest",
+		"description": "Pruebas automatizadas del backend GlowApp usando Postman",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+		"_exporter_id": "44714227",
+		"_collection_link": "https://pedro-4389219.postman.co/workspace/3b05cff9-c6f3-4fe7-805d-ffd529a35ae5/collection/44714227-42c805d9-c239-48c5-a87b-4e52db551260?action=share&source=collection_link&creator=44714227"
+	},
+	"item": [
+		{
+			"name": "Login Cliente",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"exec": [
+							"pm.test(\"Código 200 OK\", function () {",
+							"    pm.response.to.have.status(200);",
+							"});"
+						],
+						"type": "text/javascript",
+						"packages": {}
+					}
+				}
+			],
+			"request": {
+				"method": "POST",
+				"header": [
+					{
+						"key": "Content-Type",
+						"value": "application/x-www-form-urlencoded"
+					}
+				],
+				"body": {
+					"mode": "urlencoded",
+					"urlencoded": [
+						{
+							"key": "username",
+							"value": "Aitana",
+							"type": "text"
+						},
+						{
+							"key": "password",
+							"value": "12345",
+							"type": "text"
+						}
+					]
+				},
+				"url": {
+					"raw": "{{base_url}}/login",
+					"host": [
+						"{{base_url}}"
+					],
+					"path": [
+						"login"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "Perfil Cliente",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"exec": [
+							"pm.test(\"Código 200 OK\", function () {\r",
+							"    pm.response.to.have.status(200);\r",
+							"});\r",
+							"\r",
+							"\r",
+							""
+						],
+						"type": "text/javascript",
+						"packages": {}
+					}
+				}
+			],
+			"request": {
+				"method": "GET",
+				"header": [],
+				"url": {
+					"raw": "{{base_url}}/clientes/perfil",
+					"host": [
+						"{{base_url}}"
+					],
+					"path": [
+						"clientes",
+						"perfil"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "Citas Cliente",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"exec": [
+							"pm.test(\"Código 200 OK\", function () {\r",
+							"    pm.response.to.have.status(200);\r",
+							"});\r",
+							"\r",
+							"\r",
+							""
+						],
+						"type": "text/javascript",
+						"packages": {}
+					}
+				}
+			],
+			"request": {
+				"method": "GET",
+				"header": [],
+				"url": {
+					"raw": "{{base_url}}/clientes/miscitas",
+					"host": [
+						"{{base_url}}"
+					],
+					"path": [
+						"clientes",
+						"miscitas"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "Editar Cliente",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"exec": [
+							"pm.test(\"Código 200 OK\", function () {\r",
+							"    pm.response.to.have.status(200);\r",
+							"});\r",
+							""
+						],
+						"type": "text/javascript",
+						"packages": {}
+					}
+				}
+			],
+			"request": {
+				"method": "POST",
+				"header": [
+					{
+						"key": "Content-Type",
+						"value": "application/x-www-form-urlencoded"
+					}
+				],
+				"body": {
+					"mode": "urlencoded",
+					"urlencoded": [
+						{
+							"key": "nombre",
+							"value": "Aitana",
+							"type": "text"
+						},
+						{
+							"key": "email",
+							"value": "aitana@example.com",
+							"type": "text"
+						},
+						{
+							"key": "telefono",
+							"value": "999888777",
+							"type": "text"
+						},
+						{
+							"key": "password",
+							"value": "$2a$10$EjOKl0ZplGnv7T2.69D/hecap3/0wtIzVddu9yGWQZhIUHMN1zNxi",
+							"type": "text"
+						}
+					]
+				},
+				"url": {
+					"raw": "{{base_url}}/clientes/editar",
+					"host": [
+						"{{base_url}}"
+					],
+					"path": [
+						"clientes",
+						"editar"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "Rehacer editado",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"exec": [
+							"pm.test(\"Código 200 OK\", function () {\r",
+							"    pm.response.to.have.status(200);\r",
+							"});\r",
+							""
+						],
+						"type": "text/javascript",
+						"packages": {}
+					}
+				}
+			],
+			"request": {
+				"method": "POST",
+				"header": [
+					{
+						"key": "Content-Type",
+						"value": "application/x-www-form-urlencoded"
+					}
+				],
+				"body": {
+					"mode": "urlencoded",
+					"urlencoded": [
+						{
+							"key": "nombre",
+							"value": "Aitana",
+							"type": "text"
+						},
+						{
+							"key": "email",
+							"value": "aitana@example.com",
+							"type": "text"
+						},
+						{
+							"key": "telefono",
+							"value": "111222335",
+							"type": "text"
+						},
+						{
+							"key": "password",
+							"value": "$2a$10$EjOKl0ZplGnv7T2.69D/hecap3/0wtIzVddu9yGWQZhIUHMN1zNxi",
+							"type": "text"
+						}
+					]
+				},
+				"url": {
+					"raw": "{{base_url}}/clientes/editar",
+					"host": [
+						"{{base_url}}"
+					],
+					"path": [
+						"clientes",
+						"editar"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "Login Negocio",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"exec": [
+							"pm.test(\"Código 200 OK\", function () {\r",
+							"    pm.response.to.have.status(200);\r",
+							"});"
+						],
+						"type": "text/javascript",
+						"packages": {}
+					}
+				}
+			],
+			"request": {
+				"method": "POST",
+				"header": [
+					{
+						"key": "Content-Type",
+						"value": "application/json"
+					}
+				],
+				"body": {
+					"mode": "urlencoded",
+					"urlencoded": [
+						{
+							"key": "username",
+							"value": "glowapp",
+							"type": "text"
+						},
+						{
+							"key": "password",
+							"value": "glowapp",
+							"type": "text"
+						},
+						{
+							"key": "email",
+							"value": "glowapp@example.com",
+							"type": "text"
+						},
+						{
+							"key": "telefono",
+							"value": "444555666",
+							"type": "text"
+						},
+						{
+							"key": "direccion",
+							"value": "Santiago Bernabéu, Madrid",
+							"type": "text"
+						}
+					]
+				},
+				"url": {
+					"raw": "{{base_url}}/login",
+					"host": [
+						"{{base_url}}"
+					],
+					"path": [
+						"login"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "Perfil Negocio",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"exec": [
+							"pm.test(\"Código 200 OK\", function () {\r",
+							"    pm.response.to.have.status(200);\r",
+							"});"
+						],
+						"type": "text/javascript",
+						"packages": {}
+					}
+				}
+			],
+			"request": {
+				"method": "GET",
+				"header": [],
+				"url": {
+					"raw": "{{base_url}}/negocios/negocio",
+					"host": [
+						"{{base_url}}"
+					],
+					"path": [
+						"negocios",
+						"negocio"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "Editar negocio",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"exec": [
+							"pm.test(\"Código 200 OK\", function () {\r",
+							"    pm.response.to.have.status(200);\r",
+							"});"
+						],
+						"type": "text/javascript",
+						"packages": {}
+					}
+				}
+			],
+			"request": {
+				"method": "POST",
+				"header": [
+					{
+						"key": "Content-Type",
+						"value": "application/json"
+					}
+				],
+				"body": {
+					"mode": "urlencoded",
+					"urlencoded": [
+						{
+							"key": "username",
+							"value": "glowapp",
+							"type": "text"
+						},
+						{
+							"key": "password",
+							"value": "$2a$10$Gp8bYRm6CxTd67Mk3AJGQeac4IAk6lgSf4HGpDrPRqf9IyV9TBNja",
+							"type": "text"
+						},
+						{
+							"key": "email",
+							"value": "glowapp@example.com",
+							"type": "text"
+						},
+						{
+							"key": "telefono",
+							"value": "111111111",
+							"type": "text"
+						},
+						{
+							"key": "direccion",
+							"value": "Santiago Bernabéu, Madrid",
+							"type": "text"
+						}
+					]
+				},
+				"url": {
+					"raw": "{{base_url}}/negocios/editar",
+					"host": [
+						"{{base_url}}"
+					],
+					"path": [
+						"negocios",
+						"editar"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "Rehacer negocio",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"exec": [
+							"pm.test(\"Código 200 OK\", function () {\r",
+							"    pm.response.to.have.status(200);\r",
+							"});"
+						],
+						"type": "text/javascript",
+						"packages": {}
+					}
+				}
+			],
+			"request": {
+				"method": "POST",
+				"header": [
+					{
+						"key": "Content-Type",
+						"value": "application/json"
+					}
+				],
+				"body": {
+					"mode": "urlencoded",
+					"urlencoded": [
+						{
+							"key": "username",
+							"value": "glowapp",
+							"type": "text"
+						},
+						{
+							"key": "password",
+							"value": "$2a$10$Gp8bYRm6CxTd67Mk3AJGQeac4IAk6lgSf4HGpDrPRqf9IyV9TBNja",
+							"type": "text"
+						},
+						{
+							"key": "email",
+							"value": "glowapp@example.com",
+							"type": "text"
+						},
+						{
+							"key": "telefono",
+							"value": "444555666",
+							"type": "text"
+						},
+						{
+							"key": "direccion",
+							"value": "Santiago Bernabéu, Madrid",
+							"type": "text"
+						}
+					]
+				},
+				"url": {
+					"raw": "{{base_url}}/negocios/editar",
+					"host": [
+						"{{base_url}}"
+					],
+					"path": [
+						"negocios",
+						"editar"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "Login Admin",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"exec": [
+							"pm.test(\"Código 200 OK\", function () {",
+							"    pm.response.to.have.status(200);",
+							"});"
+						],
+						"type": "text/javascript"
+					}
+				}
+			],
+			"request": {
+				"method": "POST",
+				"header": [
+					{
+						"key": "Content-Type",
+						"value": "application/x-www-form-urlencoded"
+					}
+				],
+				"body": {
+					"mode": "urlencoded",
+					"urlencoded": [
+						{
+							"key": "username",
+							"value": "admin1",
+							"type": "text"
+						},
+						{
+							"key": "password",
+							"value": "admin123",
+							"type": "text"
+						}
+					]
+				},
+				"url": {
+					"raw": "{{base_url}}/login",
+					"host": [
+						"{{base_url}}"
+					],
+					"path": [
+						"login"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "Ver Clientes",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"exec": [
+							"pm.test(\"Código 200 OK\", function () {",
+							"    pm.response.to.have.status(200);",
+							"});"
+						],
+						"type": "text/javascript"
+					}
+				}
+			],
+			"request": {
+				"method": "GET",
+				"header": [],
+				"url": {
+					"raw": "{{base_url}}/admin/clientes",
+					"host": [
+						"{{base_url}}"
+					],
+					"path": [
+						"admin",
+						"clientes"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "Ver Negocios",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"exec": [
+							"pm.test(\"Código 200 OK\", function () {",
+							"    pm.response.to.have.status(200);",
+							"});"
+						],
+						"type": "text/javascript",
+						"packages": {}
+					}
+				}
+			],
+			"request": {
+				"method": "GET",
+				"header": [],
+				"url": {
+					"raw": "{{base_url}}/admin/negocios",
+					"host": [
+						"{{base_url}}"
+					],
+					"path": [
+						"admin",
+						"negocios"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "Ver Citas",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"exec": [
+							"pm.test(\"Código 200 OK\", function () {",
+							"    pm.response.to.have.status(200);",
+							"});"
+						],
+						"type": "text/javascript",
+						"packages": {}
+					}
+				}
+			],
+			"request": {
+				"method": "GET",
+				"header": [],
+				"url": {
+					"raw": "{{base_url}}/admin/citas",
+					"host": [
+						"{{base_url}}"
+					],
+					"path": [
+						"admin",
+						"citas"
+					]
+				}
+			},
+			"response": []
+		}
+	],
+	"variable": [
+		{
+			"key": "base_url",
+			"value": "http://localhost:8080"
+		},
+		{
+			"key": "clienteId",
+			"value": ""
+		},
+		{
+			"key": "negocioId",
+			"value": ""
+		},
+		{
+			"key": "servicioId",
+			"value": ""
+		},
+		{
+			"key": "citaId",
+			"value": ""
+		}
+	]
+}

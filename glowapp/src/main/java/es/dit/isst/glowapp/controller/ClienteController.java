@@ -77,26 +77,6 @@ public class ClienteController {
         return "redirect:/login"; // Redirige a inicio
     }
 
-    // @PostMapping("/clienteppal")
-    // public String loginCliente(@RequestParam String nombre, @RequestParam String password, Model model, HttpSession session) {
-    //     // ✅ Comprobar si es admin
-    //     Admin admin = adminRepository.findByNombre(nombre);
-    //     if (admin != null && admin.getPassword().equals(password)) {
-    //         session.setAttribute("usuario", "admin");
-    //         return "redirect:/admin";
-    //     }
-
-    //     // 🧑 Login como cliente normal
-    //     Cliente cliente = clienteRepository.findByNombre(nombre).stream().findFirst().orElse(null);
-    //     if (cliente != null && passwordEncoder.matches(password, cliente.getPassword())) {
-    //         model.addAttribute("cliente", cliente);
-    //         session.setAttribute("cliente", cliente);
-    //         return "redirect:/clientes/clienteppal";
-    //     } else {
-    //         return "redirect:/registro";
-    //     }
-    // }
-
     @GetMapping("/clienteppal")
     public String mostrarVistaCliente(
         @RequestParam(required = false, defaultValue = "todos") String filtro,

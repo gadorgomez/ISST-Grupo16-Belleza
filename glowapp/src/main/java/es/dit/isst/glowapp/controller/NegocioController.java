@@ -60,21 +60,6 @@ public class NegocioController {
         return "redirect:/login"; // Después del registro, manda al login
     }
 
-    // @PostMapping("/perfil")
-    // public String loginNegocio(@RequestParam String nombre, @RequestParam String password, Model model, HttpSession session) {
-
-    //     Negocio negocio = negocioRepository.findByNombre(nombre).stream().findFirst().orElse(null);
-
-    //     if (negocio != null && passwordEncoder.matches(password, negocio.getPassword())) {
-    //         model.addAttribute("negocio", negocio); 
-    //         session.setAttribute("negocio", negocio); // Guardamos negocio en sesión
-    //         return "redirect:/negocios/negocio"; // Renderiza negocio.html
-    //     } else {
-    //         // Login fallido: redirigir o mostrar mensaje
-    //         return "redirect:/registro"; // Redirige a registro
-    //     }
-    // }
-
     @GetMapping("/negocio")
     public String mostrarNegocio(Model model) {
         Authentication auth = SecurityContextHolder.getContext().getAuthentication();

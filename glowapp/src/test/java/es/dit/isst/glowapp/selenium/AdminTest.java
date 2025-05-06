@@ -23,7 +23,6 @@ import org.openqa.selenium.JavascriptExecutor;
 import org.openqa.selenium.Alert;
 import org.openqa.selenium.Keys;
 import java.util.*;
-import java.time.Duration;
 import java.net.MalformedURLException;
 import java.net.URL;
 public class AdminTest {
@@ -51,19 +50,20 @@ public class AdminTest {
     driver.get("http://localhost:8080/");
     driver.manage().window().setSize(new Dimension(1552, 880));
     driver.findElement(By.cssSelector(".auth-buttons > button:nth-child(1)")).click();
-    driver.findElement(By.cssSelector("button:nth-child(1)")).click();
-    driver.findElement(By.id("nombreCliente")).click();
-    driver.findElement(By.id("nombreCliente")).sendKeys("admin1");
-    driver.findElement(By.id("passwordCliente")).click();
-    driver.findElement(By.id("passwordCliente")).sendKeys("admin123");
-    driver.findElement(By.cssSelector("#formCliente button")).click();
-    driver.findElement(By.partialLinkText("Gestionar Clientes")).click();
+    driver.findElement(By.id("username")).click();
+    driver.findElement(By.id("username")).sendKeys("admin1");
+    driver.findElement(By.id("password")).click();
+    driver.findElement(By.id("password")).sendKeys("admin123");
+    driver.findElement(By.id("password")).sendKeys(Keys.ENTER);
+    driver.findElement(By.linkText("👤 Gestionar Clientes")).click();
     driver.findElement(By.linkText("← Volver al panel")).click();
-    driver.findElement(By.cssSelector("a[href='/admin/negocios']")).click();
-    driver.findElement(By.cssSelector(".card:nth-child(2) button")).click();
+    driver.findElement(By.linkText("🏪 Gestionar Negocios")).click();
+    driver.findElement(By.cssSelector(".card:nth-child(1) button")).click();
     driver.findElement(By.cssSelector("button:nth-child(2)")).click();
     driver.findElement(By.linkText("← Volver al panel")).click();
-    driver.findElement(By.partialLinkText("Gestionar Citas")).click();
+    driver.findElement(By.linkText("📅 Gestionar Citas")).click();
     driver.findElement(By.linkText("← Volver al panel")).click();
+    driver.findElement(By.linkText("Cerrar Sesión")).click();
+    driver.findElement(By.cssSelector(".back-btn:nth-child(4)")).click();
   }
 }

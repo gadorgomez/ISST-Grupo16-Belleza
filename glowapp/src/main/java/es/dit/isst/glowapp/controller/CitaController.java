@@ -12,7 +12,6 @@ import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.ResponseBody;
-import org.springframework.web.bind.annotation.SessionAttribute;
 
 import com.fasterxml.jackson.core.JsonProcessingException;
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -143,9 +142,15 @@ public class CitaController {
                                @RequestParam String fecha,
                                @RequestParam String hora, // <-- String, ya no Integer
                                @RequestParam("servicioId") Integer servicioId,
-                               @SessionAttribute("cliente") Cliente cliente,
                                Model model) {
         Integer horaInt = Integer.parseInt(hora); // conversión segura
+        
+        Authentication auth = SecurityContextHolder.getContext().getAuthentication();
+        if (auth == null || auth.getAuthorities().stream().noneMatch(a -> a.getAuthority().equals("ROLE_CLIENTE"))) {
+            return "redirect:/login";
+        }
+        String nombreCliente = auth.getName(); // Este es el username
+        Cliente cliente = clienteRepository.findByNombre(nombreCliente).stream().findFirst().orElse(null);
     
         Negocio negocio = negocioRepository.findById(negocioId).orElse(null);
         if (negocio != null) {
@@ -221,6 +226,8 @@ public class CitaController {
 
             try {
                 emailService.enviarCorreoHtml(cliente.getEmail(), asunto, html);
+                System.out.println("Email destinatario: " + cliente.getEmail());
+                System.out.println("Se ha enviado correctamente");
             } catch (Exception e) {
                 System.err.println("Error al enviar el email: " + e.getMessage());
             }

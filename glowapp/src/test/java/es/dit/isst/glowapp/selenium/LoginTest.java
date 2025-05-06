@@ -48,14 +48,37 @@ public class LoginTest {
   @Test
   public void login() {
     driver.get("http://localhost:8080/");
-    driver.manage().window().setSize(new Dimension(1552, 880));
+    driver.manage().window().setSize(new Dimension(1936, 1096));
     driver.findElement(By.cssSelector(".auth-buttons > button:nth-child(1)")).click();
-    driver.findElement(By.cssSelector("div:nth-child(3)")).click();
-    driver.findElement(By.cssSelector("button:nth-child(1)")).click();
-    driver.findElement(By.id("nombreCliente")).click();
-    driver.findElement(By.id("nombreCliente")).sendKeys("Aitana");
-    driver.findElement(By.id("passwordCliente")).click();
-    driver.findElement(By.id("passwordCliente")).sendKeys("12345");
-    driver.findElement(By.id("passwordCliente")).sendKeys(Keys.ENTER);
+    driver.findElement(By.id("username")).click();
+    driver.findElement(By.id("username")).sendKeys("admin1");
+    driver.findElement(By.id("password")).click();
+    driver.findElement(By.id("password")).sendKeys("admin123");
+    driver.findElement(By.id("password")).sendKeys(Keys.ENTER);
+    driver.findElement(By.linkText("Cerrar Sesión")).click();
+    driver.findElement(By.id("username")).click();
+    driver.findElement(By.id("username")).sendKeys("glowapp");
+    driver.findElement(By.id("password")).click();
+    driver.findElement(By.id("password")).sendKeys("glowapp");
+    driver.findElement(By.id("password")).sendKeys(Keys.ENTER);
+    driver.findElement(By.cssSelector("button:nth-child(3)")).click();
+    driver.findElement(By.id("username")).click();
+    driver.findElement(By.id("username")).sendKeys("Aitana");
+    driver.findElement(By.id("password")).click();
+    driver.findElement(By.id("password")).sendKeys("12345");
+    driver.findElement(By.id("password")).sendKeys(Keys.ENTER);
+    driver.findElement(By.linkText("Cerrar Sesión")).click();
+    driver.findElement(By.cssSelector("form")).click();
+    driver.findElement(By.id("username")).click();
+    driver.findElement(By.id("username")).sendKeys("admin1");
+    driver.findElement(By.id("password")).click();
+    driver.findElement(By.id("password")).sendKeys("admin");
+    driver.findElement(By.id("password")).sendKeys(Keys.ENTER);
+    driver.findElement(By.id("username")).click();
+    driver.findElement(By.id("username")).sendKeys("glowapp");
+    driver.findElement(By.id("password")).click();
+    driver.findElement(By.id("password")).sendKeys("glowappp");
+    driver.findElement(By.cssSelector("form > button")).click();
+    driver.findElement(By.cssSelector(".back-btn:nth-child(4)")).click();
   }
 }
