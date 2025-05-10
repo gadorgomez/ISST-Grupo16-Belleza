@@ -23,6 +23,7 @@ import org.openqa.selenium.JavascriptExecutor;
 import org.openqa.selenium.Alert;
 import org.openqa.selenium.Keys;
 import java.util.*;
+import java.time.Duration;
 import java.net.MalformedURLException;
 import java.net.URL;
 public class ClienteTest {
@@ -55,9 +56,26 @@ public class ClienteTest {
     driver.findElement(By.id("password")).click();
     driver.findElement(By.id("password")).sendKeys("12345");
     driver.findElement(By.id("password")).sendKeys(Keys.ENTER);
+
+    // Esperar redirección y verificar URL
+    WebDriverWait wait = new WebDriverWait(driver, Duration.ofSeconds(10));
+    wait.until(ExpectedConditions.urlContains("/clienteppal"));
+    assertTrue(driver.getCurrentUrl().contains("/clienteppal"));
+
     driver.findElement(By.cssSelector("a:nth-child(2) h3")).click();
     driver.findElement(By.cssSelector("button:nth-child(2)")).click();
     driver.findElement(By.linkText("Mi Perfil")).click();
+
+    // Esperar redirección y verificar URL
+    WebDriverWait wait2 = new WebDriverWait(driver, Duration.ofSeconds(10));
+    wait2.until(ExpectedConditions.urlContains("/cliente"));
+    assertTrue(driver.getCurrentUrl().contains("/cliente"));
+
+    
     driver.findElement(By.linkText("Inicio")).click();
+    // Esperar redirección y verificar URL
+    WebDriverWait wait3 = new WebDriverWait(driver, Duration.ofSeconds(10));
+    wait3.until(ExpectedConditions.urlContains("/clienteppal"));
+    assertTrue(driver.getCurrentUrl().contains("/clienteppal"));
   }
 }

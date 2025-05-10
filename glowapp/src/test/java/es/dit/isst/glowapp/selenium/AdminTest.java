@@ -23,6 +23,7 @@ import org.openqa.selenium.JavascriptExecutor;
 import org.openqa.selenium.Alert;
 import org.openqa.selenium.Keys;
 import java.util.*;
+import java.time.Duration;
 import java.net.MalformedURLException;
 import java.net.URL;
 public class AdminTest {
@@ -55,14 +56,38 @@ public class AdminTest {
     driver.findElement(By.id("password")).click();
     driver.findElement(By.id("password")).sendKeys("admin123");
     driver.findElement(By.id("password")).sendKeys(Keys.ENTER);
+
+    // Verificar que se accede al panel de admin tras login
+    assertTrue(driver.getCurrentUrl().contains("/admin"));
+
+    // Verificar que los botones clave están presentes
+    assertTrue(driver.findElement(By.linkText("👤 Gestionar Clientes")).isDisplayed());
+    assertTrue(driver.findElement(By.linkText("🏪 Gestionar Negocios")).isDisplayed());
+    assertTrue(driver.findElement(By.linkText("📅 Gestionar Citas")).isDisplayed());
+    assertTrue(driver.findElement(By.linkText("Cerrar Sesión")).isDisplayed());
+
     driver.findElement(By.linkText("👤 Gestionar Clientes")).click();
-    driver.findElement(By.linkText("← Volver al panel")).click();
+    // ✅ Verificar que hay al menos un cliente listado
+    WebDriverWait wait = new WebDriverWait(driver, Duration.ofSeconds(10));
+    wait.until(ExpectedConditions.presenceOfElementLocated(By.cssSelector("table tbody tr")));
+    List<WebElement> filasClientes = driver.findElements(By.cssSelector("table tbody tr"));
+    assertTrue("No hay clientes visibles", !filasClientes.isEmpty());
+    driver.findElement(By.partialLinkText("Volver al panel")).click();
+
     driver.findElement(By.linkText("🏪 Gestionar Negocios")).click();
+    // ✅ Verificar que hay al menos un negocio listado
+    List<WebElement> tarjetasNegocios = driver.findElements(By.cssSelector(".grid-negocios .card"));
+    assertTrue("No hay negocios visibles", !tarjetasNegocios.isEmpty()); 
     driver.findElement(By.cssSelector(".card:nth-child(1) button")).click();
+    WebDriverWait wait2 = new WebDriverWait(driver, Duration.ofSeconds(10));
+    wait2.until(ExpectedConditions.presenceOfElementLocated(By.cssSelector("button:nth-child(2)")));
     driver.findElement(By.cssSelector("button:nth-child(2)")).click();
-    driver.findElement(By.linkText("← Volver al panel")).click();
+    driver.findElement(By.partialLinkText("Volver al panel")).click();
     driver.findElement(By.linkText("📅 Gestionar Citas")).click();
-    driver.findElement(By.linkText("← Volver al panel")).click();
+    // ✅ Verificar que hay al menos una cita listada
+    List<WebElement> filasCitas = driver.findElements(By.cssSelector("table tbody tr"));
+    assertTrue("No hay citas visibles", !filasCitas.isEmpty());
+    driver.findElement(By.partialLinkText("Volver al panel")).click();
     driver.findElement(By.linkText("Cerrar Sesión")).click();
     driver.findElement(By.cssSelector(".back-btn:nth-child(4)")).click();
   }

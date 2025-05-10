@@ -23,6 +23,7 @@ import org.openqa.selenium.JavascriptExecutor;
 import org.openqa.selenium.Alert;
 import org.openqa.selenium.Keys;
 import java.util.*;
+import java.time.Duration;
 import java.net.MalformedURLException;
 import java.net.URL;
 public class NegocioTest {
@@ -55,6 +56,11 @@ public class NegocioTest {
     driver.findElement(By.id("password")).click();
     driver.findElement(By.id("password")).sendKeys("glowapp");
     driver.findElement(By.id("password")).sendKeys(Keys.ENTER);
+
+    WebDriverWait wait = new WebDriverWait(driver, Duration.ofSeconds(10));
+    wait.until(ExpectedConditions.urlContains("/negocios/negocio"));
+    assertTrue(driver.getCurrentUrl().contains("/negocios/negocio"));
+
     driver.findElement(By.cssSelector("button:nth-child(2)")).click();
     driver.findElement(By.name("horario")).click();
     driver.findElement(By.name("horario")).sendKeys("Lunes a viernes de 10:00 a 20:00 horas");
@@ -72,8 +78,23 @@ public class NegocioTest {
     driver.findElement(By.cssSelector("tr:nth-child(2) > .fc-day-sat .fc-daygrid-day-events")).click();
     driver.findElement(By.cssSelector("tr:nth-child(2) > .fc-day-thu .fc-daygrid-day-events")).click();
     driver.findElement(By.linkText("Inicio")).click();
+
+    WebDriverWait wait2 = new WebDriverWait(driver, Duration.ofSeconds(10));
+    wait2.until(ExpectedConditions.urlContains("/negocios/negocio"));
+    assertTrue(driver.getCurrentUrl().contains("/negocios/negocio"));
+
     driver.findElement(By.linkText("Mi negocio")).click();
+
+    WebDriverWait wait3 = new WebDriverWait(driver, Duration.ofSeconds(10));
+    wait3.until(ExpectedConditions.urlContains("/negocios/editar"));
+    assertTrue(driver.getCurrentUrl().contains("/negocios/editar"));
+
     driver.findElement(By.linkText("Cerrar Sesión")).click();
+
+    WebDriverWait wait4 = new WebDriverWait(driver, Duration.ofSeconds(10));
+    wait4.until(ExpectedConditions.urlContains("/login?logout"));
+    assertTrue(driver.getCurrentUrl().contains("/login?logout"));
+
     driver.findElement(By.cssSelector(".back-btn:nth-child(4)")).click();
   }
 }

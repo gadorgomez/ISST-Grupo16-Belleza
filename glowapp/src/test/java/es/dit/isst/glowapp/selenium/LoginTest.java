@@ -25,6 +25,7 @@ import org.openqa.selenium.Keys;
 import java.util.*;
 import java.net.MalformedURLException;
 import java.net.URL;
+import java.time.Duration;
 public class LoginTest {
   private WebDriver driver;
   private Map<String, Object> vars;
@@ -55,18 +56,36 @@ public class LoginTest {
     driver.findElement(By.id("password")).click();
     driver.findElement(By.id("password")).sendKeys("admin123");
     driver.findElement(By.id("password")).sendKeys(Keys.ENTER);
+
+    // Esperar redirección y verificar URL
+    WebDriverWait wait = new WebDriverWait(driver, Duration.ofSeconds(10));
+    wait.until(ExpectedConditions.urlContains("/admin"));
+    assertTrue(driver.getCurrentUrl().contains("/admin"));
+
     driver.findElement(By.linkText("Cerrar Sesión")).click();
     driver.findElement(By.id("username")).click();
     driver.findElement(By.id("username")).sendKeys("glowapp");
     driver.findElement(By.id("password")).click();
     driver.findElement(By.id("password")).sendKeys("glowapp");
     driver.findElement(By.id("password")).sendKeys(Keys.ENTER);
+
+    // Esperar redirección y verificar URL
+    WebDriverWait wait2 = new WebDriverWait(driver, Duration.ofSeconds(10));
+    wait2.until(ExpectedConditions.urlContains("/negocios/negocio"));
+    assertTrue(driver.getCurrentUrl().contains("/negocios/negocio"));
+
     driver.findElement(By.cssSelector("button:nth-child(3)")).click();
     driver.findElement(By.id("username")).click();
     driver.findElement(By.id("username")).sendKeys("Aitana");
     driver.findElement(By.id("password")).click();
     driver.findElement(By.id("password")).sendKeys("12345");
     driver.findElement(By.id("password")).sendKeys(Keys.ENTER);
+
+    // Esperar redirección y verificar URL
+    WebDriverWait wait3 = new WebDriverWait(driver, Duration.ofSeconds(10));
+    wait3.until(ExpectedConditions.urlContains("/clienteppal"));
+    assertTrue(driver.getCurrentUrl().contains("/clienteppal"));
+
     driver.findElement(By.linkText("Cerrar Sesión")).click();
     driver.findElement(By.cssSelector("form")).click();
     driver.findElement(By.id("username")).click();
@@ -74,11 +93,25 @@ public class LoginTest {
     driver.findElement(By.id("password")).click();
     driver.findElement(By.id("password")).sendKeys("admin");
     driver.findElement(By.id("password")).sendKeys(Keys.ENTER);
+
+    // Esperar redirección y verificar URL
+    WebDriverWait wait4 = new WebDriverWait(driver, Duration.ofSeconds(10));
+    wait4.until(ExpectedConditions.urlContains("/login?error"));
+    assertTrue(driver.getCurrentUrl().contains("/login?error"));
+
     driver.findElement(By.id("username")).click();
     driver.findElement(By.id("username")).sendKeys("glowapp");
     driver.findElement(By.id("password")).click();
     driver.findElement(By.id("password")).sendKeys("glowappp");
     driver.findElement(By.cssSelector("form > button")).click();
+
+    // Esperar redirección y verificar URL
+    WebDriverWait wait5 = new WebDriverWait(driver, Duration.ofSeconds(10));
+    wait5.until(ExpectedConditions.urlContains("/login?error"));
+    assertTrue(driver.getCurrentUrl().contains("/login?error"));
+
     driver.findElement(By.cssSelector(".back-btn:nth-child(4)")).click();
+
+    
   }
 }

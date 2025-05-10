@@ -5,7 +5,7 @@
 		"description": "Pruebas automatizadas del backend GlowApp usando Postman",
 		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
 		"_exporter_id": "44714227",
-		"_collection_link": "https://pedro-4389219.postman.co/workspace/3b05cff9-c6f3-4fe7-805d-ffd529a35ae5/collection/44714227-42c805d9-c239-48c5-a87b-4e52db551260?action=share&source=collection_link&creator=44714227"
+		"_collection_link": "https://pedro-4389219.postman.co/workspace/Pedro's-Workspace~3b05cff9-c6f3-4fe7-805d-ffd529a35ae5/collection/44714227-42c805d9-c239-48c5-a87b-4e52db551260?action=share&source=collection_link&creator=44714227"
 	},
 	"item": [
 		{
@@ -15,7 +15,7 @@
 					"listen": "test",
 					"script": {
 						"exec": [
-							"pm.test(\"Código 200 OK\", function () {",
+							"pm.test(\"Cliente logeado\", function () {",
 							"    pm.response.to.have.status(200);",
 							"});"
 						],
@@ -66,7 +66,7 @@
 					"listen": "test",
 					"script": {
 						"exec": [
-							"pm.test(\"Código 200 OK\", function () {\r",
+							"pm.test(\"Perfil obtenido\", function () {\r",
 							"    pm.response.to.have.status(200);\r",
 							"});\r",
 							"\r",
@@ -101,7 +101,7 @@
 					"listen": "test",
 					"script": {
 						"exec": [
-							"pm.test(\"Código 200 OK\", function () {\r",
+							"pm.test(\"Citas del cliente obtenidas\", function () {\r",
 							"    pm.response.to.have.status(200);\r",
 							"});\r",
 							"\r",
@@ -136,7 +136,7 @@
 					"listen": "test",
 					"script": {
 						"exec": [
-							"pm.test(\"Código 200 OK\", function () {\r",
+							"pm.test(\"Cliente editado correctamente\", function () {\r",
 							"    pm.response.to.have.status(200);\r",
 							"});\r",
 							""
@@ -199,7 +199,7 @@
 					"listen": "test",
 					"script": {
 						"exec": [
-							"pm.test(\"Código 200 OK\", function () {\r",
+							"pm.test(\"Cliente reeditado\", function () {\r",
 							"    pm.response.to.have.status(200);\r",
 							"});\r",
 							""
@@ -262,7 +262,7 @@
 					"listen": "test",
 					"script": {
 						"exec": [
-							"pm.test(\"Código 200 OK\", function () {\r",
+							"pm.test(\"Negocio logeado correctamente\", function () {\r",
 							"    pm.response.to.have.status(200);\r",
 							"});"
 						],
@@ -328,7 +328,7 @@
 					"listen": "test",
 					"script": {
 						"exec": [
-							"pm.test(\"Código 200 OK\", function () {\r",
+							"pm.test(\"Perfil del negocio creado con exito\", function () {\r",
 							"    pm.response.to.have.status(200);\r",
 							"});"
 						],
@@ -360,7 +360,7 @@
 					"listen": "test",
 					"script": {
 						"exec": [
-							"pm.test(\"Código 200 OK\", function () {\r",
+							"pm.test(\"Negocio editado correctamente\", function () {\r",
 							"    pm.response.to.have.status(200);\r",
 							"});"
 						],
@@ -427,7 +427,7 @@
 					"listen": "test",
 					"script": {
 						"exec": [
-							"pm.test(\"Código 200 OK\", function () {\r",
+							"pm.test(\"Negocio reeditado con éxito\", function () {\r",
 							"    pm.response.to.have.status(200);\r",
 							"});"
 						],
@@ -494,11 +494,12 @@
 					"listen": "test",
 					"script": {
 						"exec": [
-							"pm.test(\"Código 200 OK\", function () {",
+							"pm.test(\"Admin logeado con exito\", function () {",
 							"    pm.response.to.have.status(200);",
 							"});"
 						],
-						"type": "text/javascript"
+						"type": "text/javascript",
+						"packages": {}
 					}
 				}
 			],
@@ -544,11 +545,12 @@
 					"listen": "test",
 					"script": {
 						"exec": [
-							"pm.test(\"Código 200 OK\", function () {",
+							"pm.test(\"Lista clientes cargada con éxito\", function () {",
 							"    pm.response.to.have.status(200);",
 							"});"
 						],
-						"type": "text/javascript"
+						"type": "text/javascript",
+						"packages": {}
 					}
 				}
 			],
@@ -575,7 +577,7 @@
 					"listen": "test",
 					"script": {
 						"exec": [
-							"pm.test(\"Código 200 OK\", function () {",
+							"pm.test(\"Lista negocios cargada con éxito\", function () {",
 							"    pm.response.to.have.status(200);",
 							"});"
 						],
@@ -607,7 +609,7 @@
 					"listen": "test",
 					"script": {
 						"exec": [
-							"pm.test(\"Código 200 OK\", function () {",
+							"pm.test(\"Lista citas cargada con éxito\", function () {",
 							"    pm.response.to.have.status(200);",
 							"});"
 						],
