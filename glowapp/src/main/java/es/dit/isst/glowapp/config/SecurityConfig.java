@@ -17,6 +17,9 @@ import org.springframework.security.core.userdetails.UserDetailsService;
 import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
 import org.springframework.security.authentication.AuthenticationManager;
 
+//Para que en el test de ClienteController,el admin pueda hacer delete
+import org.springframework.http.HttpMethod;
+
 @Configuration
 @EnableWebSecurity
 public class SecurityConfig {
@@ -48,6 +51,8 @@ public class SecurityConfig {
             .authorizeHttpRequests(auth -> auth
                 .requestMatchers("/","/login", "/registro","/clientes/registro","/negocios/registro", "/css/**", "/img/**", "/h2-console/**","/negocios/negociosubi").permitAll()
                 .requestMatchers("/admin/**").hasRole("ADMIN")
+                .requestMatchers(HttpMethod.DELETE, "/clientes/**").hasRole("ADMIN")
+                .requestMatchers(HttpMethod.POST, "/negocios/negocios/delete/**").hasRole("ADMIN")
                 .requestMatchers("/clientes/**").hasRole("CLIENTE")
                 .requestMatchers("/negocios/**").hasRole("NEGOCIO")
                 .anyRequest().authenticated()

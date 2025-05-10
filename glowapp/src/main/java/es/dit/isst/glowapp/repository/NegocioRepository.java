@@ -14,4 +14,5 @@ public interface NegocioRepository extends JpaRepository<Negocio, Integer> {
     List<Negocio> findByNombreContainingIgnoreCase(String nombre); // Para buscar por nombre (para el buscador)
     @Query("SELECT DISTINCT n FROM Negocio n JOIN n.servicios s WHERE s.tipo = :tipo")
     List<Negocio> findByServicioTipo(@Param("tipo") Servicio.TipoServicio tipo);
+    
 }
