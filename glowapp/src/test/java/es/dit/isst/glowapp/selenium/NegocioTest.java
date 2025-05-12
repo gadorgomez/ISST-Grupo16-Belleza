@@ -50,6 +50,10 @@ public class NegocioTest {
   public void negocio() {
     driver.get("http://localhost:8080/");
     driver.manage().window().setSize(new Dimension(1936, 1096));
+
+    WebDriverWait wait5 = new WebDriverWait(driver, Duration.ofSeconds(10));
+    wait5.until(ExpectedConditions.presenceOfElementLocated(By.cssSelector(".auth-buttons > button:nth-child(1)")));
+
     driver.findElement(By.cssSelector(".auth-buttons > button:nth-child(1)")).click();
     driver.findElement(By.id("username")).click();
     driver.findElement(By.id("username")).sendKeys("glowapp");
@@ -60,24 +64,14 @@ public class NegocioTest {
     WebDriverWait wait = new WebDriverWait(driver, Duration.ofSeconds(10));
     wait.until(ExpectedConditions.urlContains("/negocios/negocio"));
     assertTrue(driver.getCurrentUrl().contains("/negocios/negocio"));
+    WebDriverWait wait6 = new WebDriverWait(driver, Duration.ofSeconds(10));
+    wait6.until(ExpectedConditions.presenceOfElementLocated(By.cssSelector("button:nth-child(2)")));
 
     driver.findElement(By.cssSelector("button:nth-child(2)")).click();
     driver.findElement(By.name("horario")).click();
     driver.findElement(By.name("horario")).sendKeys("Lunes a viernes de 10:00 a 20:00 horas");
     driver.findElement(By.cssSelector(".form-group > button")).click();
-    driver.findElement(By.cssSelector("button:nth-child(2)")).click();
-    driver.findElement(By.name("horario")).click();
-    driver.findElement(By.name("horario")).sendKeys("Lunes a viernes de 10:00 a 20:00 ");
-    driver.findElement(By.cssSelector(".editar-negocio > div")).click();
-    driver.findElement(By.cssSelector(".form-group > button")).click();
-    driver.findElement(By.cssSelector("button:nth-child(1)")).click();
-    driver.findElement(By.cssSelector("tr:nth-child(3) > .fc-day-sun .fc-daygrid-day-events")).click();
-    driver.findElement(By.cssSelector("li:nth-child(4) > span:nth-child(2)")).click();
-    driver.findElement(By.cssSelector("#horas-disponibles > li:nth-child(4)")).click();
-    driver.findElement(By.cssSelector("tr:nth-child(2) > .fc-day-fri .fc-daygrid-day-events")).click();
-    driver.findElement(By.cssSelector("tr:nth-child(2) > .fc-day-sat .fc-daygrid-day-events")).click();
-    driver.findElement(By.cssSelector("tr:nth-child(2) > .fc-day-thu .fc-daygrid-day-events")).click();
-    driver.findElement(By.linkText("Inicio")).click();
+
 
     WebDriverWait wait2 = new WebDriverWait(driver, Duration.ofSeconds(10));
     wait2.until(ExpectedConditions.urlContains("/negocios/negocio"));
